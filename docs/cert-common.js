@@ -94,7 +94,7 @@ function renderCertificate(host, d, id) {
     <text x="60" y="80" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="30" font-weight="700" fill="#f2e6c4">${d.u}</text></svg>`);
   const s2 = el('div', 'sig'); s2.appendChild(el('div', 'line')); s2.appendChild(el('div', 'role', CERT.dept)); s2.appendChild(el('div', 'role2', CERT.provider));
   foot.append(s1, seal, s2);
-  c.appendChild(el('div', 'note', 'Certificate of completion of an open online course unit, awarded on passing the unit self-assessment. It is not an academic transcript or credit. Verify this certificate at ' + CERT.site.replace('https://', '') + 'verify.html'));
+  c.appendChild(el('div', 'cnote', 'Certificate of completion of an open online course unit, awarded on passing the unit self-assessment. It is not an academic transcript or credit. Verify this certificate at ' + CERT.site.replace('https://', '') + 'verify.html'));
   // shrink long names to fit
   requestAnimationFrame(() => { let fs = 44; nm.style.fontSize = fs + 'px'; while (nm.scrollWidth > nm.clientWidth && fs > 22) { fs -= 2; nm.style.fontSize = fs + 'px'; } });
 }
