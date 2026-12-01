@@ -1,0 +1,84 @@
+# MAT 3121 Numerical Analysis II — Open Course
+
+Free, complete university course by **[MathEdges](https://www.youtube.com/@MathEdges)** (Department of Mathematics, JSTU): 31 chalkboard video lectures with notes, handouts and Python/MATLAB labs.
+
+**Course website:** https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/ · **Course guide:** [PDF](docs/guide/MAT3121-Course-Guide.pdf)
+
+## Contents
+- Unit 1 Iterative techniques in matrix algebra (Jacobi, Gauss–Seidel, SOR, power method, Householder, QR)
+- Unit 2 Nonlinear systems (fixed point, Newton, Broyden, steepest descent)
+- Unit 3 Initial-value problems (Euler, Taylor, Runge–Kutta, extrapolation, multistep, stability)
+- Unit 4 Boundary-value problems (shooting, finite differences, Rayleigh–Ritz)
+- Unit 5 PDEs (Laplace/Poisson, heat, wave; stability and CFL)
+
+### Unit 1 · Iterative Techniques in Matrix Algebra
+[Notes (PDF)](docs/notes/MAT3121-Unit1-Notes.pdf) · [Lab 1 (PDF)](docs/labs/MAT3121-Lab1.pdf)
+
+| # | Lecture | Min | Handout |
+|---|---|---|---|
+| L1 | [Why Iterate? Norms and Spectral Radius](https://www.youtube.com/watch?v=8J3tAAGl1v0) | 11.3 | [PDF](docs/handouts/MAT3121-U1-L1-Handout.pdf) |
+| L2 | [The Jacobi Method](https://www.youtube.com/watch?v=yXSofiahZu8) | 10.7 | [PDF](docs/handouts/MAT3121-U1-L2-Handout.pdf) |
+| L3 | [Gauss–Seidel and Convergence Theory](https://www.youtube.com/watch?v=FbH4qm2-7H0) | 10.6 | [PDF](docs/handouts/MAT3121-U1-L3-Handout.pdf) |
+| L4 | [Successive Over-Relaxation (SOR)](https://www.youtube.com/watch?v=AAcCG-USVxI) | 10.8 | [PDF](docs/handouts/MAT3121-U1-L4-Handout.pdf) |
+| L5 | [Eigenvalues: Gerschgorin and the Power Method](https://www.youtube.com/watch?v=QqQgs631p04) | 10.9 | [PDF](docs/handouts/MAT3121-U1-L5-Handout.pdf) |
+| L6 | [Householder's Method](https://www.youtube.com/watch?v=1fSViZnpdw0) | 10.6 | [PDF](docs/handouts/MAT3121-U1-L6-Handout.pdf) |
+| L7 | [The QR Method](https://www.youtube.com/watch?v=mcIMNigxUt4) | 10.5 | [PDF](docs/handouts/MAT3121-U1-L7-Handout.pdf) |
+| R | [Unit 1 review](https://www.youtube.com/watch?v=Hn60nY5G-lw) | 10 | – |
+
+### Unit 2 · Nonlinear Systems of Equations
+[Notes (PDF)](docs/notes/MAT3121-Unit2-Notes.pdf) · [Lab 2 (PDF)](docs/labs/MAT3121-Lab2.pdf)
+
+| # | Lecture | Min | Handout |
+|---|---|---|---|
+| L1 | Introduction and Mathematical Preliminaries | 10.8 | [PDF](docs/handouts/MAT3121-U2-L1-Handout.pdf) |
+| L2 | Fixed-Point Iteration for Systems | 10.6 | [PDF](docs/handouts/MAT3121-U2-L2-Handout.pdf) |
+| L3 | Newton's Method for Systems | 10.7 | [PDF](docs/handouts/MAT3121-U2-L3-Handout.pdf) |
+| L4 | Broyden's Quasi-Newton Method | 10.8 | [PDF](docs/handouts/MAT3121-U2-L4-Handout.pdf) |
+| L5 | Steepest Descent and Choosing the Right Method | 10.3 | [PDF](docs/handouts/MAT3121-U2-L5-Handout.pdf) |
+| R | Unit 2 review | 10 | – |
+
+### Unit 3 · Initial-Value Problems for ODEs
+[Notes (PDF)](docs/notes/MAT3121-Unit3-Notes.pdf) · [Lab 3 (PDF)](docs/labs/MAT3121-Lab3.pdf)
+
+| # | Lecture | Min | Handout |
+|---|---|---|---|
+| L1 | Foundations of IVPs and Eulers Method | 11.2 | [PDF](docs/handouts/MAT3121-U3-L1-Handout.pdf) |
+| L2 | Modified Euler, Midpoint and Taylor Methods | 10.5 | [PDF](docs/handouts/MAT3121-U3-L2-Handout.pdf) |
+| L3 | Runge-Kutta Methods | 10.4 | [PDF](docs/handouts/MAT3121-U3-L3-Handout.pdf) |
+| L4 | Extrapolation Methods | 10.4 | [PDF](docs/handouts/MAT3121-U3-L4-Handout.pdf) |
+| L5 | Systems and Higher-Order Equations | 10.4 | [PDF](docs/handouts/MAT3121-U3-L5-Handout.pdf) |
+| L6 | Multistep and Predictor-Corrector Methods | 10.3 | [PDF](docs/handouts/MAT3121-U3-L6-Handout.pdf) |
+| L7 | Error, Stability, Stiffness and Method Choice | 10.6 | [PDF](docs/handouts/MAT3121-U3-L7-Handout.pdf) |
+| R | Unit 3 review | 10 | – |
+
+### Unit 4 · Boundary-Value Problems for ODEs
+[Notes (PDF)](docs/notes/MAT3121-Unit4-Notes.pdf) · [Lab 4 (PDF)](docs/labs/MAT3121-Lab4.pdf)
+
+| # | Lecture | Min | Handout |
+|---|---|---|---|
+| L1 | BVP Foundations and Linear Shooting | 10.4 | [PDF](docs/handouts/MAT3121-U4-L1-Handout.pdf) |
+| L2 | Nonlinear Shooting | 10.5 | [PDF](docs/handouts/MAT3121-U4-L2-Handout.pdf) |
+| L3 | Finite Differences for Linear BVPs | 10.6 | [PDF](docs/handouts/MAT3121-U4-L3-Handout.pdf) |
+| L4 | Finite Differences for Nonlinear BVPs | 10.3 | [PDF](docs/handouts/MAT3121-U4-L4-Handout.pdf) |
+| L5 | The Rayleigh-Ritz Method | 10.4 | [PDF](docs/handouts/MAT3121-U4-L5-Handout.pdf) |
+| L6 | Cubic Splines and Choosing a Method | 10.4 | [PDF](docs/handouts/MAT3121-U4-L6-Handout.pdf) |
+| R | Unit 4 review | 10 | – |
+
+### Unit 5 · Numerical Solution of PDEs
+[Notes (PDF)](docs/notes/MAT3121-Unit5-Notes.pdf) · [Lab 5 (PDF)](docs/labs/MAT3121-Lab5.pdf)
+
+| # | Lecture | Min | Handout |
+|---|---|---|---|
+| L1 | PDE Foundations and the Five-Point Formula | 10.5 | [PDF](docs/handouts/MAT3121-U5-L1-Handout.pdf) |
+| L2 | Laplace and Poisson Problems: Systems, Liebmann and SOR | 10.3 | [PDF](docs/handouts/MAT3121-U5-L2-Handout.pdf) |
+| L3 | The Heat Equation: Explicit Methods and Stability | 10.4 | [PDF](docs/handouts/MAT3121-U5-L3-Handout.pdf) |
+| L4 | Implicit Methods: Backward Difference and Crank-Nicolson | 10.5 | [PDF](docs/handouts/MAT3121-U5-L4-Handout.pdf) |
+| L5 | The Wave Equation | 10.4 | [PDF](docs/handouts/MAT3121-U5-L5-Handout.pdf) |
+| L6 | Stability, Pitfalls and Choosing a Method | 10.3 | [PDF](docs/handouts/MAT3121-U5-L6-Handout.pdf) |
+| R | Unit 5 review | 10 | – |
+
+## Labs
+`docs/labs/python/lab1.py` … `lab5.py` (Python 3 + NumPy, tested) and `docs/labs/matlab/` (core functions). Run `python lab1.py` and compare with the reference output in each lab sheet.
+
+## Licence
+Text, slides, notes and handouts: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Lab code: MIT License (see `LICENSE-CODE`).
