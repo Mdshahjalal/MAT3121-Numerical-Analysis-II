@@ -15,20 +15,21 @@
 .cert .org{text-align:left}
 .cert .uni{font-size:27px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1e3a2c}
 .cert .dept{font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a24;margin-top:2px}
-.cert .title{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:60px;font-weight:600;color:#1e3a2c;letter-spacing:.02em;font-variant:small-caps}
-.cert .sub{position:absolute;top:226px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:#8a6a24}
+.cert .mid{position:absolute;top:148px;bottom:176px;left:120px;right:120px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.cert .title{line-height:1;text-align:center;font-size:60px;font-weight:600;color:#1e3a2c;letter-spacing:.02em;font-variant:small-caps}
+.cert .sub{text-align:center;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:#8a6a24}
 .cert .sub::before,.cert .sub::after{content:"";display:inline-block;width:70px;height:1px;background:#b8913a;vertical-align:middle;margin:0 18px}
-.cert .lead{position:absolute;top:268px;left:0;right:0;text-align:center;font-size:21px;font-style:italic;color:#4a564f}
-.cert .name{position:absolute;top:300px;left:150px;right:150px;text-align:center;font-family:"Great Vibes","Noto Serif Bengali",cursive;font-size:44px;line-height:72px;height:76px;color:#1e3a2c;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid #b8913a}
-.cert .who{position:absolute;top:384px;left:120px;right:120px;text-align:center;font-size:17px;color:#4a564f;letter-spacing:.03em}
-.cert .body{position:absolute;top:418px;left:150px;right:150px;text-align:center;font-size:20px;line-height:1.45;color:#26332c}
+.cert .lead{text-align:center;font-size:21px;font-style:italic;color:#4a564f}
+.cert .name{align-self:stretch;margin:0 30px;text-align:center;font-family:"Great Vibes","Noto Serif Bengali",cursive;font-size:44px;line-height:72px;height:76px;color:#1e3a2c;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid #b8913a}
+.cert .who{text-align:center;font-size:17px;color:#4a564f;letter-spacing:.03em}
+.cert .body{text-align:center;font-size:20px;line-height:1.45;color:#26332c}
 .cert .body b{color:#1e3a2c}
-.cert .topics{position:absolute;top:508px;left:170px;right:170px;text-align:center;font-size:15.5px;line-height:1.4;font-style:italic;color:#5a655f}
-.cert .facts{position:absolute;top:560px;left:0;right:0;display:flex;justify-content:center;gap:46px}
+.cert .topics{text-align:center;font-size:15.5px;line-height:1.4;font-style:italic;color:#5a655f}
+.cert .facts{display:flex;justify-content:center;gap:46px}
 .cert .fact{text-align:center}.cert .fact .k{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a6a24}
 .cert .fact .v{display:block;font-size:18px;font-weight:600;color:#1e3a2c;margin-top:2px;font-variant-numeric:lining-nums}
 .cert .foot{position:absolute;bottom:84px;left:110px;right:110px;display:flex;justify-content:space-between;align-items:flex-end}
 .cert .sig{width:270px;text-align:center}.cert .sig .line{border-top:1.2px solid #1e3a2c;margin-bottom:6px}
 .cert .sig .role{font-size:17px;font-weight:700;color:#1e3a2c}.cert .sig .role2{font-size:14px;color:#5a655f}
 .cert .seal{width:108px;height:108px;margin-bottom:-8px}.cert .seal svg{width:100%;height:100%}
-.cert .cnote{position:absolute;bottom:38px;left:80px;right:80px;white-space:nowrap;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10.5px;color:#7a847e}
+.cert .cnote{position:absolute;bottom:39px;left:60px;right:60px;white-space:nowrap;overflow:hidden;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10px;color:#7a847e}

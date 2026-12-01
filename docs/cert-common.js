@@ -64,23 +64,24 @@ function renderCertificate(host, d, id) {
   const org = el('div', 'org'); top.appendChild(org);
   org.appendChild(el('div', 'uni', CERT.provider));
   org.appendChild(el('div', 'dept', CERT.dept + ' · MathEdges Open Course'));
-  c.appendChild(el('div', 'title', 'Certificate of Completion'));
-  c.appendChild(el('div', 'sub', 'Unit ' + d.u + ' · ' + CERT.course));
-  c.appendChild(el('div', 'lead', 'This is to certify that'));
-  const nm = el('div', 'name', norm(d.n)); c.appendChild(nm);
+  const mid = el('div', 'mid'); c.appendChild(mid);
+  mid.appendChild(el('div', 'title', 'Certificate of Completion'));
+  mid.appendChild(el('div', 'sub', 'Unit ' + d.u + ' · ' + CERT.course));
+  mid.appendChild(el('div', 'lead', 'This is to certify that'));
+  const nm = el('div', 'name', norm(d.n)); mid.appendChild(nm);
   const who = [];
   if (norm(d.sid)) who.push('Student ID ' + norm(d.sid));
   if (norm(d.dep)) who.push(norm(d.dep));
   if (norm(d.uni)) who.push(norm(d.uni));
-  c.appendChild(el('div', 'who', who.join('  ·  ')));
-  const body = el('div', 'body'); c.appendChild(body);
+  mid.appendChild(el('div', 'who', who.join('  ·  ')));
+  const body = el('div', 'body'); mid.appendChild(body);
   body.append('has successfully completed ');
   body.appendChild(el('b', null, 'Unit ' + d.u + ': ' + U.title));
   body.append(' of the course ');
   body.appendChild(el('b', null, CERT.course));
   body.append(`, comprising ${U.lectures} video lectures, a unit review, lecture notes, handouts and a computer lab, and has passed the unit assessment.`);
-  c.appendChild(el('div', 'topics', 'Topics covered: ' + U.topics + '.'));
-  const facts = el('div', 'facts'); c.appendChild(facts);
+  mid.appendChild(el('div', 'topics', 'Topics covered: ' + U.topics + '.'));
+  const facts = el('div', 'facts'); mid.appendChild(facts);
   [['Assessment score', d.s + ' / ' + CERT.total + '  (' + Math.round(100 * d.s / CERT.total) + '%)'],
    ['Date of completion', fmtDate(d.d)],
    ['Certificate ID', id]].forEach(([k, v]) => { const f = el('div', 'fact'); f.appendChild(el('span', 'k', k)); f.appendChild(el('span', 'v', v)); facts.appendChild(f); });
