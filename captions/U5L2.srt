@@ -1,0 +1,451 @@
+1
+00:00:02,000 --> 00:00:06,832
+Assalamu alaikum, my dear students. Welcome to Lecture Two of Unit Five.
+
+2
+00:00:06,882 --> 00:00:10,019
+Last time we solved a plate with four unknowns.
+
+3
+00:00:10,069 --> 00:00:14,222
+Real engineering grids have thousands or millions of unknowns.
+
+4
+00:00:14,272 --> 00:00:19,579
+Today we learn how the five point equations are organised into a matrix, how to
+
+5
+00:00:19,629 --> 00:00:25,139
+solve them efficiently by Liebmann's method and over relaxation, and how to handle
+
+6
+00:00:25,189 --> 00:00:27,851
+Poisson problems and unequal mesh sizes.
+
+7
+00:00:29,990 --> 00:00:35,786
+By the end of this class you will be able to assemble the linear system in natural
+
+8
+00:00:35,836 --> 00:00:41,346
+ordering, solve it by Liebmann's method and by SOR with the optimal relaxation
+
+9
+00:00:41,396 --> 00:00:43,984
+factor, and handle a non square mesh.
+
+10
+00:00:47,817 --> 00:00:54,227
+Here is a plate with nine unknowns. The square zero to one half has zero temperature
+
+11
+00:00:54,277 --> 00:01:00,687
+on the left and bottom edges. The top edge has u equals two hundred x, and the right
+
+12
+00:01:00,737 --> 00:01:06,147
+edge has u equals two hundred y. Take h equals zero point one two five.
+
+13
+00:01:06,197 --> 00:01:09,147
+The exact solution is four hundred x y.
+
+14
+00:01:11,177 --> 00:01:17,381
+Number the unknowns row by row, from the top left: w one, w two, w three in the top
+
+15
+00:01:17,431 --> 00:01:22,429
+row, then w four to w six, and w seven to w nine in the bottom row.
+
+16
+00:01:22,479 --> 00:01:28,682
+This is called natural ordering. The top boundary values are twenty five, fifty and
+
+17
+00:01:28,732 --> 00:01:34,709
+seventy five. The right boundary values are seventy five, fifty and twenty five.
+
+18
+00:01:36,735 --> 00:01:43,129
+For example, at w one, the neighbours are w two, w four, the left wall at zero, and
+
+19
+00:01:43,179 --> 00:01:49,262
+the top wall at twenty five. Every known boundary value moves to the right hand
+
+20
+00:01:49,312 --> 00:01:49,650
+side.
+
+21
+00:01:53,355 --> 00:01:57,226
+Writing all nine equations gives a nine by nine system.
+
+22
+00:01:57,276 --> 00:02:00,363
+Look at its structure. The diagonal is four.
+
+23
+00:02:00,413 --> 00:02:05,853
+Within each row of the grid, neighbours give minus ones next to the diagonal.
+
+24
+00:02:05,903 --> 00:02:10,415
+Between grid rows, neighbours give minus ones three places away.
+
+25
+00:02:10,465 --> 00:02:12,625
+We call this block tridiagonal.
+
+26
+00:02:14,711 --> 00:02:19,878
+The matrix is symmetric, positive definite, and diagonally dominant.
+
+27
+00:02:19,928 --> 00:02:26,017
+So Gaussian elimination works for small problems, and Gauss Seidel converges for
+
+28
+00:02:26,067 --> 00:02:32,385
+large ones. Solving directly, we get w one equals eighteen point seven five, w five
+
+29
+00:02:32,435 --> 00:02:37,833
+equals twenty five, w nine equals eighteen point seven five, and so on.
+
+30
+00:02:39,863 --> 00:02:43,272
+And these agree exactly with four hundred x y.
+
+31
+00:02:43,322 --> 00:02:49,436
+Why exact? Because the truncation error contains only fourth derivatives, and four
+
+32
+00:02:49,486 --> 00:02:55,751
+hundred x y has none. The scheme is exact for polynomials of degree at most three in
+
+33
+00:02:55,801 --> 00:02:56,804
+each variable.
+
+34
+00:03:00,603 --> 00:03:04,560
+Now Liebmann's method, sweeping the bottom row first.
+
+35
+00:03:04,610 --> 00:03:10,835
+w seven and w eight stay zero, and w nine is a quarter of twenty five, which is six
+
+36
+00:03:10,885 --> 00:03:16,354
+point two five. Then w six is a quarter of fifty plus six point two five.
+
+37
+00:03:16,404 --> 00:03:22,705
+Gauss Seidel needs twenty seven sweeps to reach a change below ten to the minus six.
+
+38
+00:03:24,731 --> 00:03:30,024
+We can do much better with successive over relaxation, SOR, from Unit One.
+
+39
+00:03:30,074 --> 00:03:35,511
+Compute the Gauss Seidel value z, and then move a little further in the same
+
+40
+00:03:35,561 --> 00:03:39,193
+direction, with a factor omega between one and two.
+
+41
+00:03:41,137 --> 00:03:47,538
+For the Laplacian on a square with N intervals per side, the optimal omega is known
+
+42
+00:03:47,588 --> 00:03:50,802
+exactly: two over one plus sine pi over N.
+
+43
+00:03:50,852 --> 00:03:55,775
+Here N is four, so omega optimal is one point one seven one six.
+
+44
+00:03:55,825 --> 00:04:00,438
+SOR then needs only fourteen sweeps instead of twenty seven.
+
+45
+00:04:04,567 --> 00:04:11,230
+Now an examination problem. Solve Laplace's equation on the unit square with u equal
+
+46
+00:04:11,280 --> 00:04:16,345
+to sine pi x on the top edge, and zero on the other three sides.
+
+47
+00:04:16,395 --> 00:04:20,101
+Use h equals one quarter and Liebmann's method.
+
+48
+00:04:20,151 --> 00:04:25,056
+The exact solution is sine pi x times sinh pi y, over sinh pi.
+
+49
+00:04:27,096 --> 00:04:33,353
+There are nine unknowns. The top boundary values are sine pi over four, sine pi over
+
+50
+00:04:33,403 --> 00:04:39,360
+two, and sine three pi over four: zero point seven zero seven one, one, and zero
+
+51
+00:04:39,410 --> 00:04:44,241
+point seven zero seven one. The top row equations are shown here.
+
+52
+00:04:44,291 --> 00:04:47,770
+The other six equations have zero on the right.
+
+53
+00:04:49,795 --> 00:04:55,358
+Sweep one, from zero, bottom row first. The bottom and middle rows stay zero.
+
+54
+00:04:55,408 --> 00:04:59,513
+Then u one is zero point one seven six seven seven seven.
+
+55
+00:04:59,563 --> 00:05:05,636
+u two uses it: one plus zero point one seven six seven seven seven, over four, which
+
+56
+00:05:05,686 --> 00:05:08,697
+is zero point two nine four one nine four.
+
+57
+00:05:08,747 --> 00:05:12,707
+And u three is zero point two five zero three two five.
+
+58
+00:05:16,613 --> 00:05:20,740
+After nineteen sweeps the change is below ten to the minus six.
+
+59
+00:05:20,790 --> 00:05:23,592
+Here are the results along the centre line.
+
+60
+00:05:23,642 --> 00:05:29,096
+At the centre of the plate, we get zero point two one three four, against the exact
+
+61
+00:05:29,146 --> 00:05:34,600
+zero point one nine nine three. The errors, about one to two times ten to the minus
+
+62
+00:05:34,650 --> 00:05:38,313
+two, are the order h squared errors of this coarse mesh.
+
+63
+00:05:40,379 --> 00:05:46,612
+A useful check: by symmetry about x equals one half, u one equals u three, u four
+
+64
+00:05:46,662 --> 00:05:53,129
+equals u six, and u seven equals u nine. If your answers are not symmetric, look for
+
+65
+00:05:53,179 --> 00:05:54,680
+an arithmetic error.
+
+66
+00:05:58,790 --> 00:06:05,496
+Exam problem two. The Laplacian of u equals minus ten times x squared plus y squared
+
+67
+00:06:05,546 --> 00:06:12,252
+plus ten, on the square zero to three, with u zero on the boundary and h equals one.
+
+68
+00:06:12,302 --> 00:06:18,526
+Now f is not zero, so each equation gains minus h squared f on the right side.
+
+69
+00:06:20,486 --> 00:06:25,396
+Minus h squared f is ten times x squared plus y squared plus ten.
+
+70
+00:06:25,446 --> 00:06:29,058
+At the point one, two this is one hundred fifty.
+
+71
+00:06:29,108 --> 00:06:34,018
+At two, two, one hundred eighty. At one, one, one hundred twenty.
+
+72
+00:06:34,068 --> 00:06:37,146
+And at two, one, one hundred fifty again.
+
+73
+00:06:39,175 --> 00:06:45,432
+Since f depends only on x squared plus y squared, the problem is symmetric about the
+
+74
+00:06:45,482 --> 00:06:51,514
+diagonal, so u one equals u four. Then u two is forty five plus half u one, and u
+
+75
+00:06:51,564 --> 00:06:57,820
+three is thirty plus half u one. Substituting, three u one equals two hundred twenty
+
+76
+00:06:57,870 --> 00:07:00,148
+five, so u one is seventy five.
+
+77
+00:07:04,255 --> 00:07:09,487
+Let us also do the Gauss Seidel solution, sweeping in the order u three, u four, u
+
+78
+00:07:09,537 --> 00:07:14,640
+one, u two. Sweep one gave thirty, forty five, forty five, and sixty seven point
+
+79
+00:07:14,690 --> 00:07:20,050
+five. In sweep two, u three is one hundred twenty plus u one plus u four, over four:
+
+80
+00:07:20,100 --> 00:07:25,139
+fifty two point five. u four uses the new u three: one hundred fifty plus sixty
+
+81
+00:07:25,189 --> 00:07:30,356
+seven point five plus fifty two point five, over four, which is sixty seven point
+
+82
+00:07:30,406 --> 00:07:30,678
+five.
+
+83
+00:07:32,800 --> 00:07:38,738
+Then u one is also sixty seven point five, and u two is one hundred eighty plus
+
+84
+00:07:38,788 --> 00:07:44,954
+sixty seven point five plus sixty seven point five, over four: seventy eight point
+
+85
+00:07:45,004 --> 00:07:51,169
+seven five. The values climb steadily towards seventy five, eighty two point five,
+
+86
+00:07:51,219 --> 00:07:53,216
+and sixty seven point five.
+
+87
+00:07:56,993 --> 00:08:00,798
+What if the mesh sizes differ, h in x and k in y?
+
+88
+00:08:00,848 --> 00:08:04,417
+Multiply the difference equation by h squared.
+
+89
+00:08:04,467 --> 00:08:09,373
+The vertical neighbours now carry the weight h over k, squared.
+
+90
+00:08:11,330 --> 00:08:17,844
+A final examination example. The Laplacian of u equals x e to the y, on zero to two
+
+91
+00:08:17,894 --> 00:08:21,719
+by zero to one, with h one third and k one fifth.
+
+92
+00:08:21,769 --> 00:08:28,283
+The exact solution is x e to the y. Then h over k squared is twenty five over nine,
+
+93
+00:08:28,333 --> 00:08:34,689
+two point seven seven seven eight, and the centre coefficient is seven point five
+
+94
+00:08:34,739 --> 00:08:35,796
+five five six.
+
+95
+00:08:37,912 --> 00:08:43,478
+At the first node, one third and zero point two, the bottom neighbour is on the
+
+96
+00:08:43,528 --> 00:08:46,819
+boundary, where u equals x, which is one third.
+
+97
+00:08:46,869 --> 00:08:52,648
+So the right side is minus one ninth times one third e to the zero point two, plus
+
+98
+00:08:52,698 --> 00:08:56,203
+two point seven seven seven eight times one third.
+
+99
+00:08:56,253 --> 00:08:59,402
+That is zero point eight eight zero six nine.
+
+100
+00:09:03,513 --> 00:09:09,806
+A question for you. Pause and think. For a square grid with N equal to twenty, what
+
+101
+00:09:09,856 --> 00:09:11,794
+is the optimal SOR factor?
+
+102
+00:09:14,344 --> 00:09:20,332
+Two over one plus sine of pi over twenty, which is about one point seven three.
+
+103
+00:09:20,382 --> 00:09:24,382
+As the grid gets finer, omega optimal approaches two.
+
+104
+00:09:24,432 --> 00:09:25,147
+Very good.
+
+105
+00:09:27,176 --> 00:09:32,694
+To summarise. Natural ordering gives a block tridiagonal, symmetric positive
+
+106
+00:09:32,744 --> 00:09:38,702
+definite system. Liebmann's method is Gauss Seidel on the grid, and SOR with omega
+
+107
+00:09:38,752 --> 00:09:43,683
+optimal is much faster. For Poisson problems, add minus h squared f.
+
+108
+00:09:43,733 --> 00:09:49,178
+And for unequal steps, weight the vertical neighbours by h over k, squared.
+
+109
+00:09:51,198 --> 00:09:57,001
+For homework, solve Problem One again by SOR with omega equal to one point one seven
+
+110
+00:09:57,051 --> 00:10:02,366
+one six, and count the sweeps needed for a change below ten to the minus six.
+
+111
+00:10:02,416 --> 00:10:07,523
+In the next lecture we move from steady states to time: the heat equation.
+
+112
+00:10:07,573 --> 00:10:10,449
+My dear students, I wish you all the best.
+
+113
+00:10:10,499 --> 00:10:12,331
+Thank you, and Allah Hafez.

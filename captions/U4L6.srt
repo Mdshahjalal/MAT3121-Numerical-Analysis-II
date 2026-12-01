@@ -1,0 +1,443 @@
+1
+00:00:02,000 --> 00:00:07,484
+Assalamu alaikum, my dear students. Welcome to Lecture Six, the final lecture of
+
+2
+00:00:07,534 --> 00:00:12,326
+Unit Four. Last time, hat functions gave us errors of order h squared.
+
+3
+00:00:12,376 --> 00:00:16,891
+Today we use smooth cubic splines and reach order h to the fourth.
+
+4
+00:00:16,941 --> 00:00:22,494
+Then we put all the methods of this unit side by side, so that you can choose the
+
+5
+00:00:22,544 --> 00:00:24,500
+right one for a real problem.
+
+6
+00:00:27,077 --> 00:00:32,829
+By the end of this class you will be able to describe the cubic B spline basis and
+
+7
+00:00:32,879 --> 00:00:38,772
+its properties, explain why it gives fourth order accuracy, handle non zero boundary
+
+8
+00:00:38,822 --> 00:00:43,866
+values, and choose a suitable method for a given boundary value problem.
+
+9
+00:00:48,342 --> 00:00:52,861
+Hat functions have corners. Their derivatives jump at every node.
+
+10
+00:00:52,911 --> 00:00:57,288
+The true solution is smooth, so a corner basis wastes accuracy.
+
+11
+00:00:57,338 --> 00:01:02,770
+If the basis functions themselves are smooth, with continuous first and second
+
+12
+00:01:02,820 --> 00:01:07,900
+derivatives, the approximation can follow the solution much more closely.
+
+13
+00:01:12,161 --> 00:01:18,192
+Here is the cubic B spline, S of x. It is built from cubic pieces on the intervals
+
+14
+00:01:18,242 --> 00:01:21,603
+from minus two to two, and it is zero outside.
+
+15
+00:01:21,653 --> 00:01:27,758
+Each piece is chosen so that S, its first derivative, and its second derivative are
+
+16
+00:01:27,808 --> 00:01:28,870
+all continuous.
+
+17
+00:01:31,392 --> 00:01:37,092
+Let us check two values. At zero, one quarter of eight minus four, which is one.
+
+18
+00:01:37,142 --> 00:01:41,046
+At one, one quarter of one cubed, which is one quarter.
+
+19
+00:01:41,096 --> 00:01:46,580
+So S has its peak value one at the centre, and one quarter at the neighbours.
+
+20
+00:01:51,174 --> 00:01:56,114
+Let us verify the smoothness at x equals one, where two cubic pieces meet.
+
+21
+00:01:56,164 --> 00:02:01,238
+From the left piece, S prime is one quarter of minus three times two minus x
+
+22
+00:02:01,288 --> 00:02:04,407
+squared, plus twelve times one minus x squared.
+
+23
+00:02:04,457 --> 00:02:09,937
+At one, this is minus three quarters. From the right piece, S prime is one quarter
+
+24
+00:02:09,987 --> 00:02:15,601
+of minus three times two minus x squared, which is also minus three quarters at one.
+
+25
+00:02:18,170 --> 00:02:23,089
+The second derivatives also agree: one point five from both sides.
+
+26
+00:02:23,139 --> 00:02:27,154
+So S is twice continuously differentiable at the knot.
+
+27
+00:02:27,204 --> 00:02:32,349
+The same check works at every knot. Try it yourself at x equals zero.
+
+28
+00:02:36,549 --> 00:02:44,173
+With uniform nodes x i equal to i h, we place a scaled copy of S at each node.
+
+29
+00:02:44,223 --> 00:02:49,585
+In the interior, phi i of x is S of x minus x i over h.
+
+30
+00:02:51,983 --> 00:02:56,671
+But near the ends, a plain copy would not vanish at zero and one.
+
+31
+00:02:56,721 --> 00:03:02,502
+So the first two and the last two basis functions are modified, by subtracting a
+
+32
+00:03:02,552 --> 00:03:06,657
+suitable multiple of a copy centred outside the interval.
+
+33
+00:03:06,707 --> 00:03:10,082
+Then every basis function is zero at both ends.
+
+34
+00:03:12,601 --> 00:03:18,361
+Each spline is four intervals wide, so it overlaps three neighbours on each side.
+
+35
+00:03:18,411 --> 00:03:23,740
+The matrix A is now a band matrix with bandwidth seven: still sparse, still
+
+36
+00:03:23,790 --> 00:03:29,765
+symmetric positive definite. Its entries are computed by Gaussian quadrature, and it
+
+37
+00:03:29,815 --> 00:03:32,347
+is solved by Cholesky factorisation.
+
+38
+00:03:36,746 --> 00:03:39,523
+Let me draw the pattern of nonzero entries.
+
+39
+00:03:39,573 --> 00:03:44,058
+With hat functions, each row has at most three nonzeros: tridiagonal.
+
+40
+00:03:44,108 --> 00:03:49,449
+With cubic splines, each basis function overlaps three neighbours on each side, so
+
+41
+00:03:49,499 --> 00:03:54,905
+each row has up to seven nonzeros. The matrix is wider, but still mostly zeros, and
+
+42
+00:03:54,955 --> 00:03:57,994
+the cost of solving grows only linearly with n.
+
+43
+00:03:58,044 --> 00:04:03,056
+We pay a little more work per unknown, and gain two whole orders of accuracy.
+
+44
+00:04:07,686 --> 00:04:13,241
+Let us return to the example from the last lecture: minus y double prime plus pi
+
+45
+00:04:13,291 --> 00:04:18,286
+squared y equals two pi squared sine pi x, with h equals zero point one.
+
+46
+00:04:18,336 --> 00:04:23,611
+With hat functions, the largest error was four times ten to the minus three.
+
+47
+00:04:23,661 --> 00:04:29,426
+With cubic splines, the largest error is only one point four times ten to the minus
+
+48
+00:04:29,476 --> 00:04:33,490
+five. About three hundred times smaller, on the same mesh.
+
+49
+00:04:36,070 --> 00:04:42,102
+How do we know the order is four? Repeat with h equals zero point two, zero point
+
+50
+00:04:42,152 --> 00:04:48,409
+one, and zero point zero five. Each time h is halved, the error falls by a factor of
+
+51
+00:04:48,459 --> 00:04:52,313
+about sixteen. And two to the power four is sixteen.
+
+52
+00:04:52,363 --> 00:04:55,016
+That confirms order h to the fourth.
+
+53
+00:04:59,406 --> 00:05:03,790
+Rayleigh Ritz, as we stated it, needs zero boundary values.
+
+54
+00:05:03,840 --> 00:05:07,398
+What if y of zero is alpha and y of one is beta?
+
+55
+00:05:07,448 --> 00:05:12,433
+Simple. Subtract the straight line through the two boundary values.
+
+56
+00:05:12,483 --> 00:05:15,365
+The new unknown z is zero at both ends.
+
+57
+00:05:17,890 --> 00:05:24,043
+For example, minus y double prime plus y equals x, with y of zero equal to one and y
+
+58
+00:05:24,093 --> 00:05:27,956
+of one equal to two. The straight line is one plus x.
+
+59
+00:05:28,006 --> 00:05:34,085
+Substituting y equals z plus one plus x, the second derivative of the line is zero,
+
+60
+00:05:34,135 --> 00:05:38,219
+so minus z double prime plus z plus one plus x equals x.
+
+61
+00:05:38,269 --> 00:05:44,348
+That gives minus z double prime plus z equals minus one, with zero boundary values.
+
+62
+00:05:44,398 --> 00:05:46,932
+Now Rayleigh Ritz applies directly.
+
+63
+00:05:51,665 --> 00:05:57,623
+Let us finish this example with hat functions and h equals zero point two five.
+
+64
+00:05:57,673 --> 00:06:03,632
+The matrix is exactly the one from Lecture Five, because p and q are still one.
+
+65
+00:06:03,682 --> 00:06:10,020
+Only the right side changes: f is minus one, so each b i is minus one times the area
+
+66
+00:06:10,070 --> 00:06:13,595
+of the hat, which is minus zero point two five.
+
+67
+00:06:16,123 --> 00:06:22,151
+Solving gives c equal to minus zero point zero eight five seven three one, minus
+
+68
+00:06:22,201 --> 00:06:28,457
+zero point one one three seven one nine, and minus zero point zero eight five seven
+
+69
+00:06:28,507 --> 00:06:34,460
+three one. Symmetric, as expected. Then add back the straight line, one plus x.
+
+70
+00:06:36,912 --> 00:06:43,148
+The exact values are one point one six four six seven seven, one point three eight
+
+71
+00:06:43,198 --> 00:06:47,978
+six eight one nine, and one point six six four six seven seven.
+
+72
+00:06:48,028 --> 00:06:53,498
+Errors of about five times ten to the minus four, again order h squared.
+
+73
+00:06:58,164 --> 00:07:02,835
+The ideas of the last two lectures grow into the finite element method.
+
+74
+00:07:02,885 --> 00:07:08,153
+Engineers apply exactly this recipe, energy, basis functions, a sparse symmetric
+
+75
+00:07:08,203 --> 00:07:13,272
+system, in two and three dimensions, with triangles and tetrahedra instead of
+
+76
+00:07:13,322 --> 00:07:18,524
+intervals. It is used to design the Padma Bridge, high rise buildings in Dhaka,
+
+77
+00:07:18,574 --> 00:07:21,317
+aircraft wings, and mobile phone circuits.
+
+78
+00:07:21,367 --> 00:07:25,771
+What you learned today is the one dimensional heart of all of that.
+
+79
+00:07:30,154 --> 00:07:33,562
+Let me collect the common mistakes of the whole unit.
+
+80
+00:07:33,612 --> 00:07:38,979
+In linear shooting, problem one uses alpha and slope zero with r, while problem two
+
+81
+00:07:39,029 --> 00:07:44,461
+uses zero and slope one without r. In finite differences, h is b minus a over N plus
+
+82
+00:07:44,511 --> 00:07:48,116
+one, and the boundary terms must move to the right side.
+
+83
+00:07:48,166 --> 00:07:52,945
+The step size condition, h less than two over the maximum of p, must hold.
+
+84
+00:07:52,995 --> 00:07:57,383
+And Rayleigh Ritz needs self adjoint form with zero boundary values.
+
+85
+00:08:01,909 --> 00:08:05,158
+Now let us compare all the methods of this unit.
+
+86
+00:08:05,208 --> 00:08:10,656
+Shooting with RK4 is fourth order and gives y prime too, but it can be unstable.
+
+87
+00:08:10,706 --> 00:08:15,742
+Finite differences are second order, very stable, and easy to extrapolate.
+
+88
+00:08:15,792 --> 00:08:21,446
+Rayleigh Ritz with hats is second order; with cubic splines it is fourth order, and
+
+89
+00:08:21,496 --> 00:08:27,013
+gives a smooth approximation. Both Rayleigh Ritz versions need self adjoint form.
+
+90
+00:08:29,588 --> 00:08:35,014
+My advice. For a smooth, well behaved problem, shooting with RK4 is quick and
+
+91
+00:08:35,064 --> 00:08:40,276
+accurate. If shooting is unstable, use finite differences, with Richardson
+
+92
+00:08:40,326 --> 00:08:45,894
+extrapolation for accuracy. And for problems from mechanics and physics in self
+
+93
+00:08:45,944 --> 00:08:51,512
+adjoint form, Rayleigh Ritz, which grows into the finite element method, is the
+
+94
+00:08:51,562 --> 00:08:52,934
+professional choice.
+
+95
+00:08:57,495 --> 00:09:03,292
+A question for you. Pause and think. If the error is of order h to the fourth, and h
+
+96
+00:09:03,342 --> 00:09:06,912
+is halved, by what factor should the error decrease?
+
+97
+00:09:09,462 --> 00:09:12,336
+By two to the power four, that is sixteen.
+
+98
+00:09:12,386 --> 00:09:13,032
+Excellent.
+
+99
+00:09:15,472 --> 00:09:20,685
+Let me close the unit. We learned when a boundary value problem has a unique
+
+100
+00:09:20,735 --> 00:09:24,425
+solution. We aimed with linear and nonlinear shooting.
+
+101
+00:09:24,475 --> 00:09:29,620
+We built tridiagonal systems with finite differences, linear and nonlinear.
+
+102
+00:09:29,670 --> 00:09:35,438
+And we minimised energy with the Rayleigh Ritz method, using hats and cubic splines.
+
+103
+00:09:37,946 --> 00:09:43,967
+For homework, use the substitution we learned to convert minus y double prime plus y
+
+104
+00:09:44,017 --> 00:09:49,966
+equals x, with y of zero equal to one and y of one equal to two, and solve it again
+
+105
+00:09:50,016 --> 00:09:55,894
+with hat functions, this time with h equals zero point two, and compare the errors
+
+106
+00:09:55,944 --> 00:09:58,929
+with today's h equals zero point two five.
+
+107
+00:09:58,979 --> 00:10:02,037
+My dear students, this completes Unit Four.
+
+108
+00:10:02,087 --> 00:10:07,531
+These methods are used to design bridges, buildings, and electronic devices.
+
+109
+00:10:07,581 --> 00:10:10,856
+Practise them well, and believe in yourselves.
+
+110
+00:10:10,906 --> 00:10:14,976
+I wish you all good health, happiness, and great success.
+
+111
+00:10:15,026 --> 00:10:16,927
+Thank you, and Allah Hafez.

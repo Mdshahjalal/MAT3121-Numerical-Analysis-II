@@ -1,0 +1,487 @@
+1
+00:00:02,000 --> 00:00:07,962
+Assalamu alaikum, my dear students. Welcome, everyone, to Unit Three of Numerical
+
+2
+00:00:08,012 --> 00:00:13,529
+Analysis Two. Our topic is initial value problems for ordinary differential
+
+3
+00:00:13,579 --> 00:00:19,615
+equations. Today we lay the foundation and learn our first method, Euler's method.
+
+4
+00:00:21,163 --> 00:00:26,789
+By the end of this class you will be able to check whether a problem is well posed,
+
+5
+00:00:26,839 --> 00:00:32,327
+derive Euler's method and apply it by hand, and compare the actual error with the
+
+6
+00:00:32,377 --> 00:00:33,969
+theoretical error bound.
+
+7
+00:00:37,585 --> 00:00:44,272
+An initial value problem gives us the rate of change, y prime equals f of t and y,
+
+8
+00:00:44,322 --> 00:00:47,886
+and one starting value, y of a equals alpha.
+
+9
+00:00:47,936 --> 00:00:52,240
+From this information we want the whole curve y of t.
+
+10
+00:00:53,805 --> 00:00:58,422
+These problems are everywhere. A cup of tea cooling on your table.
+
+11
+00:00:58,472 --> 00:01:03,937
+The spread of dengue in a city. A swinging pendulum, a satellite in orbit, the
+
+12
+00:01:03,987 --> 00:01:08,675
+current in a circuit, the growth of a fish population in the Padma.
+
+13
+00:01:10,216 --> 00:01:15,861
+But here is the difficulty. Only a few equations can be solved by a formula.
+
+14
+00:01:15,911 --> 00:01:21,557
+Even this innocent looking Riccati equation, y prime equals t squared plus y
+
+15
+00:01:21,607 --> 00:01:27,701
+squared, has no elementary solution. And the pendulum leads to elliptic integrals.
+
+16
+00:01:29,251 --> 00:01:33,490
+So we change the question. We do not look for a formula.
+
+17
+00:01:33,540 --> 00:01:39,923
+We choose mesh points t i, equally spaced with step size h, and we compute numbers w
+
+18
+00:01:39,973 --> 00:01:43,293
+i that approximate the true values y of t i.
+
+19
+00:01:43,343 --> 00:01:48,577
+Please remember: w is our approximation, and y is the exact solution.
+
+20
+00:01:52,384 --> 00:01:57,268
+At every point of the plane, the equation gives a slope, f of t and y.
+
+21
+00:01:57,318 --> 00:02:03,118
+If we draw a small dash with that slope at many points, we get the direction field.
+
+22
+00:02:03,168 --> 00:02:07,911
+The true solution is the curve that follows these dashes everywhere.
+
+23
+00:02:07,961 --> 00:02:12,070
+Here the yellow curve is the solution of our model problem.
+
+24
+00:02:13,681 --> 00:02:17,048
+A numerical method is like a walker in this field.
+
+25
+00:02:17,098 --> 00:02:22,788
+From the current point it chooses one representative slope, phi, and steps forward a
+
+26
+00:02:22,838 --> 00:02:28,255
+distance h. All the methods of this unit differ only in how cleverly they choose
+
+27
+00:02:28,305 --> 00:02:33,790
+that slope. Euler uses the left end. Runge Kutta averages slopes inside the step.
+
+28
+00:02:33,840 --> 00:02:38,915
+Taylor uses higher derivatives. And Adams reuses slopes from earlier steps.
+
+29
+00:02:42,501 --> 00:02:46,500
+Before we compute anything, we must ask two questions.
+
+30
+00:02:46,550 --> 00:02:51,224
+Does a unique solution exist? And is it stable to small errors?
+
+31
+00:02:51,274 --> 00:02:57,524
+The key tool is the Lipschitz condition. f is Lipschitz in y if changing y changes f
+
+32
+00:02:57,574 --> 00:02:59,548
+by at most L times as much.
+
+33
+00:03:01,173 --> 00:03:04,927
+In practice we check it with the partial derivative.
+
+34
+00:03:04,977 --> 00:03:10,924
+If the partial derivative of f with respect to y is bounded by L, then by the mean
+
+35
+00:03:10,974 --> 00:03:14,289
+value theorem, f is Lipschitz with constant L.
+
+36
+00:03:15,835 --> 00:03:21,475
+The theorem says: if f is continuous and Lipschitz, the problem has exactly one
+
+37
+00:03:21,525 --> 00:03:27,381
+solution, and it is well posed. Small changes in the data cause only small changes
+
+38
+00:03:27,431 --> 00:03:33,143
+in the solution. This matters because a computer never solves the exact problem.
+
+39
+00:03:33,193 --> 00:03:36,240
+Round off and truncation always perturb it.
+
+40
+00:03:36,290 --> 00:03:40,201
+Well posedness keeps those perturbations under control.
+
+41
+00:03:43,639 --> 00:03:47,558
+Example one is our model problem for the whole unit.
+
+42
+00:03:47,608 --> 00:03:53,816
+y prime equals y minus t squared plus one, on zero to two, with y of zero equal to
+
+43
+00:03:53,866 --> 00:04:00,151
+zero point five. The partial derivative is one, so L equals one, and the problem is
+
+44
+00:04:00,201 --> 00:04:06,486
+well posed. Its exact solution is t plus one, whole squared, minus half e to the t.
+
+45
+00:04:08,115 --> 00:04:14,095
+Now a warning. For y prime equals y to the two thirds, with y of zero equal to zero,
+
+46
+00:04:14,145 --> 00:04:19,048
+the derivative blows up near zero, so there is no Lipschitz constant.
+
+47
+00:04:19,098 --> 00:04:24,791
+And indeed uniqueness fails. Both y equals zero and y equals t cubed over twenty
+
+48
+00:04:24,841 --> 00:04:29,314
+seven satisfy the equation. Which one should a computer follow?
+
+49
+00:04:29,364 --> 00:04:30,391
+It cannot know.
+
+50
+00:04:33,828 --> 00:04:39,907
+Every one step method has this form: w i plus one equals w i plus h times phi.
+
+51
+00:04:39,957 --> 00:04:45,958
+The local truncation error tau measures how badly the exact solution fails to
+
+52
+00:04:46,008 --> 00:04:52,245
+satisfy the method, per unit step. If tau is of order h to the p, the method has
+
+53
+00:04:52,295 --> 00:04:58,374
+order p, and for a stable method the global error is also of order h to the p.
+
+54
+00:05:01,816 --> 00:05:08,376
+Now our first method. Expand y about t i by Taylor's theorem with remainder.
+
+55
+00:05:08,426 --> 00:05:15,247
+The differential equation tells us y prime at t i: it is f of t i and y of t i.
+
+56
+00:05:16,734 --> 00:05:21,633
+Drop the remainder, replace y by w, and we have Euler's method.
+
+57
+00:05:21,683 --> 00:05:23,282
+Simple and beautiful.
+
+58
+00:05:24,761 --> 00:05:29,084
+Geometrically, we follow the tangent line for a distance h.
+
+59
+00:05:29,134 --> 00:05:34,494
+Because the true curve bends, each step misses a little, and these misses
+
+60
+00:05:34,544 --> 00:05:40,423
+accumulate. The remainder divided by h is the local truncation error, h over two
+
+61
+00:05:40,473 --> 00:05:44,499
+times y double prime. So Euler's method is first order.
+
+62
+00:05:48,127 --> 00:05:54,131
+Now the main theorem. Suppose f is Lipschitz with constant L, and the second
+
+63
+00:05:54,181 --> 00:06:00,584
+derivative of y is bounded by M. Then the error at t i is at most h M over two L,
+
+64
+00:06:00,634 --> 00:06:04,248
+times e to the L times t i minus a, minus one.
+
+65
+00:06:04,298 --> 00:06:09,107
+Notice the factor h: halve the step, and you halve the bound.
+
+66
+00:06:10,746 --> 00:06:16,819
+The proof is short. Subtract the Euler step from the Taylor expansion, where e i is
+
+67
+00:06:16,869 --> 00:06:21,540
+the error. Take absolute values and use the Lipschitz condition.
+
+68
+00:06:21,590 --> 00:06:27,441
+Each step multiplies the old error by at most one plus h L, and adds a new local
+
+69
+00:06:27,491 --> 00:06:27,883
+error.
+
+70
+00:06:29,504 --> 00:06:35,766
+A lemma, proved by induction using one plus s less than e to the s, unwinds this
+
+71
+00:06:35,816 --> 00:06:42,235
+recursion. Put s equals h L, t equals h squared M over two, and the starting error
+
+72
+00:06:42,285 --> 00:06:45,233
+zero, and we obtain exactly the bound.
+
+73
+00:06:46,790 --> 00:06:53,149
+One practical warning. With round off delta in every step, the bound gains a term
+
+74
+00:06:53,199 --> 00:06:59,163
+delta over h. So making h extremely small eventually makes the answer worse.
+
+75
+00:07:02,842 --> 00:07:09,006
+Let us solve the model problem with step size zero point two, so N equals ten.
+
+76
+00:07:09,056 --> 00:07:11,715
+Substitute f into Euler's formula.
+
+77
+00:07:13,194 --> 00:07:20,485
+Step one. t zero is zero, so f is zero point five plus one, that is one point five.
+
+78
+00:07:20,535 --> 00:07:24,376
+Times zero point two gives zero point three.
+
+79
+00:07:24,426 --> 00:07:26,941
+So w one is zero point eight.
+
+80
+00:07:28,518 --> 00:07:34,882
+Step two. t one is zero point two, and its square is zero point zero four.
+
+81
+00:07:34,932 --> 00:07:41,816
+f equals one point seven six, times zero point two is zero point three five two.
+
+82
+00:07:41,866 --> 00:07:44,849
+So w two is one point one five two.
+
+83
+00:07:46,422 --> 00:07:53,047
+Step three. Subtract zero point one six. f is one point nine nine two, the increment
+
+84
+00:07:53,097 --> 00:07:59,562
+is zero point three nine eight four, and w three is one point five five zero four.
+
+85
+00:08:03,108 --> 00:08:07,672
+For the bound, y double prime is two minus half e to the t.
+
+86
+00:08:07,722 --> 00:08:14,006
+It falls from one point five to minus one point six nine, so the largest absolute
+
+87
+00:08:14,056 --> 00:08:18,307
+value is one point six nine four five, at t equals two.
+
+88
+00:08:18,357 --> 00:08:24,876
+With L equals one, the bound is zero point one six nine four five times e to the t i
+
+89
+00:08:24,926 --> 00:08:25,658
+minus one.
+
+90
+00:08:27,370 --> 00:08:30,728
+Continuing to t equals two, we get this table.
+
+91
+00:08:30,778 --> 00:08:36,211
+The actual error grows roughly linearly, and always stays below the bound.
+
+92
+00:08:36,261 --> 00:08:40,804
+The bound grows exponentially, so it is safe, but pessimistic.
+
+93
+00:08:42,352 --> 00:08:48,214
+Now halve the step to zero point one. The error at t equals two drops from zero
+
+94
+00:08:48,264 --> 00:08:52,553
+point four four to zero point two four. It roughly halves.
+
+95
+00:08:52,603 --> 00:08:57,342
+That is first order convergence, exactly as the theory predicts.
+
+96
+00:09:01,142 --> 00:09:06,861
+Now a real life problem. A cup of tea at ninety degrees Celsius is placed in a room
+
+97
+00:09:06,911 --> 00:09:12,699
+at twenty five degrees. Newton's law of cooling says the temperature falls at a rate
+
+98
+00:09:12,749 --> 00:09:15,827
+proportional to the difference from the room.
+
+99
+00:09:15,877 --> 00:09:21,596
+Here k is zero point one per minute, so L equals zero point one, and the problem is
+
+100
+00:09:21,646 --> 00:09:22,360
+well posed.
+
+101
+00:09:24,038 --> 00:09:30,264
+Take a step of two minutes. Euler's formula becomes T i minus zero point two times T
+
+102
+00:09:30,314 --> 00:09:35,942
+i minus twenty five. After two minutes: ninety minus thirteen, seventy seven
+
+103
+00:09:35,992 --> 00:09:39,602
+degrees. After four minutes: sixty six point six.
+
+104
+00:09:39,652 --> 00:09:43,114
+After six minutes: fifty eight point two eight.
+
+105
+00:09:44,738 --> 00:09:50,789
+The exact solution gives seventy eight point two two, sixty eight point five seven,
+
+106
+00:09:50,839 --> 00:09:52,700
+and sixty point six seven.
+
+107
+00:09:54,173 --> 00:10:00,026
+Notice that Euler is always too low. The cooling curve is convex, so every tangent
+
+108
+00:10:00,076 --> 00:10:06,073
+line lies below it. Understanding the geometry tells you the direction of the error,
+
+109
+00:10:06,123 --> 00:10:08,016
+even before you compute it.
+
+110
+00:10:11,587 --> 00:10:14,681
+A question for you. Pause the video and think.
+
+111
+00:10:14,731 --> 00:10:18,576
+If we halve h, what happens to the error at a fixed time?
+
+112
+00:10:21,126 --> 00:10:24,972
+It roughly halves, because Euler's method is first order.
+
+113
+00:10:25,022 --> 00:10:25,655
+Very good.
+
+114
+00:10:27,192 --> 00:10:31,717
+To summarise. Check the Lipschitz condition for well posedness.
+
+115
+00:10:31,767 --> 00:10:36,583
+Euler follows the tangent line. Its truncation error is of order h.
+
+116
+00:10:36,633 --> 00:10:40,650
+And the error bound grows exponentially, but it is safe.
+
+117
+00:10:42,195 --> 00:10:47,807
+For homework, solve y prime equals y minus t, with y of zero equal to two, step zero
+
+118
+00:10:47,857 --> 00:10:50,638
+point one, up to t equals zero point five.
+
+119
+00:10:50,688 --> 00:10:53,941
+You should get three point one one zero five one.
+
+120
+00:10:53,991 --> 00:10:59,333
+In the next lecture we make Euler much more accurate with the Modified Euler and
+
+121
+00:10:59,383 --> 00:11:04,726
+Taylor methods. My dear students, I wish you all good health and success in your
+
+122
+00:11:04,776 --> 00:11:07,152
+studies. Thank you, and Allah Hafez.

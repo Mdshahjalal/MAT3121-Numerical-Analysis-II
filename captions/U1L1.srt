@@ -1,0 +1,535 @@
+1
+00:00:02,000 --> 00:00:07,890
+Assalamu alaikum, my dear students. Welcome to Unit One of Numerical Analysis Two:
+
+2
+00:00:07,940 --> 00:00:12,237
+iterative techniques in matrix algebra. This is Lecture One.
+
+3
+00:00:12,287 --> 00:00:18,177
+Today we ask why we iterate at all, and we build the tools that measure whether an
+
+4
+00:00:18,227 --> 00:00:21,871
+iteration converges: norms and the spectral radius.
+
+5
+00:00:23,489 --> 00:00:29,281
+By the end of this class you will be able to compute vector and matrix norms, find
+
+6
+00:00:29,331 --> 00:00:34,695
+the spectral radius, and decide whether the powers of a matrix tend to zero.
+
+7
+00:00:37,999 --> 00:00:44,892
+Every engineering model, a bridge, a circuit, a heated plate, ends in one equation.
+
+8
+00:00:44,942 --> 00:00:47,401
+A x equals b, with n unknowns.
+
+9
+00:00:48,885 --> 00:00:54,019
+Gaussian elimination solves it in about two thirds n cubed operations.
+
+10
+00:00:54,069 --> 00:01:00,166
+For a modest model with one hundred thousand unknowns, that is two thirds of ten to
+
+11
+00:01:00,216 --> 00:01:05,647
+the fifteen, roughly six point seven times ten to the fourteen operations.
+
+12
+00:01:07,195 --> 00:01:10,915
+There is a second problem. Such matrices are sparse.
+
+13
+00:01:10,965 --> 00:01:16,860
+In a plate, each node touches only four neighbours, so almost every entry is zero.
+
+14
+00:01:16,910 --> 00:01:21,065
+Elimination fills those zeros in, and the memory explodes.
+
+15
+00:01:21,115 --> 00:01:25,487
+Third, round off errors pile up through all those operations.
+
+16
+00:01:27,105 --> 00:01:31,966
+An iterative method starts from a guess and improves it, step by step.
+
+17
+00:01:32,016 --> 00:01:37,720
+Each step costs one sparse matrix vector product, and an error made in one step is
+
+18
+00:01:37,770 --> 00:01:39,544
+damped by the later steps.
+
+19
+00:01:42,834 --> 00:01:45,959
+Let me show you the idea with a calculator.
+
+20
+00:01:46,009 --> 00:01:50,241
+Type one, and press cosine. Press cosine again, and again.
+
+21
+00:01:51,715 --> 00:01:57,741
+Zero point five four, then zero point eight five eight, then zero point six five
+
+22
+00:01:57,791 --> 00:02:02,375
+four, zero point seven nine three, zero point seven zero one.
+
+23
+00:02:02,425 --> 00:02:07,236
+The numbers swing from side to side, but the swing gets smaller.
+
+24
+00:02:08,788 --> 00:02:14,552
+And they settle at zero point seven three nine zero eight five, the point where x
+
+25
+00:02:14,602 --> 00:02:20,294
+equals cosine x. In the picture, the cobweb spirals into the crossing of the two
+
+26
+00:02:20,344 --> 00:02:20,797
+curves.
+
+27
+00:02:24,189 --> 00:02:27,000
+For a linear system we do exactly the same thing.
+
+28
+00:02:28,050 --> 00:02:32,885
+We rewrite A x equals b as x equals T x plus c, and we repeat.
+
+29
+00:02:32,935 --> 00:02:39,346
+Different choices of T will give the Jacobi, Gauss Seidel and S O R methods of the
+
+30
+00:02:39,396 --> 00:02:40,607
+coming lectures.
+
+31
+00:02:42,243 --> 00:02:48,943
+Now subtract the two equations. The error at step k is T times the error at step k
+
+32
+00:02:48,993 --> 00:02:51,412
+minus one. Apply this k times.
+
+33
+00:02:52,894 --> 00:02:56,003
+So the whole unit comes down to one question.
+
+34
+00:02:56,053 --> 00:03:01,758
+Does T to the power k go to zero? To answer it, we must first learn to measure the
+
+35
+00:03:01,808 --> 00:03:04,075
+size of a vector and of a matrix.
+
+36
+00:03:07,365 --> 00:03:11,916
+A norm is a length. It obeys four rules. It is never negative.
+
+37
+00:03:11,966 --> 00:03:16,591
+It is zero only for the zero vector. It scales with the vector.
+
+38
+00:03:16,641 --> 00:03:22,602
+And it obeys the triangle inequality: one side of a triangle is never longer than
+
+39
+00:03:22,652 --> 00:03:24,308
+the other two together.
+
+40
+00:03:25,931 --> 00:03:31,510
+Three norms serve us in this course. The one norm adds the absolute values.
+
+41
+00:03:31,560 --> 00:03:34,963
+The two norm is the ordinary Euclidean length.
+
+42
+00:03:35,013 --> 00:03:40,067
+And the infinity norm takes the largest component in absolute value.
+
+43
+00:03:41,617 --> 00:03:46,086
+Here are the unit balls in the plane, all vectors of length one.
+
+44
+00:03:46,136 --> 00:03:51,593
+For the one norm a diamond, for the two norm a circle, for the infinity norm a
+
+45
+00:03:51,643 --> 00:03:55,335
+square. Different shapes, but the same idea of small.
+
+46
+00:03:58,749 --> 00:04:02,453
+Let us compute. Take x equals three, minus four.
+
+47
+00:04:03,853 --> 00:04:06,470
+The one norm: three plus four, seven.
+
+48
+00:04:07,870 --> 00:04:13,495
+The two norm: the square root of nine plus sixteen, which is the root of twenty
+
+49
+00:04:13,545 --> 00:04:16,943
+five, five. The famous three four five triangle.
+
+50
+00:04:18,415 --> 00:04:22,845
+The infinity norm: the larger of three and four, which is four.
+
+51
+00:04:24,245 --> 00:04:28,738
+Notice the order. Infinity norm, then two norm, then one norm.
+
+52
+00:04:28,788 --> 00:04:34,307
+This order holds for every vector, and the norms are never wildly different.
+
+53
+00:04:34,357 --> 00:04:38,704
+So convergence in one norm means convergence in all of them.
+
+54
+00:04:42,001 --> 00:04:47,650
+How big is a matrix? We ask how much it can stretch a vector of length one.
+
+55
+00:04:47,700 --> 00:04:51,069
+This is the natural, or induced, matrix norm.
+
+56
+00:04:52,545 --> 00:04:57,404
+Two consequences follow at once, and we will use them all unit long.
+
+57
+00:04:57,454 --> 00:05:01,807
+The norm of A x is at most the norm of A times the norm of x.
+
+58
+00:05:01,857 --> 00:05:06,282
+And the norm of a product is at most the product of the norms.
+
+59
+00:05:07,826 --> 00:05:13,718
+For the infinity norm there is a beautiful shortcut: the largest absolute row sum.
+
+60
+00:05:13,768 --> 00:05:17,340
+For the one norm: the largest absolute column sum.
+
+61
+00:05:17,390 --> 00:05:19,876
+Rows for infinity, columns for one.
+
+62
+00:05:21,421 --> 00:05:27,066
+The two norm is harder. It is the square root of the largest eigenvalue of A
+
+63
+00:05:27,116 --> 00:05:30,363
+transpose A. It is called the spectral norm.
+
+64
+00:05:33,712 --> 00:05:37,694
+Our example matrix is one, two, minus one, three.
+
+65
+00:05:39,094 --> 00:05:43,642
+The row sums are one plus two, three, and one plus three, four.
+
+66
+00:05:43,692 --> 00:05:49,553
+So the infinity norm is four. The column sums are one plus one, two, and two plus
+
+67
+00:05:49,603 --> 00:05:52,253
+three, five. So the one norm is five.
+
+68
+00:05:53,799 --> 00:05:57,063
+For the two norm, first form A transpose A.
+
+69
+00:05:57,113 --> 00:06:01,609
+Row one: one times one plus minus one times minus one, two.
+
+70
+00:06:01,659 --> 00:06:05,076
+Off the diagonal: two minus three, minus one.
+
+71
+00:06:05,126 --> 00:06:07,619
+Corner: four plus nine, thirteen.
+
+72
+00:06:09,250 --> 00:06:15,309
+Its trace is fifteen and its determinant is twenty six minus one, twenty five.
+
+73
+00:06:15,359 --> 00:06:21,730
+So the eigenvalues solve mu squared minus fifteen mu plus twenty five equals zero.
+
+74
+00:06:23,208 --> 00:06:26,733
+The larger is thirteen point zero nine zero two.
+
+75
+00:06:26,783 --> 00:06:31,575
+Its square root, three point six one eight zero, is the two norm.
+
+76
+00:06:34,799 --> 00:06:38,167
+Now the most important number of this unit.
+
+77
+00:06:38,217 --> 00:06:43,651
+The spectral radius of A is the largest eigenvalue in absolute value.
+
+78
+00:06:45,130 --> 00:06:49,161
+For our matrix, expand the characteristic determinant.
+
+79
+00:06:49,211 --> 00:06:53,090
+One minus lambda times three minus lambda, plus two.
+
+80
+00:06:54,566 --> 00:06:58,461
+The discriminant is sixteen minus twenty, negative.
+
+81
+00:06:58,511 --> 00:07:02,483
+So the eigenvalues are complex: two plus or minus i.
+
+82
+00:07:02,533 --> 00:07:06,350
+Their modulus is the square root of four plus one.
+
+83
+00:07:07,905 --> 00:07:12,523
+Compare the four numbers. Spectral radius two point two four.
+
+84
+00:07:12,573 --> 00:07:16,273
+Two norm three point six two. Infinity norm four.
+
+85
+00:07:16,323 --> 00:07:20,175
+One norm five. The spectral radius is the smallest.
+
+86
+00:07:20,225 --> 00:07:21,706
+Is that an accident?
+
+87
+00:07:25,486 --> 00:07:28,995
+No accident. Here is the proof, in two lines.
+
+88
+00:07:29,045 --> 00:07:34,530
+Let lambda be any eigenvalue, with eigenvector x scaled to length one.
+
+89
+00:07:36,010 --> 00:07:42,350
+Then the size of lambda equals the norm of lambda x, which equals the norm of A x,
+
+90
+00:07:42,400 --> 00:07:45,546
+which is at most the norm of A times one.
+
+91
+00:07:47,024 --> 00:07:51,459
+This holds for every eigenvalue, so it holds for the largest.
+
+92
+00:07:51,509 --> 00:07:55,945
+Every natural norm is an upper bound for the spectral radius.
+
+93
+00:07:57,419 --> 00:08:00,740
+Remember this. A row sum is easy to compute.
+
+94
+00:08:00,790 --> 00:08:06,791
+An eigenvalue is not. So the theorem gives us a cheap way to bound the spectral
+
+95
+00:08:06,841 --> 00:08:07,328
+radius.
+
+96
+00:08:10,982 --> 00:08:16,164
+A matrix is called convergent when its powers tend to the zero matrix.
+
+97
+00:08:16,214 --> 00:08:19,452
+And here is the central theorem of the unit.
+
+98
+00:08:19,502 --> 00:08:21,620
+The following are equivalent.
+
+99
+00:08:23,169 --> 00:08:30,220
+The idea of the proof is simple. If A is diagonalizable, A equals V D V inverse, so
+
+100
+00:08:30,270 --> 00:08:37,150
+A to the k is V D to the k V inverse. Each lambda to the k dies away exactly when
+
+101
+00:08:37,200 --> 00:08:39,375
+its size is less than one.
+
+102
+00:08:40,946 --> 00:08:47,043
+Conversely, if some eigenvalue has size one or more, then A to the k times its
+
+103
+00:08:47,093 --> 00:08:52,401
+eigenvector is lambda to the k times v, and that never goes to zero.
+
+104
+00:08:53,880 --> 00:08:59,756
+Combine this with our earlier theorem. If any norm of A is less than one, then rho
+
+105
+00:08:59,806 --> 00:09:04,453
+is less than one, and A is convergent. But the converse is false.
+
+106
+00:09:04,503 --> 00:09:05,248
+Watch this.
+
+107
+00:09:08,733 --> 00:09:14,847
+Consider this matrix M. It is lower triangular, so its eigenvalues are on the
+
+108
+00:09:14,897 --> 00:09:19,571
+diagonal: one half, twice. The spectral radius is one half.
+
+109
+00:09:19,621 --> 00:09:23,093
+But its infinity norm is sixteen point five.
+
+110
+00:09:24,653 --> 00:09:29,758
+Write M as one half I plus N, where N has only the sixteen.
+
+111
+00:09:29,808 --> 00:09:36,660
+N squared is zero. So by the binomial theorem, M to the k is one half to the k,
+
+112
+00:09:36,710 --> 00:09:41,815
+times I, plus k times one half to the k minus one, times N.
+
+113
+00:09:43,390 --> 00:09:47,443
+Let us tabulate. For k equal one and two, sixteen.
+
+114
+00:09:47,493 --> 00:09:51,545
+For k five, five. For k ten, zero point three one.
+
+115
+00:09:51,595 --> 00:09:55,319
+For k twenty, six times ten to the minus four.
+
+116
+00:09:55,369 --> 00:09:58,027
+The entry first holds, then dies.
+
+117
+00:09:59,673 --> 00:10:02,937
+So the spectral radius decides convergence.
+
+118
+00:10:02,987 --> 00:10:08,101
+A norm is only a quick test. When the norm test fails, compute rho.
+
+119
+00:10:11,605 --> 00:10:14,703
+A quick question for you. Pause and think.
+
+120
+00:10:14,753 --> 00:10:17,926
+A matrix has infinity norm zero point nine.
+
+121
+00:10:17,976 --> 00:10:20,099
+Must its powers tend to zero?
+
+122
+00:10:22,649 --> 00:10:27,096
+Yes. Rho is at most zero point nine, which is less than one.
+
+123
+00:10:27,146 --> 00:10:27,846
+Very good.
+
+124
+00:10:29,471 --> 00:10:35,198
+To summarise. Iteration is the method of choice for large sparse systems.
+
+125
+00:10:35,248 --> 00:10:38,760
+The error obeys e k equals T to the k e zero.
+
+126
+00:10:38,810 --> 00:10:44,537
+We measure size with norms. The spectral radius is bounded by every norm.
+
+127
+00:10:44,587 --> 00:10:49,919
+And T to the k tends to zero exactly when rho of T is less than one.
+
+128
+00:10:51,557 --> 00:10:55,792
+For homework. One: find the three norms of x equals one, minus two, two.
+
+129
+00:10:55,842 --> 00:11:00,731
+Two: for the matrix B shown, find its infinity norm, its one norm, and its spectral
+
+130
+00:11:00,781 --> 00:11:03,290
+radius, and decide whether B is convergent.
+
+131
+00:11:03,340 --> 00:11:08,111
+You should get five, three and two; then zero point five, zero point six and zero
+
+132
+00:11:08,161 --> 00:11:12,634
+point five. Next time we meet our first iterative method, the Jacobi method.
+
+133
+00:11:12,684 --> 00:11:16,145
+My dear students, I wish you good health and every success.
+
+134
+00:11:16,195 --> 00:11:17,752
+Thank you, and Allah Hafez.

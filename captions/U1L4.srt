@@ -1,0 +1,451 @@
+1
+00:00:02,000 --> 00:00:07,274
+Assalamu alaikum, my dear students. Welcome to Lecture Four of Unit One.
+
+2
+00:00:07,324 --> 00:00:13,041
+Gauss Seidel was faster than Jacobi. But on the huge grids of engineering, its
+
+3
+00:00:13,091 --> 00:00:16,738
+spectral radius creeps towards one, and it crawls.
+
+4
+00:00:16,788 --> 00:00:22,876
+Today we add one parameter, omega, and turn Gauss Seidel into a much faster method:
+
+5
+00:00:22,926 --> 00:00:25,612
+successive over relaxation, or S O R.
+
+6
+00:00:27,307 --> 00:00:33,828
+By the end of this class you will be able to derive S O R from residuals, prove that
+
+7
+00:00:33,878 --> 00:00:40,399
+omega must lie between zero and two, and compute the optimal omega for a tridiagonal
+
+8
+00:00:40,449 --> 00:00:40,946
+system.
+
+9
+00:00:44,453 --> 00:00:47,763
+Let us look at Gauss Seidel from a new angle.
+
+10
+00:00:47,813 --> 00:00:53,960
+Define the residual of equation i, using the newest values available, including the
+
+11
+00:00:54,010 --> 00:00:55,752
+old value of x i itself.
+
+12
+00:00:57,301 --> 00:01:03,981
+Then the Gauss Seidel step is simply the old value plus a correction: the residual
+
+13
+00:01:04,031 --> 00:01:08,988
+divided by a i i. Gauss Seidel walks a distance r over a i i.
+
+14
+00:01:10,470 --> 00:01:16,624
+Now the idea of relaxation. If the correction points the right way but is too short,
+
+15
+00:01:16,674 --> 00:01:22,015
+why not walk a little further? Multiply the correction by a factor omega.
+
+16
+00:01:25,239 --> 00:01:31,533
+Substitute the residual. The old value appears with weight one minus omega, and the
+
+17
+00:01:31,583 --> 00:01:37,800
+Gauss Seidel value with weight omega. S O R is a weighted average of the old value
+
+18
+00:01:37,850 --> 00:01:39,863
+and the Gauss Seidel value.
+
+19
+00:01:41,416 --> 00:01:45,925
+Three cases. Omega equal to one gives Gauss Seidel back.
+
+20
+00:01:45,975 --> 00:01:52,437
+Omega below one is under relaxation, which can rescue some divergent iterations.
+
+21
+00:01:52,487 --> 00:01:59,112
+Omega between one and two is over relaxation, which accelerates a convergent Gauss
+
+22
+00:01:59,162 --> 00:01:59,682
+Seidel.
+
+23
+00:02:01,326 --> 00:02:07,742
+In matrix form, multiply by a i i and collect the new values on the left.
+
+24
+00:02:07,792 --> 00:02:15,182
+We get D minus omega L on the left, and one minus omega D plus omega U on the right.
+
+25
+00:02:18,421 --> 00:02:25,452
+Can omega be anything? No. Kahan's theorem says the spectral radius of T omega is at
+
+26
+00:02:25,502 --> 00:02:32,197
+least the size of omega minus one. So S O R can converge only for omega strictly
+
+27
+00:02:32,247 --> 00:02:33,967
+between zero and two.
+
+28
+00:02:35,536 --> 00:02:39,277
+The proof is a beautiful use of determinants.
+
+29
+00:02:39,327 --> 00:02:45,765
+D minus omega L is lower triangular, so its determinant is the product of the
+
+30
+00:02:45,815 --> 00:02:52,505
+diagonal entries. The bracket is upper triangular, with diagonal one minus omega
+
+31
+00:02:52,555 --> 00:02:53,516
+times a i i.
+
+32
+00:02:55,169 --> 00:03:00,987
+Dividing, the determinant of T omega is one minus omega to the power n.
+
+33
+00:03:01,037 --> 00:03:07,764
+But the determinant is also the product of the eigenvalues, and each eigenvalue is
+
+34
+00:03:07,814 --> 00:03:09,417
+at most rho in size.
+
+35
+00:03:10,983 --> 00:03:17,714
+Taking the n-th root gives the theorem. If omega is zero or negative, or two or
+
+36
+00:03:17,764 --> 00:03:21,577
+more, rho is at least one and S O R diverges.
+
+37
+00:03:25,338 --> 00:03:30,754
+For symmetric positive definite matrices the window is also enough.
+
+38
+00:03:30,804 --> 00:03:37,037
+The Ostrowski Reich theorem: if A is S P D and omega is in zero to two, S O R
+
+39
+00:03:37,087 --> 00:03:39,077
+converges from any start.
+
+40
+00:03:40,640 --> 00:03:45,503
+And if A is also tridiagonal, we even know the best omega.
+
+41
+00:03:45,553 --> 00:03:52,620
+Rho of T g equals rho of T j squared, and the optimal omega is two over one plus the
+
+42
+00:03:52,670 --> 00:03:59,567
+root of one minus rho of T j squared. At that omega, the spectral radius is simply
+
+43
+00:03:59,617 --> 00:04:00,922
+omega minus one.
+
+44
+00:04:04,898 --> 00:04:11,470
+Our example, a final exam level problem. Solve this three by three system, exact
+
+45
+00:04:11,520 --> 00:04:15,858
+solution three, four, minus five, from one, one, one.
+
+46
+00:04:15,908 --> 00:04:21,322
+Compare Gauss Seidel with S O R at omega equal one point two five.
+
+47
+00:04:22,888 --> 00:04:29,520
+With omega one point two five, one minus omega is minus zero point two five, and
+
+48
+00:04:29,570 --> 00:04:33,613
+omega over four is zero point three one two five.
+
+49
+00:04:33,663 --> 00:04:38,457
+Expanding each formula gives three clean update equations.
+
+50
+00:04:41,774 --> 00:04:48,597
+Iteration one. x one: minus zero point two five, minus zero point nine three seven
+
+51
+00:04:48,647 --> 00:04:53,459
+five, plus seven point five. Six point three one two five.
+
+52
+00:04:54,943 --> 00:05:01,077
+x two uses the new x one: minus zero point nine three seven five times six point
+
+53
+00:05:01,127 --> 00:05:07,415
+three one two five, minus zero point two five, plus zero point three one two five,
+
+54
+00:05:07,465 --> 00:05:13,213
+plus nine point three seven five. Three point five one nine five three one.
+
+55
+00:05:14,768 --> 00:05:21,559
+x three uses the new x two: zero point three one two five times three point five one
+
+56
+00:05:21,609 --> 00:05:26,527
+nine five, minus zero point two five, minus seven point five.
+
+57
+00:05:26,577 --> 00:05:29,296
+Minus six point six five zero one.
+
+58
+00:05:30,859 --> 00:05:36,887
+Notice that S O R overshoots at first: x one jumps to six, past the true value
+
+59
+00:05:36,937 --> 00:05:43,277
+three. Over relaxation deliberately takes long steps, and the next iterations pull
+
+60
+00:05:43,327 --> 00:05:43,666
+back.
+
+61
+00:05:47,359 --> 00:05:51,917
+Here are seven iterations of both methods side by side.
+
+62
+00:05:53,317 --> 00:05:59,433
+After seven iterations, the S O R error is three point five times ten to the minus
+
+63
+00:05:59,483 --> 00:06:05,373
+four. Gauss Seidel's error is still one point three times ten to the minus two,
+
+64
+00:06:05,423 --> 00:06:11,689
+forty times larger. To push the error below five times ten to the minus eight, Gauss
+
+65
+00:06:11,739 --> 00:06:15,975
+Seidel needs thirty four iterations, S O R only fourteen.
+
+66
+00:06:19,804 --> 00:06:26,411
+The matrix is symmetric, positive definite and tridiagonal, so our formula applies.
+
+67
+00:06:26,461 --> 00:06:31,705
+First the Jacobi matrix: divide each row by four and change signs.
+
+68
+00:06:33,186 --> 00:06:40,238
+Its characteristic polynomial is minus lambda times lambda squared minus zero point
+
+69
+00:06:40,288 --> 00:06:47,425
+six two five. So rho of T j is the root of zero point six two five, zero point seven
+
+70
+00:06:47,475 --> 00:06:48,623
+nine zero six.
+
+71
+00:06:50,194 --> 00:06:56,717
+Then omega optimal is two over one plus the root of zero point three seven five.
+
+72
+00:06:56,767 --> 00:07:03,372
+One point two four zero four. And its spectral radius is zero point two four zero
+
+73
+00:07:03,422 --> 00:07:03,783
+four.
+
+74
+00:07:05,347 --> 00:07:11,254
+Two quick checks of the theory. First, rho of T g should equal rho of T j squared:
+
+75
+00:07:11,304 --> 00:07:16,049
+zero point seven nine zero six squared is zero point six two five.
+
+76
+00:07:16,099 --> 00:07:22,152
+Correct. Second, Kahan's bound at omega one point two five is the size of zero point
+
+77
+00:07:22,202 --> 00:07:27,383
+two five, and the actual spectral radius is exactly zero point two five.
+
+78
+00:07:27,433 --> 00:07:33,486
+Here the bound is attained: just past the optimum, rho of T omega equals omega minus
+
+79
+00:07:33,536 --> 00:07:33,776
+one.
+
+80
+00:07:35,540 --> 00:07:41,743
+Compare: Gauss Seidel has rho zero point six two five, while omega one point two
+
+81
+00:07:41,793 --> 00:07:45,417
+five gives zero point two five, almost optimal.
+
+82
+00:07:45,467 --> 00:07:49,091
+The curve shows rho of T omega for every omega.
+
+83
+00:07:49,141 --> 00:07:55,500
+It falls steeply to the minimum, then rises along the Kahan line, omega minus one.
+
+84
+00:07:59,119 --> 00:08:06,035
+One more, Practice Problem Two, part b. Find omega optimal for four x one minus x
+
+85
+00:08:06,085 --> 00:08:13,086
+two equals two, minus x one plus four x two minus x three equals four, minus x two
+
+86
+00:08:13,136 --> 00:08:15,580
+plus four x three equals ten.
+
+87
+00:08:17,152 --> 00:08:21,700
+The Jacobi matrix has one quarter on both off diagonals.
+
+88
+00:08:21,750 --> 00:08:28,598
+Its characteristic polynomial is minus lambda times lambda squared minus one eighth.
+
+89
+00:08:28,648 --> 00:08:31,636
+So rho of T j is one over root eight.
+
+90
+00:08:33,201 --> 00:08:39,291
+Then omega optimal is two over one plus the root of seven eighths: one point zero
+
+91
+00:08:39,341 --> 00:08:45,658
+three three four. Here the gain is small, because Gauss Seidel is already fast, with
+
+92
+00:08:45,708 --> 00:08:51,647
+rho one eighth. S O R matters most when rho of T j is close to one, as on large
+
+93
+00:08:51,697 --> 00:08:52,102
+grids.
+
+94
+00:08:55,479 --> 00:09:01,551
+A word on the future. S O R was the workhorse of the nineteen sixties and seventies.
+
+95
+00:09:01,601 --> 00:09:07,090
+Today, for very large symmetric positive definite systems, engineers use the
+
+96
+00:09:07,140 --> 00:09:12,993
+conjugate gradient method and its preconditioned versions, which build on exactly
+
+97
+00:09:13,043 --> 00:09:18,677
+the ideas of this unit: matrix vector products, norms and spectral properties.
+
+98
+00:09:22,323 --> 00:09:28,661
+A question for you. Pause and think. A student uses omega equal to two point one.
+
+99
+00:09:28,711 --> 00:09:29,687
+What happens?
+
+100
+00:09:32,237 --> 00:09:37,629
+By Kahan's theorem, rho is at least one point one, so S O R diverges.
+
+101
+00:09:37,679 --> 00:09:38,418
+Very good.
+
+102
+00:09:39,975 --> 00:09:45,267
+To summarise. S O R multiplies the Gauss Seidel correction by omega.
+
+103
+00:09:45,317 --> 00:09:51,394
+It can converge only for omega between zero and two, and for S P D matrices it
+
+104
+00:09:51,444 --> 00:09:57,914
+always does. For S P D tridiagonal matrices, the optimal omega is two over one plus
+
+105
+00:09:57,964 --> 00:10:03,412
+root one minus rho j squared, and it can save more than half the work.
+
+106
+00:10:05,048 --> 00:10:08,174
+For homework, Practice Problem Two, part c.
+
+107
+00:10:08,224 --> 00:10:14,158
+Apply S O R with omega one point one to the system on the board, from zero, until
+
+108
+00:10:14,208 --> 00:10:17,926
+the relative change is below ten to the minus five.
+
+109
+00:10:17,976 --> 00:10:23,983
+Your first iterate is zero point five five, one point two five one two five, three
+
+110
+00:10:24,033 --> 00:10:29,819
+point zero nine four one. You should reach one, two, three in seven iterations.
+
+111
+00:10:29,869 --> 00:10:36,024
+Next time we turn from linear systems to eigenvalues, with Gerschgorin's circles and
+
+112
+00:10:36,074 --> 00:10:41,712
+the power method. My dear students, I wish you good health and every success.
+
+113
+00:10:41,762 --> 00:10:43,707
+Thank you, and Allah Hafez.

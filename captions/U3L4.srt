@@ -1,0 +1,451 @@
+1
+00:00:02,000 --> 00:00:06,239
+Assalamu alaikum, my dear students. Welcome to Lecture Four.
+
+2
+00:00:06,289 --> 00:00:10,099
+So far, to get more accuracy, we used better formulas.
+
+3
+00:00:10,149 --> 00:00:16,104
+Today we learn a completely different and very clever idea: compute with two or more
+
+4
+00:00:16,154 --> 00:00:20,465
+step sizes, and then combine the answers to cancel the error.
+
+5
+00:00:20,515 --> 00:00:22,037
+This is extrapolation.
+
+6
+00:00:23,723 --> 00:00:29,547
+By the end of this class you will be able to explain Richardson extrapolation, carry
+
+7
+00:00:29,597 --> 00:00:34,931
+out Gragg's modified midpoint rule, and build an extrapolation table by hand.
+
+8
+00:00:38,151 --> 00:00:44,606
+Suppose we compute a quantity M with a step size h, and call the answer N of h.
+
+9
+00:00:44,656 --> 00:00:51,357
+Suppose the error contains only even powers of h: K one h squared, plus K two h to
+
+10
+00:00:51,407 --> 00:00:53,169
+the fourth, and so on.
+
+11
+00:00:54,733 --> 00:01:00,593
+Now repeat with half the step. Every h squared becomes h squared over four.
+
+12
+00:01:01,993 --> 00:01:06,113
+Multiply the second line by four and subtract the first.
+
+13
+00:01:06,163 --> 00:01:12,294
+The h squared terms cancel completely. We get a new approximation whose error is of
+
+14
+00:01:12,344 --> 00:01:17,879
+order h to the fourth. Two rough answers combine into one excellent answer.
+
+15
+00:01:19,428 --> 00:01:24,897
+Think of two students measuring the length of the Jamuna bridge with two different
+
+16
+00:01:24,947 --> 00:01:30,417
+rulers. Both are wrong, but if we know how each error depends on the ruler, we can
+
+17
+00:01:30,467 --> 00:01:33,244
+combine their answers to remove the error.
+
+18
+00:01:33,294 --> 00:01:35,667
+That is the spirit of extrapolation.
+
+19
+00:01:39,050 --> 00:01:44,841
+Let us see it work on something familiar from Numerical Analysis One: the central
+
+20
+00:01:44,891 --> 00:01:48,590
+difference for the derivative of e to the x at zero.
+
+21
+00:01:48,640 --> 00:01:54,575
+The true value is one. The central difference has an error with only even powers of
+
+22
+00:01:54,625 --> 00:01:54,719
+h.
+
+23
+00:01:56,336 --> 00:02:01,954
+With h equals zero point two, we get one point zero zero six six eight.
+
+24
+00:02:02,004 --> 00:02:07,383
+With h equals zero point one, one point zero zero one six six eight.
+
+25
+00:02:07,433 --> 00:02:13,850
+Errors of about seven times ten to the minus three and two times ten to the minus
+
+26
+00:02:13,900 --> 00:02:14,329
+three.
+
+27
+00:02:15,968 --> 00:02:21,034
+Now combine: four times the second, minus the first, divided by three.
+
+28
+00:02:21,084 --> 00:02:24,614
+We get zero point nine nine nine nine nine seven.
+
+29
+00:02:24,664 --> 00:02:28,853
+The error has dropped to three times ten to the minus six.
+
+30
+00:02:28,903 --> 00:02:31,849
+Almost a thousand times better, for free.
+
+31
+00:02:35,652 --> 00:02:38,751
+Can we use the same trick on Euler's method?
+
+32
+00:02:38,801 --> 00:02:44,692
+Yes, but carefully. Euler's error expansion contains all powers of h, starting with
+
+33
+00:02:44,742 --> 00:02:50,704
+h to the first. So with half the step, the leading error is only halved, not divided
+
+34
+00:02:50,754 --> 00:02:56,430
+by four. The right combination is two times the half step answer, minus the full
+
+35
+00:02:56,480 --> 00:02:57,289
+step answer.
+
+36
+00:02:58,976 --> 00:03:04,648
+For our model problem at t equals two, Euler with h equals zero point two gave four
+
+37
+00:03:04,698 --> 00:03:10,370
+point eight six five seven eight. With h equals zero point one, five point zero six
+
+38
+00:03:10,420 --> 00:03:16,023
+three five zero. Now two times the second minus the first gives five point two six
+
+39
+00:03:16,073 --> 00:03:21,745
+one two two. The error drops from zero point two four to zero point zero four four.
+
+40
+00:03:21,795 --> 00:03:24,847
+Five times better, from two cheap Euler runs.
+
+41
+00:03:26,523 --> 00:03:31,236
+But notice: one extrapolation with Euler gains only one order.
+
+42
+00:03:31,286 --> 00:03:35,384
+With even powers, each extrapolation gains two orders.
+
+43
+00:03:35,434 --> 00:03:41,146
+That is why we now look for a method whose error has only even powers of h.
+
+44
+00:03:44,687 --> 00:03:51,332
+For differential equations we need a method whose error has only even powers of h.
+
+45
+00:03:51,382 --> 00:03:58,189
+Gragg found one. To advance from t to t plus h, choose an even number q, and use the
+
+46
+00:03:58,239 --> 00:04:00,965
+small step h zero equals h over q.
+
+47
+00:04:02,528 --> 00:04:08,638
+Start with one Euler step. Then leap frog with the midpoint formula: each new value
+
+48
+00:04:08,688 --> 00:04:14,798
+uses the value two steps back, plus two h zero times the slope at the middle point.
+
+49
+00:04:16,273 --> 00:04:19,345
+Finally, smooth the end point by averaging.
+
+50
+00:04:19,395 --> 00:04:24,790
+This smoothing step is what gives the beautiful even power error expansion.
+
+51
+00:04:29,448 --> 00:04:33,722
+We do this for q equals two, four, six, eight, and so on.
+
+52
+00:04:33,772 --> 00:04:39,791
+Each gives a first column value y j one. Then we fill the table with the Neville
+
+53
+00:04:39,841 --> 00:04:45,481
+form of Richardson's formula. Each new column gains two orders of accuracy.
+
+54
+00:04:47,033 --> 00:04:52,197
+We stop when two successive diagonal values agree within the tolerance.
+
+55
+00:04:52,247 --> 00:04:58,366
+If they do not, we reduce h. This is the famous Bulirsch Stoer method, used for very
+
+56
+00:04:58,416 --> 00:05:04,095
+high accuracy problems such as computing the orbits of planets and spacecraft.
+
+57
+00:05:07,442 --> 00:05:13,657
+Let us approximate y of zero point two for our model problem, in a single step h
+
+58
+00:05:13,707 --> 00:05:19,610
+equals zero point two. First, q equals two, so h zero equals zero point one.
+
+59
+00:05:19,660 --> 00:05:25,876
+The Euler start gives w one equals zero point five plus zero point one times one
+
+60
+00:05:25,926 --> 00:05:29,087
+point five, which is zero point six five.
+
+61
+00:05:30,722 --> 00:05:38,114
+The midpoint leap: w two equals w zero plus two times zero point one times f of zero
+
+62
+00:05:38,164 --> 00:05:45,378
+point one and zero point six five. f there is one point six four, so w two is zero
+
+63
+00:05:45,428 --> 00:05:47,327
+point eight two eight.
+
+64
+00:05:48,904 --> 00:05:54,963
+Now smooth. f of zero point two and zero point eight two eight is one point seven
+
+65
+00:05:55,013 --> 00:06:01,298
+eight eight. So y zero one equals half of zero point eight two eight plus zero point
+
+66
+00:06:01,348 --> 00:06:07,558
+six five plus zero point one seven eight eight, which is zero point eight two eight
+
+67
+00:06:07,608 --> 00:06:07,935
+four.
+
+68
+00:06:11,359 --> 00:06:15,948
+Next, q equals four, so h zero equals zero point zero five.
+
+69
+00:06:15,998 --> 00:06:19,801
+The Euler start gives zero point five seven five.
+
+70
+00:06:19,851 --> 00:06:26,170
+Then the leap frog steps give zero point six five seven two five, then zero point
+
+71
+00:06:26,220 --> 00:06:32,382
+seven three nine seven two five, then zero point eight two eight nine seven two
+
+72
+00:06:32,432 --> 00:06:32,775
+five.
+
+73
+00:06:34,490 --> 00:06:41,141
+Smoothing: f of zero point two and zero point eight two eight nine seven two five is
+
+74
+00:06:41,191 --> 00:06:44,971
+one point seven eight eight nine seven two five.
+
+75
+00:06:45,021 --> 00:06:51,432
+So y one one equals zero point eight two nine zero seven three zero six two five.
+
+76
+00:06:54,742 --> 00:07:00,916
+Now the magic. q one over q zero is two, so the denominator is two squared minus
+
+77
+00:07:00,966 --> 00:07:07,139
+one, three. y one two equals y one one, plus the difference zero point zero zero
+
+78
+00:07:07,189 --> 00:07:13,674
+zero six seven three over three. This gives zero point eight two nine two nine seven
+
+79
+00:07:13,724 --> 00:07:15,152
+four one six seven.
+
+80
+00:07:16,785 --> 00:07:22,993
+Compare the errors. y zero one had an error of nine times ten to the minus four.
+
+81
+00:07:23,043 --> 00:07:26,591
+y one one had two times ten to the minus four.
+
+82
+00:07:26,641 --> 00:07:32,536
+But y one two has an error of only one point two times ten to the minus six.
+
+83
+00:07:32,586 --> 00:07:36,682
+One subtraction gained two hundred times in accuracy.
+
+84
+00:07:40,067 --> 00:07:44,721
+Continuing with q equals six and eight, we get this full table.
+
+85
+00:07:44,771 --> 00:07:50,993
+Look at the diagonal. The last entry, y three four, is zero point eight two nine two
+
+86
+00:07:51,043 --> 00:07:56,966
+nine eight six two zero nine. The exact value is the same to ten decimal places.
+
+87
+00:07:57,016 --> 00:08:01,147
+Its error is about five times ten to the minus thirteen.
+
+88
+00:08:02,771 --> 00:08:09,186
+For comparison, one RK4 step with h equals zero point two had an error of five times
+
+89
+00:08:09,236 --> 00:08:15,036
+ten to the minus six. Extrapolation is ten million times more accurate here.
+
+90
+00:08:15,086 --> 00:08:20,885
+Of course, it costs many more function evaluations, so it is best for smooth
+
+91
+00:08:20,935 --> 00:08:24,272
+problems where very high accuracy is needed.
+
+92
+00:08:27,948 --> 00:08:34,166
+Let us be honest about the cost. To fill a table with q equals two, four, six and
+
+93
+00:08:34,216 --> 00:08:38,655
+eight, we need about twenty evaluations of f for one step.
+
+94
+00:08:38,705 --> 00:08:43,530
+RK4 needs only four. So extrapolation is not always the winner.
+
+95
+00:08:45,085 --> 00:08:50,541
+Extrapolation is the right choice when the solution is smooth and we need very many
+
+96
+00:08:50,591 --> 00:08:55,915
+correct digits, for example in celestial mechanics, or when we must check another
+
+97
+00:08:55,965 --> 00:09:01,487
+method's answer. It also gives a built in error estimate: the difference between two
+
+98
+00:09:01,537 --> 00:09:06,728
+diagonal entries. If the solution has sharp corners or is stiff, the even power
+
+99
+00:09:06,778 --> 00:09:10,775
+expansion breaks down, and extrapolation loses its advantage.
+
+100
+00:09:14,467 --> 00:09:20,427
+A question for you. Pause and think. Why do we use Gragg's method, and not Euler's
+
+101
+00:09:20,477 --> 00:09:22,845
+method, inside the extrapolation?
+
+102
+00:09:25,395 --> 00:09:31,355
+Because Gragg's error has only even powers of h, so each extrapolation removes two
+
+103
+00:09:31,405 --> 00:09:33,261
+orders at once. Excellent.
+
+104
+00:09:34,808 --> 00:09:40,335
+To summarise. Richardson extrapolation combines results from two step sizes to
+
+105
+00:09:40,385 --> 00:09:46,198
+cancel the leading error. Gragg's modified midpoint rule has an error expansion in
+
+106
+00:09:46,248 --> 00:09:51,918
+even powers. The Neville table builds higher and higher orders, and the Bulirsch
+
+107
+00:09:51,968 --> 00:09:55,279
+Stoer method stops when the diagonal converges.
+
+108
+00:09:56,894 --> 00:10:02,250
+For homework, compute y two one with q equals six yourself, and check that you get
+
+109
+00:10:02,300 --> 00:10:05,348
+zero point eight two nine one nine eight three.
+
+110
+00:10:05,398 --> 00:10:10,688
+In the next lecture we move from single equations to systems, and to higher order
+
+111
+00:10:10,738 --> 00:10:13,523
+equations like the spring and the pendulum.
+
+112
+00:10:13,573 --> 00:10:17,347
+My dear students, I wish you all the best in your studies.
+
+113
+00:10:17,397 --> 00:10:19,127
+Thank you, and Allah Hafez.

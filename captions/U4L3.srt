@@ -1,0 +1,439 @@
+1
+00:00:02,000 --> 00:00:06,108
+Assalamu alaikum, my dear students. Welcome to Lecture Three.
+
+2
+00:00:06,158 --> 00:00:10,334
+Shooting methods march from one end, and they can be unstable.
+
+3
+00:00:10,384 --> 00:00:15,923
+Today we learn a global method. We replace the derivatives by differences at every
+
+4
+00:00:15,973 --> 00:00:21,171
+mesh point at once, and both boundary conditions are built in from the start.
+
+5
+00:00:21,221 --> 00:00:23,693
+This is the finite difference method.
+
+6
+00:00:25,366 --> 00:00:31,125
+By the end of this class you will be able to derive the finite difference equations,
+
+7
+00:00:31,175 --> 00:00:36,934
+state when the system has a unique solution, solve it efficiently with the Crout, or
+
+8
+00:00:36,984 --> 00:00:41,775
+Thomas, algorithm, and improve the answer by Richardson extrapolation.
+
+9
+00:00:45,063 --> 00:00:49,967
+Divide the interval a to b into N plus one equal parts.
+
+10
+00:00:50,017 --> 00:00:57,532
+So h equals b minus a over N plus one. The unknowns are the N interior values, w one
+
+11
+00:00:57,582 --> 00:01:04,737
+to w N. The two end values are known: w zero is alpha, and w N plus one is beta.
+
+12
+00:01:08,258 --> 00:01:13,858
+Expand y at x i plus one and x i minus one about x i by Taylor's theorem.
+
+13
+00:01:13,908 --> 00:01:19,507
+If we add the two expansions, the odd terms cancel, and we get the second
+
+14
+00:01:19,557 --> 00:01:24,227
+derivative. If we subtract them, we get the first derivative.
+
+15
+00:01:24,277 --> 00:01:27,710
+Both formulas have errors of order h squared.
+
+16
+00:01:29,342 --> 00:01:32,247
+You know these from Numerical Analysis One.
+
+17
+00:01:32,297 --> 00:01:37,814
+Geometrically, the second difference measures how far the middle point lies below
+
+18
+00:01:37,864 --> 00:01:42,488
+the average of its two neighbours. That is the bending of the curve.
+
+19
+00:01:46,046 --> 00:01:53,003
+Now substitute both formulas into the linear equation y double prime equals p y
+
+20
+00:01:53,053 --> 00:01:57,172
+prime plus q y plus r, at every interior point.
+
+21
+00:01:58,660 --> 00:02:05,540
+Multiply by minus h squared, and collect the coefficients of w i minus one, w i, and
+
+22
+00:02:05,590 --> 00:02:10,160
+w i plus one. Please write this boxed formula carefully.
+
+23
+00:02:10,210 --> 00:02:12,717
+It is the heart of the lecture.
+
+24
+00:02:14,282 --> 00:02:18,355
+Each equation involves only three neighbouring unknowns.
+
+25
+00:02:18,405 --> 00:02:23,877
+So the matrix is tridiagonal: nonzero only on the main diagonal and its two
+
+26
+00:02:23,927 --> 00:02:29,988
+neighbours. In the first and last rows, the known values alpha and beta move to the
+
+27
+00:02:30,038 --> 00:02:33,595
+right hand side. Students often forget this step.
+
+28
+00:02:37,207 --> 00:02:43,764
+The theorem. If p, q and r are continuous, q is non negative, and h is less than two
+
+29
+00:02:43,814 --> 00:02:50,057
+over L, where L is the maximum of the absolute value of p, then the system has a
+
+30
+00:02:50,107 --> 00:02:55,091
+unique solution, and the truncation error is of order h squared.
+
+31
+00:02:56,648 --> 00:03:02,527
+Why? When h is less than two over L, both one plus h over two p, and one minus h
+
+32
+00:03:02,577 --> 00:03:08,752
+over two p, are positive. So the off diagonal entries add up to exactly two, and the
+
+33
+00:03:08,802 --> 00:03:12,902
+diagonal is two plus h squared q, which is at least two.
+
+34
+00:03:12,952 --> 00:03:19,053
+The matrix is diagonally dominant, so it is nonsingular, and no pivoting is needed.
+
+35
+00:03:22,681 --> 00:03:27,643
+A tridiagonal system must never be solved by full Gaussian elimination.
+
+36
+00:03:27,693 --> 00:03:33,573
+The Crout, or Thomas, algorithm factorises it in one forward sweep, and solves it in
+
+37
+00:03:33,623 --> 00:03:39,080
+one backward sweep. It costs about eight N operations, instead of two thirds N
+
+38
+00:03:39,130 --> 00:03:44,728
+cubed. For N equal to one thousand, that is eight thousand operations instead of
+
+39
+00:03:44,778 --> 00:03:46,775
+almost seven hundred million.
+
+40
+00:03:50,228 --> 00:03:56,802
+Now an examination problem. y double prime equals y prime plus two y plus cosine x,
+
+41
+00:03:56,852 --> 00:04:03,426
+on zero to pi over two, with y of zero equal to minus zero point three, and y of pi
+
+42
+00:04:03,476 --> 00:04:08,853
+over two equal to minus zero point one. Take h equals pi over eight.
+
+43
+00:04:08,903 --> 00:04:14,279
+The exact solution is minus one tenth of sine x plus three cosine x.
+
+44
+00:04:15,919 --> 00:04:19,338
+Here p is one, q is two, and r is cosine x.
+
+45
+00:04:19,388 --> 00:04:25,872
+Check the theorem: q is positive, L is one, and h is zero point three nine three,
+
+46
+00:04:25,922 --> 00:04:30,470
+much less than two. So there are three interior unknowns.
+
+47
+00:04:32,032 --> 00:04:38,214
+The three coefficients are the same in every row: minus one point one nine six three
+
+48
+00:04:38,264 --> 00:04:44,075
+five, two point three zero eight four two five, and minus zero point eight zero
+
+49
+00:04:44,125 --> 00:04:45,188
+three six five.
+
+50
+00:04:48,868 --> 00:04:55,385
+The right side. In row one, minus h squared cosine pi over eight, plus one point one
+
+51
+00:04:55,435 --> 00:05:01,639
+nine six three five times alpha. In row two, only minus h squared cosine pi over
+
+52
+00:05:01,689 --> 00:05:07,814
+four. In row three, minus h squared cosine three pi over eight, plus zero point
+
+53
+00:05:07,864 --> 00:05:10,707
+eight zero three six five times beta.
+
+54
+00:05:14,264 --> 00:05:20,672
+Forward sweep. l one is two point three zero eight four, u one is minus zero point
+
+55
+00:05:20,722 --> 00:05:26,185
+three four eight one, and z one is minus zero point two one seven two.
+
+56
+00:05:26,235 --> 00:05:32,485
+Then l two is two point three zero eight four minus one point one nine six three
+
+57
+00:05:32,535 --> 00:05:38,627
+times zero point three four eight one, which is one point eight nine one nine.
+
+58
+00:05:38,677 --> 00:05:44,927
+u two is minus zero point four two four eight, and z two is minus zero point one
+
+59
+00:05:44,977 --> 00:05:51,227
+nine five zero. Finally l three is one point eight zero zero two, and z three is
+
+60
+00:05:51,277 --> 00:05:54,141
+minus zero point two zero seven zero.
+
+61
+00:05:56,014 --> 00:06:04,294
+Backward sweep. w three is z three. Then w two is z two minus u two times w three,
+
+62
+00:06:04,344 --> 00:06:08,662
+and w one is z one minus u one times w two.
+
+63
+00:06:11,935 --> 00:06:17,402
+Compare with the exact values. The errors are of order ten to the minus four.
+
+64
+00:06:17,452 --> 00:06:22,059
+With only three unknowns and such a big step, that is quite good.
+
+65
+00:06:22,109 --> 00:06:26,931
+The error is order h squared, so halving h divides it by about four.
+
+66
+00:06:30,310 --> 00:06:35,823
+Now a real engineering application. A metal fin on a motor or a computer chip
+
+67
+00:06:35,873 --> 00:06:41,747
+carries heat away into the air. Its temperature T obeys T double prime equals four
+
+68
+00:06:41,797 --> 00:06:46,515
+times T minus twenty, where twenty degrees is the air temperature.
+
+69
+00:06:46,565 --> 00:06:51,572
+The base is held at one hundred degrees, and the tip at forty degrees.
+
+70
+00:06:51,622 --> 00:06:54,461
+Let us use h equals zero point two five.
+
+71
+00:06:56,150 --> 00:07:00,231
+Here p is zero, q is four, and r is minus eighty.
+
+72
+00:07:00,281 --> 00:07:07,227
+So every row reads minus w i minus one, plus two point two five w i, minus w i plus
+
+73
+00:07:07,277 --> 00:07:13,043
+one, equals zero point zero six two five times eighty, which is five.
+
+74
+00:07:13,093 --> 00:07:18,269
+The first row gains one hundred, and the last row gains forty.
+
+75
+00:07:19,922 --> 00:07:25,273
+The Thomas sweep gives l values two point two five, one point eight zero five six,
+
+76
+00:07:25,323 --> 00:07:30,543
+and one point six nine six two. Back substitution gives the temperatures seventy
+
+77
+00:07:30,593 --> 00:07:36,076
+point zero seven, fifty two point six five, and forty three point four zero degrees.
+
+78
+00:07:36,126 --> 00:07:41,346
+The exact values are sixty nine point eight four, fifty two point four zero, and
+
+79
+00:07:41,396 --> 00:07:46,747
+forty three point two four. Errors of about a quarter of a degree, with only three
+
+80
+00:07:46,797 --> 00:07:47,340
+unknowns.
+
+81
+00:07:51,224 --> 00:07:55,151
+In most problems, p, q and r change from row to row.
+
+82
+00:07:55,201 --> 00:08:01,423
+Here is row one of the textbook example from Lecture One, with h equals zero point
+
+83
+00:08:01,473 --> 00:08:07,848
+one. At x one equals one point one, p is minus two over one point one, q is two over
+
+84
+00:08:07,898 --> 00:08:13,813
+one point two one, and r is sine of log one point one, over one point two one.
+
+85
+00:08:15,443 --> 00:08:21,659
+The diagonal entry is two plus zero point zero one times q one, which is two point
+
+86
+00:08:21,709 --> 00:08:27,925
+zero one six five two nine. The super diagonal is minus, one minus zero point zero
+
+87
+00:08:27,975 --> 00:08:33,044
+five p one, which is minus one point zero nine zero nine zero nine.
+
+88
+00:08:33,094 --> 00:08:39,310
+And the right side includes the boundary term one plus zero point zero five p one,
+
+89
+00:08:39,360 --> 00:08:41,221
+times alpha equal to one.
+
+90
+00:08:44,766 --> 00:08:51,395
+Because the error expansion contains only even powers of h, Richardson extrapolation
+
+91
+00:08:51,445 --> 00:08:54,894
+works beautifully, exactly as in Unit Three.
+
+92
+00:08:54,944 --> 00:08:59,427
+Combine the results for h and h over two at common nodes.
+
+93
+00:09:00,986 --> 00:09:07,079
+In the textbook example from Lecture One, with h equals zero point one, the finite
+
+94
+00:09:07,129 --> 00:09:11,499
+difference error is about four times ten to the minus five.
+
+95
+00:09:11,549 --> 00:09:17,793
+After two levels of extrapolation, using h over two and h over four, the error falls
+
+96
+00:09:17,843 --> 00:09:21,014
+to about six times ten to the minus eleven.
+
+97
+00:09:21,064 --> 00:09:22,737
+A million times better.
+
+98
+00:09:26,464 --> 00:09:32,681
+A question for you. Pause and think. For y double prime equals ten y prime plus y,
+
+99
+00:09:32,731 --> 00:09:36,731
+what is the largest step size allowed by the theorem?
+
+100
+00:09:39,281 --> 00:09:44,658
+L is ten, so h must be less than two over ten, which is zero point two.
+
+101
+00:09:44,708 --> 00:09:45,422
+Very good.
+
+102
+00:09:46,975 --> 00:09:53,266
+To summarise. Central differences turn the boundary value problem into a tridiagonal
+
+103
+00:09:53,316 --> 00:09:59,381
+linear system. It has a unique solution when q is non negative and h is less than
+
+104
+00:09:59,431 --> 00:10:05,421
+two over L. The Thomas algorithm solves it in order N operations, and Richardson
+
+105
+00:10:05,471 --> 00:10:09,120
+extrapolation improves the accuracy dramatically.
+
+106
+00:10:10,746 --> 00:10:16,218
+For homework, repeat the exam problem with h equals pi over sixteen, and apply one
+
+107
+00:10:16,268 --> 00:10:21,875
+Richardson step at the common nodes. You should reach errors of about four times ten
+
+108
+00:10:21,925 --> 00:10:27,195
+to the minus six. In the next lecture we extend finite differences to nonlinear
+
+109
+00:10:27,245 --> 00:10:32,246
+problems, using Newton's method. My dear students, I wish you all the best.
+
+110
+00:10:32,296 --> 00:10:34,064
+Thank you, and Allah Hafez.

@@ -1,0 +1,447 @@
+1
+00:00:02,000 --> 00:00:07,333
+Assalamu alaikum, my dear students. Welcome to Lecture Six of Unit One.
+
+2
+00:00:07,383 --> 00:00:11,200
+The power method gives us one eigenvalue at a time.
+
+3
+00:00:11,250 --> 00:00:17,493
+To find all eigenvalues of a symmetric matrix, we first simplify the matrix without
+
+4
+00:00:17,543 --> 00:00:23,483
+changing its eigenvalues. Today's tool is a mirror: the Householder reflection.
+
+5
+00:00:25,110 --> 00:00:30,987
+By the end of this class you will be able to prove that a Householder matrix is a
+
+6
+00:00:31,037 --> 00:00:37,133
+symmetric orthogonal reflection, derive the working formulas, and reduce a symmetric
+
+7
+00:00:37,183 --> 00:00:40,060
+four by four matrix to tridiagonal form.
+
+8
+00:00:43,357 --> 00:00:49,482
+Our final method for all eigenvalues, the Q R method of next lecture, is fast only
+
+9
+00:00:49,532 --> 00:00:55,280
+for tridiagonal matrices. A tridiagonal matrix has non zeros only on the main
+
+10
+00:00:55,330 --> 00:01:01,530
+diagonal and its two neighbours. So we want a matrix with the same eigenvalues, but
+
+11
+00:01:01,580 --> 00:01:03,262
+with this simple shape.
+
+12
+00:01:04,888 --> 00:01:09,654
+Similar matrices, P inverse A P, have the same eigenvalues.
+
+13
+00:01:09,704 --> 00:01:15,858
+If P is orthogonal, P inverse is P transpose, and symmetry is preserved too.
+
+14
+00:01:15,908 --> 00:01:20,675
+Householder does the job with only n minus two reflections.
+
+15
+00:01:24,279 --> 00:01:29,283
+Take a unit vector w, so w transpose w equals one.
+
+16
+00:01:29,333 --> 00:01:34,539
+The Householder matrix is I minus two w w transpose.
+
+17
+00:01:36,040 --> 00:01:41,357
+It is clearly symmetric. And its square is the identity.
+
+18
+00:01:41,407 --> 00:01:48,641
+Expand: I, minus four w w transpose, plus four w times w transpose w times w
+
+19
+00:01:48,691 --> 00:01:54,870
+transpose. Since w transpose w is one, the last two terms cancel.
+
+20
+00:01:56,462 --> 00:02:03,341
+So P is symmetric and orthogonal. Geometrically, P x equals x minus two times w
+
+21
+00:02:03,391 --> 00:02:10,358
+transpose x, times w. It reverses the component of x along w and keeps the rest.
+
+22
+00:02:10,408 --> 00:02:15,884
+P is a mirror, reflecting through the plane perpendicular to w.
+
+23
+00:02:19,306 --> 00:02:24,390
+The first step. We want zeros in column one, below the sub diagonal.
+
+24
+00:02:24,440 --> 00:02:30,506
+Choose w with first component zero, so the first row and column of P are those of
+
+25
+00:02:30,556 --> 00:02:36,697
+the identity. Then we need P to map the column below the diagonal onto alpha times
+
+26
+00:02:36,747 --> 00:02:38,358
+the first unit vector.
+
+27
+00:02:39,984 --> 00:02:46,102
+Finding alpha is easy. A reflection preserves length, so alpha squared is the sum of
+
+28
+00:02:46,152 --> 00:02:48,010
+the squares of the column.
+
+29
+00:02:49,484 --> 00:02:56,259
+Finding w. Write the condition component by component, and let r be w transpose
+
+30
+00:02:56,309 --> 00:03:03,257
+times the column. Then a j one minus two w j r equals alpha in the first position
+
+31
+00:03:03,307 --> 00:03:04,898
+and zero elsewhere.
+
+32
+00:03:06,471 --> 00:03:10,064
+Substitute these back into the definition of r.
+
+33
+00:03:10,114 --> 00:03:16,498
+Multiply by two r. We get two r squared equals alpha squared minus alpha a two one.
+
+34
+00:03:19,726 --> 00:03:25,497
+One more decision: the sign of alpha. If alpha had the same sign as a two one, the
+
+35
+00:03:25,547 --> 00:03:29,970
+difference a two one minus alpha could cancel catastrophically.
+
+36
+00:03:30,020 --> 00:03:33,448
+So we always choose alpha with the opposite sign.
+
+37
+00:03:33,498 --> 00:03:36,359
+Here are the working formulas for step k.
+
+38
+00:03:37,972 --> 00:03:43,535
+If the column already has zeros below the sub diagonal, skip that step.
+
+39
+00:03:43,585 --> 00:03:48,595
+And if a k plus one k is zero, take alpha equal to minus root q.
+
+40
+00:03:50,074 --> 00:03:55,753
+Let us see the danger with numbers. Suppose the column is one, and a tiny ten to the
+
+41
+00:03:55,803 --> 00:03:58,618
+minus eight. Then q is almost exactly one.
+
+42
+00:03:58,668 --> 00:04:04,279
+With the wrong sign, alpha is plus one, and a two one minus alpha is one minus one,
+
+43
+00:04:04,329 --> 00:04:08,508
+a difference of nearly equal numbers, which rounding destroys.
+
+44
+00:04:08,558 --> 00:04:13,896
+With the correct sign, alpha is minus one, and the difference is two, perfectly
+
+45
+00:04:13,946 --> 00:04:14,237
+safe.
+
+46
+00:04:17,904 --> 00:04:22,825
+Reduce this symmetric four by four matrix to tridiagonal form.
+
+47
+00:04:24,225 --> 00:04:28,600
+Step one, column one. q is one plus four plus four, nine.
+
+48
+00:04:28,650 --> 00:04:32,481
+Since a two one is positive, alpha is minus three.
+
+49
+00:04:33,959 --> 00:04:38,457
+Two r squared is nine minus minus three times one, twelve.
+
+50
+00:04:38,507 --> 00:04:44,965
+So r is root six, two point four four nine five, and two r is four point eight nine
+
+51
+00:04:45,015 --> 00:04:45,357
+nine.
+
+52
+00:04:46,914 --> 00:04:53,840
+Now w. w two is one plus three, over two root six, which is two over root six.
+
+53
+00:04:53,890 --> 00:05:00,279
+w three is minus two over two root six. w four is two over two root six.
+
+54
+00:05:03,625 --> 00:05:10,570
+The entries of P are one minus two w i squared on the diagonal, and minus two w i w
+
+55
+00:05:10,620 --> 00:05:17,649
+j off it. For example, one minus two times four sixths is minus one third, and minus
+
+56
+00:05:17,699 --> 00:05:22,115
+two times two times minus one over six is two thirds.
+
+57
+00:05:23,684 --> 00:05:30,068
+Check the design. P maps the column one, minus two, two to minus three, zero, zero,
+
+58
+00:05:30,118 --> 00:05:33,711
+which is alpha, zero, zero. Exactly as planned.
+
+59
+00:05:35,189 --> 00:05:38,744
+Then A two is P A P. Column one is now done.
+
+60
+00:05:41,928 --> 00:05:46,189
+Why did the first row also become four, minus three, zero, zero?
+
+61
+00:05:46,239 --> 00:05:51,576
+Because we multiply by P on both sides. Multiplying on the left creates zeros in
+
+62
+00:05:51,626 --> 00:05:56,829
+column one. Multiplying on the right does the same for row one, and since A is
+
+63
+00:05:56,879 --> 00:06:02,419
+symmetric, the result stays symmetric. Row one and column one are now finished, and
+
+64
+00:06:02,469 --> 00:06:04,372
+they will never change again.
+
+65
+00:06:07,927 --> 00:06:12,222
+In practice, never multiply three full matrices.
+
+66
+00:06:12,272 --> 00:06:19,646
+Compute u equals A w, the scalar K equals w transpose u, and z equals u minus K w.
+
+67
+00:06:19,696 --> 00:06:25,441
+Then P A P is A minus two w z transpose minus two z w transpose.
+
+68
+00:06:25,491 --> 00:06:29,877
+That costs order n squared per step, not n cubed.
+
+69
+00:06:31,549 --> 00:06:37,494
+For our step, u is two point four four nine, two point zero four one, minus two
+
+70
+00:06:37,544 --> 00:06:40,834
+point zero four one, one point two two five.
+
+71
+00:06:40,884 --> 00:06:46,905
+K is three. And z is two point four four nine, minus zero point four zero eight,
+
+72
+00:06:46,955 --> 00:06:52,370
+minus zero point eight one six, zero. This formula gives the same A two.
+
+73
+00:06:55,940 --> 00:07:02,101
+Step two works on column two of A two, below the sub diagonal: one and four thirds.
+
+74
+00:07:02,151 --> 00:07:05,768
+q is one plus sixteen ninths, twenty five ninths.
+
+75
+00:07:05,818 --> 00:07:09,884
+a three two is positive, so alpha is minus five thirds.
+
+76
+00:07:11,434 --> 00:07:16,784
+Two r squared is twenty five ninths plus five thirds, forty ninths.
+
+77
+00:07:16,834 --> 00:07:21,863
+So r is root twenty over three, one point four nine zero seven.
+
+78
+00:07:23,344 --> 00:07:29,021
+w three is one plus five thirds, over two r: two over root five.
+
+79
+00:07:29,071 --> 00:07:33,764
+w four is four thirds over two r: one over root five.
+
+80
+00:07:35,254 --> 00:07:41,844
+P two acts only on the last two coordinates: minus zero point six, minus zero point
+
+81
+00:07:41,894 --> 00:07:45,524
+eight, minus zero point eight, zero point six.
+
+82
+00:07:45,574 --> 00:07:49,764
+A reflection acting only on the last two coordinates.
+
+83
+00:07:53,406 --> 00:07:58,220
+And here is the result. A three is symmetric and tridiagonal.
+
+84
+00:07:59,620 --> 00:08:05,271
+Always check. The trace is preserved: four plus two plus three minus one is eight,
+
+85
+00:08:05,321 --> 00:08:11,041
+and four plus three point three three plus minus one point three two plus one point
+
+86
+00:08:11,091 --> 00:08:16,603
+nine eight seven is also eight. The sum of squares of all entries, the Frobenius
+
+87
+00:08:16,653 --> 00:08:21,817
+norm squared, is fifty eight for both. And both matrices have the same four
+
+88
+00:08:21,867 --> 00:08:22,652
+eigenvalues.
+
+89
+00:08:26,089 --> 00:08:32,256
+How much work is this? With the fast update, the whole reduction costs about four
+
+90
+00:08:32,306 --> 00:08:38,090
+thirds n cubed operations, done once. After that, every Q R iteration on the
+
+91
+00:08:38,140 --> 00:08:41,852
+tridiagonal matrix costs only order n operations.
+
+92
+00:08:41,902 --> 00:08:48,300
+This is exactly how professional libraries, such as LAPACK, inside MATLAB and NumPy,
+
+93
+00:08:48,350 --> 00:08:51,524
+compute eigenvalues of symmetric matrices.
+
+94
+00:08:53,231 --> 00:08:58,697
+Where is it used? A structural engineer modelling a building with thousands of
+
+95
+00:08:58,747 --> 00:09:04,002
+floors and joints needs all its natural frequencies, to keep them away from
+
+96
+00:09:04,052 --> 00:09:09,801
+earthquake and wind frequencies. The stiffness matrix is symmetric, so Householder
+
+97
+00:09:09,851 --> 00:09:12,488
+followed by Q R is the standard route.
+
+98
+00:09:16,127 --> 00:09:22,210
+A question for you. Pause and think. A two one is minus four, and q is twenty five.
+
+99
+00:09:22,260 --> 00:09:23,244
+What is alpha?
+
+100
+00:09:25,794 --> 00:09:29,808
+a two one is negative, so alpha is positive: plus five.
+
+101
+00:09:29,858 --> 00:09:30,547
+Very good.
+
+102
+00:09:32,095 --> 00:09:37,198
+To summarise. A Householder matrix is a symmetric orthogonal mirror.
+
+103
+00:09:37,248 --> 00:09:43,336
+With w chosen by the working formulas, n minus two reflections reduce a symmetric
+
+104
+00:09:43,386 --> 00:09:49,398
+matrix to a similar tridiagonal matrix. Choose the sign of alpha opposite to a k
+
+105
+00:09:49,448 --> 00:09:53,641
+plus one k. Check with the trace and the Frobenius norm.
+
+106
+00:09:55,269 --> 00:10:01,351
+For homework, Practice Problem Four. Reduce the matrix on the board to tridiagonal
+
+107
+00:10:01,401 --> 00:10:07,559
+form. In step one, q is nine, alpha is minus three, two r squared is fifteen, and w
+
+108
+00:10:07,609 --> 00:10:13,766
+is zero, zero point nine one three, zero point three six five, zero point one eight
+
+109
+00:10:13,816 --> 00:10:18,178
+three. Your final answer should match the one on the board.
+
+110
+00:10:18,228 --> 00:10:24,386
+Next time, the Q R method, which finds all the eigenvalues of a tridiagonal matrix.
+
+111
+00:10:24,436 --> 00:10:28,798
+My dear students, I wish you good health and every success.
+
+112
+00:10:28,848 --> 00:10:30,817
+Thank you, and Allah Hafez.

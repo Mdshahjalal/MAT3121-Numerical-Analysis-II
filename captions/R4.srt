@@ -1,0 +1,403 @@
+1
+00:00:02,000 --> 00:00:07,715
+Assalamu alaikum, my dear students. Welcome to the review of Unit Four, boundary
+
+2
+00:00:07,765 --> 00:00:11,390
+value problems for ordinary differential equations.
+
+3
+00:00:11,440 --> 00:00:17,371
+Today we compare the three big ideas of the unit, solve one problem by two methods,
+
+4
+00:00:17,421 --> 00:00:21,190
+and improve the answer with Richardson extrapolation.
+
+5
+00:00:24,906 --> 00:00:30,153
+By the end of this review you should be able to set up and solve any two point
+
+6
+00:00:30,203 --> 00:00:32,937
+boundary value problem in an examination.
+
+7
+00:00:38,255 --> 00:00:43,014
+A boundary value problem gives one condition at each end of the interval.
+
+8
+00:00:43,064 --> 00:00:48,548
+That changes everything: we cannot simply march from one end, because we do not know
+
+9
+00:00:48,598 --> 00:00:50,063
+the slope at the start.
+
+10
+00:00:53,695 --> 00:00:59,171
+We met three approaches. Shooting guesses the missing slope and corrects it.
+
+11
+00:00:59,221 --> 00:01:04,989
+Finite differences replace derivatives by difference quotients and solve one big
+
+12
+00:01:05,039 --> 00:01:10,225
+system. Rayleigh Ritz minimises an energy over a set of basis functions.
+
+13
+00:01:15,807 --> 00:01:20,234
+Before computing, ask whether the problem has a unique solution.
+
+14
+00:01:20,284 --> 00:01:25,621
+For the linear problem, if p, q and r are continuous on the interval and q is
+
+15
+00:01:25,671 --> 00:01:29,119
+positive there, the solution exists and is unique.
+
+16
+00:01:29,169 --> 00:01:34,576
+For the nonlinear problem, the conditions are on the partial derivatives of f.
+
+17
+00:01:38,286 --> 00:01:41,791
+Without these conditions anything can happen.
+
+18
+00:01:41,841 --> 00:01:48,031
+For example, y double prime plus y equals zero, with y of zero and y of pi both
+
+19
+00:01:48,081 --> 00:01:53,640
+equal to zero, has infinitely many solutions, every multiple of sine x.
+
+20
+00:01:53,690 --> 00:01:57,668
+Here q is minus one, so the theorem does not apply.
+
+21
+00:02:03,951 --> 00:02:09,182
+The finite difference system is tridiagonal, so we never use full Gaussian
+
+22
+00:02:09,232 --> 00:02:14,821
+elimination. The Thomas algorithm, which is Crout factorisation for tridiagonal
+
+23
+00:02:14,871 --> 00:02:19,960
+matrices, needs about eight N operations, instead of two thirds N cubed.
+
+24
+00:02:20,010 --> 00:02:25,812
+With a thousand unknowns that is eight thousand operations instead of almost seven
+
+25
+00:02:25,862 --> 00:02:26,954
+hundred million.
+
+26
+00:02:32,634 --> 00:02:38,229
+Linear shooting solves two initial value problems: problem one with the correct
+
+27
+00:02:38,279 --> 00:02:42,874
+start and zero slope, problem two with zero start and unit slope.
+
+28
+00:02:42,924 --> 00:02:47,161
+Then it combines them so that the right end condition holds.
+
+29
+00:02:50,804 --> 00:02:58,005
+Linear finite differences for y double prime equals p y prime plus q y plus r give a
+
+30
+00:02:58,055 --> 00:03:05,084
+tridiagonal system. It has a unique solution when q is positive and h is less than
+
+31
+00:03:05,134 --> 00:03:07,328
+two over the maximum of p.
+
+32
+00:03:11,001 --> 00:03:17,164
+For nonlinear problems, shooting uses Newton on the slope t, with the derivative z
+
+33
+00:03:17,214 --> 00:03:23,453
+from the variational equation. Nonlinear finite differences use Newton on the whole
+
+34
+00:03:23,503 --> 00:03:26,180
+vector, with a tridiagonal Jacobian.
+
+35
+00:03:31,892 --> 00:03:38,958
+Here is our exam problem. Solve y double prime equals y, with y of zero equal to one
+
+36
+00:03:39,008 --> 00:03:43,362
+and y of one equal to e, using h equal to one third.
+
+37
+00:03:43,412 --> 00:03:46,158
+The exact solution is e to the x.
+
+38
+00:03:49,827 --> 00:03:56,210
+Here p is zero, q is one and r is zero. So the diagonal is two plus h squared, two
+
+39
+00:03:56,260 --> 00:04:00,839
+point one one one one, and the off diagonals are minus one.
+
+40
+00:04:00,889 --> 00:04:04,212
+The boundary values move to the right side.
+
+41
+00:04:07,869 --> 00:04:14,123
+The determinant is two point one one one one squared minus one, three point four
+
+42
+00:04:14,173 --> 00:04:20,742
+five six eight. By Cramer's rule, w one is one point three nine seven one, and w two
+
+43
+00:04:20,792 --> 00:04:23,342
+is one point nine four nine four.
+
+44
+00:04:26,999 --> 00:04:32,851
+Compare with e to the one third, one point three nine five six, and e to the two
+
+45
+00:04:32,901 --> 00:04:38,900
+thirds, one point nine four seven seven. The errors are about one point five times
+
+46
+00:04:38,950 --> 00:04:44,653
+ten to the minus three, as expected for a second order method with h equal one
+
+47
+00:04:44,703 --> 00:04:45,096
+third.
+
+48
+00:04:50,657 --> 00:04:55,051
+Now halve the step: h equal one sixth gives five unknowns.
+
+49
+00:04:55,101 --> 00:05:01,488
+At the same two points we get one point three nine five nine eight two and one point
+
+50
+00:05:01,538 --> 00:05:03,403
+nine four eight one five.
+
+51
+00:05:07,057 --> 00:05:13,142
+Since the error is of order h squared, combine four times the fine value minus the
+
+52
+00:05:13,192 --> 00:05:17,407
+coarse value, over three. The leading error term cancels.
+
+53
+00:05:20,981 --> 00:05:26,499
+The errors drop from one and a half thousandths to about six millionths at both
+
+54
+00:05:26,549 --> 00:05:31,080
+points. One cheap combination gave us more than two extra digits.
+
+55
+00:05:36,658 --> 00:05:40,261
+Now solve the same problem by linear shooting.
+
+56
+00:05:40,311 --> 00:05:46,455
+Problem one: y one equals cosh x, with y one of zero equal one and slope zero.
+
+57
+00:05:46,505 --> 00:05:51,617
+Problem two: y two equals sinh x, with zero start and unit slope.
+
+58
+00:05:55,276 --> 00:06:01,100
+So c is exactly one, and y equals cosh x plus sinh x, which is e to the x.
+
+59
+00:06:01,150 --> 00:06:06,894
+With exact initial value solutions, shooting reproduces the exact answer.
+
+60
+00:06:06,944 --> 00:06:13,086
+With RK4 the error would be of order h to the fourth, much smaller than finite
+
+61
+00:06:13,136 --> 00:06:14,038
+differences.
+
+62
+00:06:20,199 --> 00:06:24,915
+For a nonlinear problem the same two ideas need Newton's method.
+
+63
+00:06:24,965 --> 00:06:30,500
+In nonlinear shooting, the unknown is a single number, the initial slope t.
+
+64
+00:06:30,550 --> 00:06:36,458
+We integrate the problem and its variational equation together, four first order
+
+65
+00:06:36,508 --> 00:06:40,107
+equations, and update t until y at b equals beta.
+
+66
+00:06:43,830 --> 00:06:50,518
+In nonlinear finite differences, the unknown is the whole vector of interior values.
+
+67
+00:06:50,568 --> 00:06:57,176
+Each Newton step solves a tridiagonal system, so the cost per step is only of order
+
+68
+00:06:57,226 --> 00:06:57,337
+N.
+
+69
+00:07:00,997 --> 00:07:07,363
+A good starting guess for both is the straight line joining the two boundary values,
+
+70
+00:07:07,413 --> 00:07:10,876
+and its slope beta minus alpha over b minus a.
+
+71
+00:07:16,357 --> 00:07:22,739
+The third idea comes from physics. For minus p y prime, prime, plus q y equals f,
+
+72
+00:07:22,789 --> 00:07:29,012
+the solution minimises an energy. With piecewise linear hat functions, the Ritz
+
+73
+00:07:29,062 --> 00:07:33,300
+matrix is tridiagonal and symmetric positive definite.
+
+74
+00:07:36,959 --> 00:07:43,718
+For p and q equal to one and a uniform mesh, the entries are two over h plus two h
+
+75
+00:07:43,768 --> 00:07:49,946
+over three on the diagonal, and minus one over h plus h over six beside it.
+
+76
+00:07:55,498 --> 00:08:00,233
+Let us connect the orders with numbers you can check in Lab Four.
+
+77
+00:08:00,283 --> 00:08:06,343
+For y double prime equals four times y minus x, finite differences with h equal one
+
+78
+00:08:06,393 --> 00:08:12,232
+quarter, one eighth and one sixteenth give errors two point five, zero point six
+
+79
+00:08:12,282 --> 00:08:18,268
+nine and zero point one seven thousandths: each halving divides the error by four.
+
+80
+00:08:18,318 --> 00:08:24,451
+Shooting with RK4 gives seven times ten to the minus five, then six times ten to the
+
+81
+00:08:24,501 --> 00:08:30,414
+minus six, then five times ten to the minus seven: roughly a factor of sixteen at
+
+82
+00:08:30,464 --> 00:08:35,640
+first, then a little less, because of the second initial value problem.
+
+83
+00:08:41,919 --> 00:08:47,815
+How do we choose? For smooth, well behaved problems, shooting with RK4 is accurate
+
+84
+00:08:47,865 --> 00:08:53,544
+and simple. When the initial value problems are unstable, or the solution grows
+
+85
+00:08:53,594 --> 00:08:59,635
+fast, use finite differences. For self adjoint problems from mechanics, use Rayleigh
+
+86
+00:08:59,685 --> 00:08:59,998
+Ritz.
+
+87
+00:09:03,715 --> 00:09:09,230
+And the common mistakes. Students forget to move the boundary values to the right
+
+88
+00:09:09,280 --> 00:09:14,656
+side in the first and last equations. They mix up the signs of the h over two p
+
+89
+00:09:14,706 --> 00:09:19,740
+terms. In shooting, they use the wrong initial conditions for problem two.
+
+90
+00:09:19,790 --> 00:09:24,686
+And in Richardson extrapolation they combine values at different points.
+
+91
+00:09:30,333 --> 00:09:36,503
+A quick question. Pause and think. Finite differences with h equal one tenth give an
+
+92
+00:09:36,553 --> 00:09:39,613
+error of four times ten to the minus four.
+
+93
+00:09:39,663 --> 00:09:44,055
+Roughly what error do you expect with h equal one twentieth?
+
+94
+00:09:46,605 --> 00:09:49,591
+One quarter: about ten to the minus four.
+
+95
+00:09:49,641 --> 00:09:50,332
+Very good.
+
+96
+00:09:54,054 --> 00:09:59,886
+For revision, solve the five practice problems in the Unit Four notes, the Unit Four
+
+97
+00:09:59,936 --> 00:10:03,107
+quiz, the fourth assignment, and run Lab Four.
+
+98
+00:10:06,677 --> 00:10:11,865
+My dear students, Unit Four is complete. Our final unit takes us into two
+
+99
+00:10:11,915 --> 00:10:14,951
+dimensions: partial differential equations.
+
+100
+00:10:15,001 --> 00:10:17,893
+I wish you good health and every success.
+
+101
+00:10:17,943 --> 00:10:19,831
+Thank you, and Allah Hafez.

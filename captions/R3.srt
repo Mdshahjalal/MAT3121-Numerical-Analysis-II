@@ -1,0 +1,383 @@
+1
+00:00:02,000 --> 00:00:07,508
+Assalamu alaikum, my dear students. Welcome to the review of Unit Three, initial
+
+2
+00:00:07,558 --> 00:00:11,051
+value problems for ordinary differential equations.
+
+3
+00:00:11,101 --> 00:00:16,539
+This was our longest unit. Today we organise it into one clear picture, solve a
+
+4
+00:00:16,589 --> 00:00:22,305
+complete exam problem with three methods, and revise stability, which many students
+
+5
+00:00:22,355 --> 00:00:23,347
+find difficult.
+
+6
+00:00:27,125 --> 00:00:32,457
+By the end of this review you should be able to choose a method, carry it out by
+
+7
+00:00:32,507 --> 00:00:35,754
+hand, and explain its accuracy and its stability.
+
+8
+00:00:41,071 --> 00:00:47,618
+Every method in this unit marches the solution of y prime equals f of t and y, from
+
+9
+00:00:47,668 --> 00:00:54,056
+the initial value, one step h at a time. The well posedness theorem says a unique
+
+10
+00:00:54,106 --> 00:00:58,825
+solution exists when f satisfies a Lipschitz condition in y.
+
+11
+00:01:02,484 --> 00:01:08,188
+The unit had four families. One step methods: Euler, Taylor and Runge Kutta.
+
+12
+00:01:08,238 --> 00:01:11,898
+Extrapolation, which combines several step sizes.
+
+13
+00:01:11,948 --> 00:01:17,728
+Systems and higher order equations, which use the same formulas with vectors.
+
+14
+00:01:17,778 --> 00:01:21,514
+And multistep methods, which reuse earlier values.
+
+15
+00:01:27,135 --> 00:01:33,093
+Euler's method follows the tangent line. Its error bound grows exponentially with
+
+16
+00:01:33,143 --> 00:01:36,654
+the length of the interval, and linearly with h.
+
+17
+00:01:40,228 --> 00:01:45,052
+Modified Euler averages the slopes at the two ends of the step.
+
+18
+00:01:45,102 --> 00:01:51,087
+RK4 combines four slopes with weights one, two, two, one, like Simpson's rule.
+
+19
+00:01:54,664 --> 00:02:01,239
+The four slopes of RK4: k one at the start, k two and k three at the midpoint, k
+
+20
+00:02:01,289 --> 00:02:05,710
+four at the end. Each k already includes the factor h.
+
+21
+00:02:09,293 --> 00:02:14,875
+And the Adams pair: Adams Bashforth four predicts, Adams Moulton three corrects.
+
+22
+00:02:20,617 --> 00:02:27,379
+Here is our exam problem. Solve y prime equals t minus y, over two, with y of zero
+
+23
+00:02:27,429 --> 00:02:33,942
+equal to one, by one step of size one half, with Euler, Modified Euler and RK4.
+
+24
+00:02:33,992 --> 00:02:40,007
+The exact solution is three e to the minus t over two, plus t, minus two.
+
+25
+00:02:43,673 --> 00:02:49,762
+Euler: the slope at the start is zero minus one, over two, minus one half.
+
+26
+00:02:49,812 --> 00:02:55,155
+So w one is one minus zero point two five, zero point seven five.
+
+27
+00:02:55,205 --> 00:02:58,390
+The error is zero point zero eight six.
+
+28
+00:03:02,056 --> 00:03:08,186
+Modified Euler: the predictor is zero point seven five, the slope there is zero
+
+29
+00:03:08,236 --> 00:03:14,443
+point five minus zero point seven five, over two, minus zero point one two five.
+
+30
+00:03:14,493 --> 00:03:20,858
+Average the two slopes: w one equals one plus zero point two five times minus zero
+
+31
+00:03:20,908 --> 00:03:25,473
+point six two five, zero point eight four three seven five.
+
+32
+00:03:30,957 --> 00:03:38,210
+Now RK4, slope by slope. k one is h times f at the start: zero point five times
+
+33
+00:03:38,260 --> 00:03:42,740
+minus zero point five, minus zero point two five.
+
+34
+00:03:46,333 --> 00:03:52,984
+k two at the midpoint, with y equal one minus zero point one two five: zero point
+
+35
+00:03:53,034 --> 00:03:59,189
+five times zero point two five minus zero point eight seven five, over two.
+
+36
+00:03:59,239 --> 00:04:02,416
+Minus zero point one five six two five.
+
+37
+00:04:06,081 --> 00:04:12,592
+k three uses k two: y equals one minus zero point zero seven eight one two five.
+
+38
+00:04:12,642 --> 00:04:16,939
+That gives minus zero point one six seven nine seven.
+
+39
+00:04:16,989 --> 00:04:23,254
+And k four at the end point gives minus zero point zero eight three zero one.
+
+40
+00:04:26,918 --> 00:04:31,269
+Combine with weights one, two, two, one, divided by six.
+
+41
+00:04:31,319 --> 00:04:35,278
+w one equals zero point eight three six four three.
+
+42
+00:04:35,328 --> 00:04:40,151
+The error is only two point three times ten to the minus five.
+
+43
+00:04:45,969 --> 00:04:50,798
+Every method extends to systems: replace numbers by vectors.
+
+44
+00:04:50,848 --> 00:04:56,246
+A higher order equation becomes a system by naming the derivatives.
+
+45
+00:04:56,296 --> 00:05:02,751
+For example, y double prime minus two y prime plus y equals t e to the t minus t
+
+46
+00:05:02,801 --> 00:05:05,515
+becomes two first order equations.
+
+47
+00:05:09,259 --> 00:05:16,014
+Then RK4 works component by component: compute both components of k one, then both
+
+48
+00:05:16,064 --> 00:05:22,737
+of k two, and so on. An equation of order m always gives m first order equations.
+
+49
+00:05:28,570 --> 00:05:34,631
+Extrapolation computes the same value with several step sizes and combines them to
+
+50
+00:05:34,681 --> 00:05:40,891
+cancel the leading error terms. With Gragg's midpoint method the error contains only
+
+51
+00:05:40,941 --> 00:05:45,587
+even powers of h, so each column of the table gains two orders.
+
+52
+00:05:49,236 --> 00:05:55,256
+Multistep methods reuse the last four slopes, so a predictor corrector pair costs
+
+53
+00:05:55,306 --> 00:06:00,351
+only two evaluations of f per step, half of RK4, for the same order.
+
+54
+00:06:00,401 --> 00:06:04,023
+That is why they are popular when f is expensive.
+
+55
+00:06:04,073 --> 00:06:09,718
+The price: they need starting values, and changing the step size is awkward.
+
+56
+00:06:13,443 --> 00:06:19,292
+The difference between the predicted and corrected values also gives a free estimate
+
+57
+00:06:19,342 --> 00:06:25,120
+of the local error, which adaptive codes use to choose the step size automatically.
+
+58
+00:06:30,485 --> 00:06:34,766
+Accuracy is not enough. A method must also be stable.
+
+59
+00:06:34,816 --> 00:06:39,669
+We test it on y prime equals lambda y, with lambda negative.
+
+60
+00:06:39,719 --> 00:06:46,207
+One step multiplies the solution by an amplification factor Q of z, where z is h
+
+61
+00:06:46,257 --> 00:06:50,456
+lambda. Stability needs the size of Q less than one.
+
+62
+00:06:54,202 --> 00:06:59,893
+For Euler, Q is one plus z, so we need z between minus two and zero.
+
+63
+00:06:59,943 --> 00:07:06,056
+For RK4 the real interval reaches about minus two point seven eight five.
+
+64
+00:07:09,641 --> 00:07:15,865
+Example: for lambda equal minus twenty, Euler needs h below zero point one, and RK4
+
+65
+00:07:15,915 --> 00:07:21,912
+below zero point one three nine. A problem with a very negative lambda is stiff:
+
+66
+00:07:21,962 --> 00:07:25,087
+explicit methods are forced to tiny steps.
+
+67
+00:07:25,137 --> 00:07:31,209
+Backward Euler and the trapezoidal rule are A stable, stable for every step size.
+
+68
+00:07:34,936 --> 00:07:40,891
+For multistep methods, check the root condition on the characteristic polynomial.
+
+69
+00:07:40,941 --> 00:07:46,154
+All roots inside or on the unit circle, and those on the circle simple.
+
+70
+00:07:46,204 --> 00:07:50,602
+Adams Bashforth two has roots zero and one: strongly stable.
+
+71
+00:07:50,652 --> 00:07:55,272
+Milne Simpson has roots plus and minus one: only weakly stable.
+
+72
+00:08:00,744 --> 00:08:06,048
+How do we choose in practice? For a general smooth problem, RK4, or better an
+
+73
+00:08:06,098 --> 00:08:10,081
+adaptive Runge Kutta Fehlberg method, is the safe default.
+
+74
+00:08:10,131 --> 00:08:15,505
+When each evaluation of f is expensive, a predictor corrector pair is cheaper.
+
+75
+00:08:15,555 --> 00:08:20,720
+When very high accuracy is needed for a smooth problem, extrapolation wins.
+
+76
+00:08:20,770 --> 00:08:26,144
+And when the problem is stiff, only an implicit, A stable method is efficient.
+
+77
+00:08:29,922 --> 00:08:35,847
+In an examination, always justify your choice in one sentence: name the order, the
+
+78
+00:08:35,897 --> 00:08:41,021
+cost per step, and the stability property that matters for the problem.
+
+79
+00:08:46,726 --> 00:08:52,615
+Here are the mistakes I see most. In RK4, students forget that each k already
+
+80
+00:08:52,665 --> 00:08:55,778
+includes h, and then multiply by h again.
+
+81
+00:08:55,828 --> 00:09:01,178
+Or they evaluate k two at the end of the step instead of the midpoint.
+
+82
+00:09:04,832 --> 00:09:11,791
+In systems, every component of k one must be computed before any component of k two.
+
+83
+00:09:11,841 --> 00:09:18,551
+In Taylor's method, the total derivative of f must include the chain rule term, f
+
+84
+00:09:18,601 --> 00:09:19,719
+sub y times f.
+
+85
+00:09:23,386 --> 00:09:29,480
+And in multistep methods, the starting values must come from a method of the same
+
+86
+00:09:29,530 --> 00:09:32,135
+order, usually RK4, not from Euler.
+
+87
+00:09:37,652 --> 00:09:43,778
+A quick question. Pause and think. For y prime equals minus fifty y, what is the
+
+88
+00:09:43,828 --> 00:09:46,789
+largest stable step for Euler's method?
+
+89
+00:09:49,339 --> 00:09:52,995
+Two over fifty, zero point zero four. Very good.
+
+90
+00:09:56,572 --> 00:10:01,994
+For revision, solve the five practice problems in the Unit Three notes, the Unit
+
+91
+00:10:02,044 --> 00:10:07,602
+Three quiz and the third assignment. Run Lab Three and watch the error ratios two,
+
+92
+00:10:07,652 --> 00:10:10,337
+four and sixteen appear in front of you.
+
+93
+00:10:13,974 --> 00:10:16,788
+My dear students, Unit Three is complete.
+
+94
+00:10:16,838 --> 00:10:22,447
+Next we solve boundary value problems, where the condition is given at both ends.
+
+95
+00:10:22,497 --> 00:10:25,311
+I wish you good health and every success.
+
+96
+00:10:25,361 --> 00:10:27,197
+Thank you, and Allah Hafez.

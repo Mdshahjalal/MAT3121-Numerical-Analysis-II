@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:06,237
+Assalamu alaikum, my dear students. Welcome to Lecture Three.
+
+2
+00:00:06,287 --> 00:00:12,141
+Last time we saw that Taylor methods are very accurate, but they need derivatives of
+
+3
+00:00:12,191 --> 00:00:17,904
+f. Today we learn the brilliant idea of Runge and Kutta: high accuracy without any
+
+4
+00:00:17,954 --> 00:00:23,456
+derivatives. These are the most widely used methods in science and engineering.
+
+5
+00:00:25,467 --> 00:00:31,651
+By the end of this class you will be able to derive the conditions for second order
+
+6
+00:00:31,701 --> 00:00:37,885
+Runge Kutta methods, carry out the classical fourth order method with full k one to
+
+7
+00:00:37,935 --> 00:00:41,566
+k four tables, and explain why RK4 is so popular.
+
+8
+00:00:45,289 --> 00:00:50,994
+Here is the idea. Instead of computing derivatives of f, we evaluate f itself at
+
+9
+00:00:51,044 --> 00:00:54,375
+several cleverly chosen points inside the step.
+
+10
+00:00:54,425 --> 00:01:00,417
+Then we combine these slopes with weights, so that the result agrees with the Taylor
+
+11
+00:01:00,467 --> 00:01:04,373
+expansion of the true solution up to the desired order.
+
+12
+00:01:06,389 --> 00:01:12,173
+Think of a driver on the Dhaka Chittagong highway who wants to estimate how far she
+
+13
+00:01:12,223 --> 00:01:18,078
+will travel in the next hour. Looking at the speedometer only once, at the start, is
+
+14
+00:01:18,128 --> 00:01:23,631
+Euler. Checking the speed several times along the way, and averaging wisely, is
+
+15
+00:01:23,681 --> 00:01:24,474
+Runge Kutta.
+
+16
+00:01:28,555 --> 00:01:35,273
+Let us derive the second order family. We look for a method of this form: w i plus
+
+17
+00:01:35,323 --> 00:01:39,977
+one equals w i plus h times a one k one plus a two k two.
+
+18
+00:01:40,027 --> 00:01:46,910
+Here k one is the slope at the start, and k two is a slope taken a fraction p of the
+
+19
+00:01:46,960 --> 00:01:49,634
+way along in t, and q along in y.
+
+20
+00:01:51,681 --> 00:01:55,731
+Expand k two by Taylor's theorem in two variables.
+
+21
+00:01:55,781 --> 00:01:58,355
+Then substitute into the method.
+
+22
+00:02:00,237 --> 00:02:07,795
+The exact solution, from the last lecture, satisfies y i plus one equals y i plus h
+
+23
+00:02:07,845 --> 00:02:12,104
+f plus h squared over two times f t plus f f y.
+
+24
+00:02:12,154 --> 00:02:18,521
+Now match the coefficients of h f, h squared f t, and h squared f f y.
+
+25
+00:02:22,416 --> 00:02:27,622
+Three equations, but four unknowns. So we get a one parameter family, and every
+
+26
+00:02:27,672 --> 00:02:33,011
+member is second order. Choosing a two equals one half gives Modified Euler, from
+
+27
+00:02:33,061 --> 00:02:37,667
+the last lecture. Choosing a two equals one gives the Midpoint method.
+
+28
+00:02:37,717 --> 00:02:41,326
+And a two equals three quarters gives Ralston's method.
+
+29
+00:02:41,376 --> 00:02:46,249
+So we have now proved that both methods from Lecture Two are second order.
+
+30
+00:02:50,191 --> 00:02:55,334
+Now the star of the show. Matching terms up to h to the fourth gives eleven
+
+31
+00:02:55,384 --> 00:03:00,250
+equations in thirteen unknowns, so there are many fourth order methods.
+
+32
+00:03:00,300 --> 00:03:05,096
+The classical one is this. Please write it carefully in your notebook.
+
+33
+00:03:05,146 --> 00:03:08,835
+Notice that here each k already includes the factor h.
+
+34
+00:03:10,842 --> 00:03:14,337
+Geometrically, k one is the slope at the start.
+
+35
+00:03:14,387 --> 00:03:19,089
+k two and k three are two estimates of the slope at the middle.
+
+36
+00:03:19,139 --> 00:03:24,519
+And k four is the slope at the end. The middle slopes get double weight.
+
+37
+00:03:24,569 --> 00:03:30,629
+In fact, if f depends on t only, RK4 reduces exactly to Simpson's rule, which you
+
+38
+00:03:30,679 --> 00:03:31,760
+know very well.
+
+39
+00:03:35,782 --> 00:03:42,089
+Let us check the Simpson connection ourselves, because it explains the strange
+
+40
+00:03:42,139 --> 00:03:47,713
+weights. Suppose f depends on t only. Then k one is h times f at t i.
+
+41
+00:03:47,763 --> 00:03:54,070
+Both k two and k three become h times f at the midpoint, because the w part no
+
+42
+00:03:54,120 --> 00:03:58,634
+longer matters. And k four is h times f at t i plus one.
+
+43
+00:04:00,678 --> 00:04:06,591
+Substitute into the RK4 formula. One k one, plus four times the midpoint value, plus
+
+44
+00:04:06,641 --> 00:04:12,411
+one k four, all over six. That is exactly Simpson's rule on the interval of length
+
+45
+00:04:12,461 --> 00:04:18,090
+h, with the midpoint in the centre. So the weights one, two, two, one are really
+
+46
+00:04:18,140 --> 00:04:23,839
+Simpson's weights one, four, one, with the four shared between k two and k three.
+
+47
+00:04:27,797 --> 00:04:30,795
+Why is RK4 so popular? Look at this table.
+
+48
+00:04:30,845 --> 00:04:35,295
+With two evaluations per step, the best possible order is two.
+
+49
+00:04:35,345 --> 00:04:41,174
+With four evaluations, order four. But beyond four, you pay more evaluations than
+
+50
+00:04:41,224 --> 00:04:45,819
+the order you gain. Five evaluations still give only order four.
+
+51
+00:04:45,869 --> 00:04:48,214
+So four stages is the sweet spot.
+
+52
+00:04:50,304 --> 00:04:56,459
+Professional software, like MATLAB's o d e forty five, uses Runge Kutta Fehlberg.
+
+53
+00:04:56,509 --> 00:05:02,817
+It compares a fourth and a fifth order formula built from the same six evaluations,
+
+54
+00:05:02,867 --> 00:05:06,570
+estimates the error, and adjusts h automatically.
+
+55
+00:05:10,519 --> 00:05:15,938
+Let us apply RK4 to our model problem with h equals zero point two.
+
+56
+00:05:15,988 --> 00:05:19,938
+Step one, starting from zero and zero point five.
+
+57
+00:05:19,988 --> 00:05:26,795
+k one is zero point two times f of zero and zero point five, which is zero point two
+
+58
+00:05:26,845 --> 00:05:29,979
+times one point five, zero point three.
+
+59
+00:05:32,024 --> 00:05:38,559
+For k two, move half a step: t equals zero point one, and w plus half of k one,
+
+60
+00:05:38,609 --> 00:05:45,394
+which is zero point six five. f there is zero point six five minus zero point zero
+
+61
+00:05:45,444 --> 00:05:49,812
+one plus one. So k two is zero point three two eight.
+
+62
+00:05:51,779 --> 00:05:58,502
+For k three, again t equals zero point one, but now w plus half of k two, which is
+
+63
+00:05:58,552 --> 00:06:04,532
+zero point six six four. So k three is zero point three three zero eight.
+
+64
+00:06:06,414 --> 00:06:13,023
+For k four, a full step: t equals zero point two, and w plus k three, which is zero
+
+65
+00:06:13,073 --> 00:06:19,362
+point eight three zero eight. So k four is zero point three five eight one six.
+
+66
+00:06:21,242 --> 00:06:25,571
+Now combine, with weights one, two, two, one, divided by six.
+
+67
+00:06:25,621 --> 00:06:28,945
+The sum is one point nine seven five seven six.
+
+68
+00:06:28,995 --> 00:06:34,831
+Divided by six, and added to zero point five, we get zero point eight two nine two
+
+69
+00:06:34,881 --> 00:06:40,718
+nine three three. The exact value is zero point eight two nine two nine eight six.
+
+70
+00:06:40,768 --> 00:06:44,307
+The error is only five times ten to the minus six.
+
+71
+00:06:48,234 --> 00:06:51,457
+Continuing step by step, we get this table.
+
+72
+00:06:51,507 --> 00:06:55,870
+Notice how the k values change smoothly from step to step.
+
+73
+00:06:55,920 --> 00:07:00,512
+This is a useful check on your arithmetic in the examination.
+
+74
+00:07:02,464 --> 00:07:09,212
+At t equals two, RK4 gives five point three zero five three six three, with an error
+
+75
+00:07:09,262 --> 00:07:13,259
+of only one point one times ten to the minus four.
+
+76
+00:07:13,309 --> 00:07:19,248
+Compare this with Euler's error of zero point four four, using the same h.
+
+77
+00:07:19,298 --> 00:07:22,161
+And RK4 needs no derivatives at all.
+
+78
+00:07:26,377 --> 00:07:33,517
+Now an exam problem. Solve y prime equals one plus y over t, from one to two, with y
+
+79
+00:07:33,567 --> 00:07:38,738
+of one equal to two and h equals zero point two five, by RK4.
+
+80
+00:07:38,788 --> 00:07:45,671
+Step one. k one is zero point two five times one plus two over one, which is zero
+
+81
+00:07:45,721 --> 00:07:47,126
+point seven five.
+
+82
+00:07:49,183 --> 00:07:55,509
+For k two: t is one point one two five and w is two plus zero point three seven
+
+83
+00:07:55,559 --> 00:08:02,208
+five. So k two equals zero point two five times one plus two point three seven five
+
+84
+00:08:02,258 --> 00:08:08,503
+over one point one two five, which is zero point seven seven seven seven seven
+
+85
+00:08:08,553 --> 00:08:08,987
+eight.
+
+86
+00:08:11,029 --> 00:08:17,004
+For k three, w is two plus half of k two, which is two point three eight eight eight
+
+87
+00:08:17,054 --> 00:08:22,024
+eight nine. This gives zero point seven eight zero eight six four two.
+
+88
+00:08:22,074 --> 00:08:27,762
+And k four uses t equals one point two five, with w equals two point seven eight
+
+89
+00:08:27,812 --> 00:08:33,356
+zero eight six four two, giving zero point eight zero six one seven two eight.
+
+90
+00:08:35,371 --> 00:08:40,264
+So w one equals two point seven seven eight nine zero nine five.
+
+91
+00:08:40,314 --> 00:08:46,521
+The exact value, t log t plus two t, is two point seven seven eight nine two nine
+
+92
+00:08:46,571 --> 00:08:52,932
+four. At t equals two, RK4 gives five point three eight six two four three, against
+
+93
+00:08:52,982 --> 00:08:56,871
+the exact five point three eight six two nine four.
+
+94
+00:09:00,851 --> 00:09:04,232
+A warning about the most common mistakes.
+
+95
+00:09:04,282 --> 00:09:10,424
+Students often use t i plus one inside k two, or forget to shift t at all.
+
+96
+00:09:10,474 --> 00:09:17,119
+Remember: k two and k three use t i plus h over two, and k four uses t i plus h.
+
+97
+00:09:17,169 --> 00:09:21,052
+Also, do not forget the factor h inside each k.
+
+98
+00:09:23,103 --> 00:09:30,023
+A question for you. Pause and think. If f depends only on t, which integration rule
+
+99
+00:09:30,073 --> 00:09:31,367
+does RK4 become?
+
+100
+00:09:33,917 --> 00:09:36,050
+Simpson's rule. Excellent.
+
+101
+00:09:37,934 --> 00:09:43,041
+To summarise. Runge Kutta methods sample f inside the step instead of
+
+102
+00:09:43,091 --> 00:09:49,169
+differentiating it. The second order family satisfies a one plus a two equals one,
+
+103
+00:09:49,219 --> 00:09:52,383
+and a two p equals a two q equals one half.
+
+104
+00:09:52,433 --> 00:09:58,063
+Classical RK4 is fourth order, with four evaluations per step, and it is the
+
+105
+00:09:58,113 --> 00:10:00,604
+workhorse of scientific computing.
+
+106
+00:10:02,703 --> 00:10:08,263
+For homework, complete the RK4 table for the exam problem, up to t equals two.
+
+107
+00:10:08,313 --> 00:10:13,442
+In the next lecture we learn how to squeeze out even more accuracy, with
+
+108
+00:10:13,492 --> 00:10:18,692
+extrapolation methods. My dear students, I wish you strength and success.
+
+109
+00:10:18,742 --> 00:10:20,634
+Thank you, and Allah Hafez.

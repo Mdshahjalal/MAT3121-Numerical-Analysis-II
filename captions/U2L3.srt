@@ -1,0 +1,455 @@
+1
+00:00:02,000 --> 00:00:06,225
+Assalamu alaikum, my dear students. Welcome to Lecture Three.
+
+2
+00:00:06,275 --> 00:00:11,762
+Today is a very important class. We study Newton's method for systems, the most
+
+3
+00:00:11,812 --> 00:00:17,088
+powerful method in this unit. We will derive it, understand why it converges
+
+4
+00:00:17,138 --> 00:00:21,153
+quadratically, and then solve three problems step by step.
+
+5
+00:00:22,763 --> 00:00:28,554
+By the end of the class you will be able to derive Newton's method from the Taylor
+
+6
+00:00:28,604 --> 00:00:34,039
+expansion, carry out the iterations by hand for two by two and three by three
+
+7
+00:00:34,089 --> 00:00:39,168
+systems, and explain why the starting point decides which root you find.
+
+8
+00:00:42,461 --> 00:00:48,284
+Let p be a root, and let x k minus one be our current approximation.
+
+9
+00:00:48,334 --> 00:00:55,193
+By Taylor's theorem, zero equals F of p, which equals F of x k minus one, plus J
+
+10
+00:00:55,243 --> 00:01:00,030
+times p minus x k minus one, plus a quadratic remainder.
+
+11
+00:01:01,603 --> 00:01:07,142
+Now drop the quadratic term, and call the resulting point x k.
+
+12
+00:01:07,192 --> 00:01:13,542
+We get a linear system: J times x k minus x k minus one equals minus F.
+
+13
+00:01:13,592 --> 00:01:20,934
+Solving for x k gives the famous formula: x k equals x k minus one minus J inverse
+
+14
+00:01:20,984 --> 00:01:21,656
+times F.
+
+15
+00:01:23,326 --> 00:01:28,572
+But listen carefully. In practice, we never compute J inverse.
+
+16
+00:01:28,622 --> 00:01:34,466
+It is expensive and less accurate. Instead, each step has two stages.
+
+17
+00:01:34,516 --> 00:01:39,421
+Stage a: solve J y equals minus F by Gaussian elimination.
+
+18
+00:01:39,471 --> 00:01:43,265
+Stage b: set x k equals x k minus one plus y.
+
+19
+00:01:46,697 --> 00:01:52,253
+Here is the theorem. If F of p is zero, J of p is nonsingular, and F is twice
+
+20
+00:01:52,303 --> 00:01:58,150
+continuously differentiable near p, then there is a neighbourhood of p such that,
+
+21
+00:01:58,200 --> 00:02:04,120
+from any starting point inside it, Newton's method converges, and the new error is
+
+22
+00:02:04,170 --> 00:02:06,887
+at most C times the old error squared.
+
+23
+00:02:08,506 --> 00:02:14,520
+The proof is short. Let e be the error. From Taylor, the new error equals J inverse
+
+24
+00:02:14,570 --> 00:02:19,854
+times the remainder R, and R is bounded by M times the old error squared.
+
+25
+00:02:19,904 --> 00:02:25,992
+If the norm of J inverse is at most beta, then the new error is at most beta M times
+
+26
+00:02:26,042 --> 00:02:31,618
+the old error squared. That is quadratic convergence, with C equal to beta M.
+
+27
+00:02:33,237 --> 00:02:39,249
+But notice the word local. Newton converges fast only if we start close enough.
+
+28
+00:02:39,299 --> 00:02:45,541
+Each step also costs n function values, n squared partial derivatives, and order n
+
+29
+00:02:45,591 --> 00:02:48,457
+cubed operations for the linear solve.
+
+30
+00:02:52,482 --> 00:02:56,140
+There is another beautiful way to see Newton's method.
+
+31
+00:02:56,190 --> 00:03:01,084
+It is a fixed point iteration, with G of x equal to x minus J inverse F.
+
+32
+00:03:01,134 --> 00:03:06,714
+If you differentiate G and evaluate at the root, every term contains F of p, which
+
+33
+00:03:06,764 --> 00:03:09,735
+is zero. So the Jacobian of G vanishes at p.
+
+34
+00:03:09,785 --> 00:03:14,336
+In Lecture Two the speed depended on the size of these derivatives.
+
+35
+00:03:14,386 --> 00:03:19,417
+Here they are zero, and that is exactly why convergence becomes quadratic.
+
+36
+00:03:21,160 --> 00:03:25,693
+Now the algorithm, as you should write it in the examination.
+
+37
+00:03:25,743 --> 00:03:31,703
+Set k equal to one. While k is at most N: compute F and J at x, solve J y equals
+
+38
+00:03:31,753 --> 00:03:37,863
+minus F, set x equal to x plus y, and if the norm of y is less than the tolerance,
+
+39
+00:03:37,913 --> 00:03:43,723
+output x and stop. Otherwise increase k. If the loop finishes, report that the
+
+40
+00:03:43,773 --> 00:03:46,879
+maximum number of iterations was exceeded.
+
+41
+00:03:50,928 --> 00:03:57,241
+Problem one. Find the intersection of the circle x squared plus y squared equals
+
+42
+00:03:57,291 --> 00:04:03,604
+four, and the curve y equals one minus e to the x, near the point one, minus one
+
+43
+00:04:03,654 --> 00:04:06,228
+point seven. First write F and J.
+
+44
+00:04:07,788 --> 00:04:13,383
+Iteration one. At one, minus one point seven: f one equals one plus two point eight
+
+45
+00:04:13,433 --> 00:04:16,852
+nine minus four, which is minus zero point one one.
+
+46
+00:04:16,902 --> 00:04:22,294
+f two equals two point seven one eight two eight two minus one point seven minus
+
+47
+00:04:22,344 --> 00:04:25,967
+one, which is zero point zero one eight two eight two.
+
+48
+00:04:26,017 --> 00:04:31,681
+And the Jacobian is two, minus three point four, two point seven one eight two eight
+
+49
+00:04:31,731 --> 00:04:32,293
+two, one.
+
+50
+00:04:34,034 --> 00:04:40,250
+Now solve J y equals minus F. For a two by two system, Cramer's rule is quickest.
+
+51
+00:04:40,300 --> 00:04:46,749
+The determinant is two times one, minus minus three point four times two point seven
+
+52
+00:04:46,799 --> 00:04:52,474
+one eight two eight two, which is eleven point two four two one five nine.
+
+53
+00:04:54,029 --> 00:05:00,317
+Then y one equals zero point zero four seven eight four two over the determinant,
+
+54
+00:05:00,367 --> 00:05:04,073
+which is zero point zero zero four two five six.
+
+55
+00:05:04,123 --> 00:05:09,942
+And y two equals minus zero point three three five five seven five over the
+
+56
+00:05:09,992 --> 00:05:14,949
+determinant, which is minus zero point zero two nine eight five.
+
+57
+00:05:18,702 --> 00:05:23,849
+Iteration two gives a much smaller correction, about two times ten to the minus
+
+58
+00:05:23,899 --> 00:05:28,454
+four. And iteration three gives only one times ten to the minus eight.
+
+59
+00:05:28,504 --> 00:05:33,716
+Look at the pattern: three times ten to the minus two, then two times ten to the
+
+60
+00:05:33,766 --> 00:05:37,005
+minus four, then one times ten to the minus eight.
+
+61
+00:05:37,055 --> 00:05:40,097
+The number of correct digits doubles each time.
+
+62
+00:05:40,147 --> 00:05:42,728
+This is quadratic convergence in action.
+
+63
+00:05:44,457 --> 00:05:50,680
+Here is the picture. The root is at one point zero zero four one seven, minus one
+
+64
+00:05:50,730 --> 00:05:56,255
+point seven two nine six four, exactly where the circle meets the curve.
+
+65
+00:05:59,755 --> 00:06:03,008
+Problem two shows something very important.
+
+66
+00:06:03,058 --> 00:06:09,384
+Solve x squared minus two x minus y plus zero point five equals zero, and x squared
+
+67
+00:06:09,434 --> 00:06:12,687
+plus four y squared minus four equals zero.
+
+68
+00:06:12,737 --> 00:06:19,139
+This is a parabola and an ellipse. We found its Jacobian in Lecture One: two x minus
+
+69
+00:06:19,189 --> 00:06:21,520
+two, minus one, two x, eight y.
+
+70
+00:06:23,228 --> 00:06:29,282
+Start one: two, zero point two five. F equals zero point two five, zero point two
+
+71
+00:06:29,332 --> 00:06:34,182
+five, and J is two, minus one, four, two, with determinant eight.
+
+72
+00:06:34,232 --> 00:06:40,437
+Cramer's rule gives y one equals minus zero point zero nine three seven five, and y
+
+73
+00:06:40,487 --> 00:06:46,467
+two equals zero point zero six two five. So x one is one point nine zero six two
+
+74
+00:06:46,517 --> 00:06:49,180
+five, zero point three one two five.
+
+75
+00:06:50,882 --> 00:06:57,369
+Start two: zero, one. Now F is minus zero point five, zero, and J is minus two,
+
+76
+00:06:57,419 --> 00:07:04,237
+minus one, zero, eight. The second equation gives eight y two equals zero, so y two
+
+77
+00:07:04,287 --> 00:07:11,023
+is zero. Then minus two y one equals zero point five, so y one is minus zero point
+
+78
+00:07:11,073 --> 00:07:11,767
+two five.
+
+79
+00:07:13,416 --> 00:07:19,086
+So the same system has two real roots, and the starting point decides which one
+
+80
+00:07:19,136 --> 00:07:24,662
+Newton's method finds. In applications, always ask: is this the root that has
+
+81
+00:07:24,712 --> 00:07:25,893
+physical meaning?
+
+82
+00:07:29,549 --> 00:07:35,701
+Problem three. Solve x squared plus y squared plus z squared equals one, two x
+
+83
+00:07:35,751 --> 00:07:42,142
+squared plus y squared minus four z equals zero, and three x squared minus four y
+
+84
+00:07:42,192 --> 00:07:48,503
+plus z squared equals zero, starting from zero point five, zero point five, zero
+
+85
+00:07:48,553 --> 00:07:49,377
+point five.
+
+86
+00:07:51,016 --> 00:07:57,705
+At the starting point, F equals minus zero point two five, minus one point two five,
+
+87
+00:07:57,755 --> 00:08:04,123
+minus one. And J is one, one, one; two, one, minus four; three, minus four, one.
+
+88
+00:08:04,173 --> 00:08:09,579
+So we solve J y equals zero point two five, one point two five, one.
+
+89
+00:08:11,139 --> 00:08:17,982
+Use elimination. Row two minus two times row one gives minus y two minus six y three
+
+90
+00:08:18,032 --> 00:08:24,792
+equals zero point seven five. Row three minus three times row one gives minus seven
+
+91
+00:08:24,842 --> 00:08:28,977
+y two minus two y three equals zero point two five.
+
+92
+00:08:29,027 --> 00:08:35,131
+From the first, y two equals minus zero point seven five minus six y three.
+
+93
+00:08:35,181 --> 00:08:41,777
+Substituting, forty y three equals minus five, so y three equals minus zero point
+
+94
+00:08:41,827 --> 00:08:48,177
+one two five, y two equals zero, and y one equals zero point three seven five.
+
+95
+00:08:51,843 --> 00:08:57,532
+Repeating the process, the corrections fall from about zero point four, to ten to
+
+96
+00:08:57,582 --> 00:09:02,279
+the minus one, to ten to the minus three, to ten to the minus five.
+
+97
+00:09:02,329 --> 00:09:08,019
+Again quadratic convergence. Correct to five decimal places, the root is x equals
+
+98
+00:09:08,069 --> 00:09:13,971
+zero point seven eight five two zero, y equals zero point four nine six six one, and
+
+99
+00:09:14,021 --> 00:09:17,088
+z equals zero point three six nine nine two.
+
+100
+00:09:20,980 --> 00:09:26,856
+Some pitfalls. If the Jacobian is singular or nearly singular, the steps become
+
+101
+00:09:26,906 --> 00:09:31,732
+huge. A poor starting point may diverge or give an unwanted root.
+
+102
+00:09:31,782 --> 00:09:36,608
+And the most common examination mistake is an algebra error in J.
+
+103
+00:09:36,658 --> 00:09:42,534
+Now a question. Pause and think. Why do we solve J y equals minus F, instead of
+
+104
+00:09:42,584 --> 00:09:44,034
+computing J inverse?
+
+105
+00:09:46,584 --> 00:09:50,209
+Because elimination is cheaper and more accurate.
+
+106
+00:09:50,259 --> 00:09:50,959
+Very good.
+
+107
+00:09:54,513 --> 00:10:00,769
+To summarise. Newton's method linearises F with the Jacobian and solves the linear
+
+108
+00:10:00,819 --> 00:10:07,229
+system J y equals minus F at every step. Near a root with nonsingular J, convergence
+
+109
+00:10:07,279 --> 00:10:13,228
+is quadratic, so digits double. But it is local, and each step needs n squared
+
+110
+00:10:13,278 --> 00:10:16,227
+derivatives and an order n cubed solve.
+
+111
+00:10:17,858 --> 00:10:23,730
+For homework, apply Newton's method to x squared plus y squared minus four equals
+
+112
+00:10:23,780 --> 00:10:29,798
+zero, and x y minus one equals zero, from two, zero point five, for two iterations.
+
+113
+00:10:29,848 --> 00:10:34,331
+In the next lecture we ask: what if derivatives are expensive?
+
+114
+00:10:34,381 --> 00:10:38,645
+The answer is Broyden's method. Thank you, and Allah Hafez.

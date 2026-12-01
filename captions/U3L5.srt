@@ -1,0 +1,431 @@
+1
+00:00:02,000 --> 00:00:06,230
+Assalamu alaikum, my dear students. Welcome to Lecture Five.
+
+2
+00:00:06,280 --> 00:00:09,226
+Real systems rarely have only one unknown.
+
+3
+00:00:09,276 --> 00:00:15,218
+A car suspension, an electric circuit, a predator and its prey: all of these involve
+
+4
+00:00:15,268 --> 00:00:20,283
+several quantities changing together, or second and higher derivatives.
+
+5
+00:00:20,333 --> 00:00:24,491
+Today we learn how every method we know extends to systems.
+
+6
+00:00:26,577 --> 00:00:31,926
+By the end of this class you will be able to write a system of differential
+
+7
+00:00:31,976 --> 00:00:37,901
+equations in vector form, reduce any higher order equation to a first order system,
+
+8
+00:00:37,951 --> 00:00:40,996
+and apply RK4 to systems with full working.
+
+9
+00:00:44,749 --> 00:00:49,610
+An m by m system has m unknown functions, u one up to u m.
+
+10
+00:00:49,660 --> 00:00:55,368
+Each has its own derivative, depending on t and on all the unknowns.
+
+11
+00:00:55,418 --> 00:00:58,332
+And each has its own initial value.
+
+12
+00:01:00,302 --> 00:01:06,257
+We collect them into vectors. Then the whole system looks exactly like a single
+
+13
+00:01:06,307 --> 00:01:10,135
+equation, but in bold: u prime equals f of t and u.
+
+14
+00:01:10,185 --> 00:01:12,644
+This is the key insight of today.
+
+15
+00:01:14,596 --> 00:01:18,540
+Every one step method carries over word for word.
+
+16
+00:01:18,590 --> 00:01:25,142
+Just replace the scalars by vectors. For example, Euler becomes bold w i plus one
+
+17
+00:01:25,192 --> 00:01:31,827
+equals bold w i plus h times bold f. The existence theorem also carries over, when
+
+18
+00:01:31,877 --> 00:01:35,250
+each f j is Lipschitz in all the unknowns.
+
+19
+00:01:39,045 --> 00:01:45,645
+And here is RK4 for systems. The formulas look the same, but now each k is a vector,
+
+20
+00:01:45,695 --> 00:01:48,494
+with one component for each unknown.
+
+21
+00:01:50,374 --> 00:01:56,124
+Now a very important rule. You must compute all components of k one before you
+
+22
+00:01:56,174 --> 00:02:00,883
+compute any component of k two. And all of k two before k three.
+
+23
+00:02:00,933 --> 00:02:04,973
+If you update one component early, the method is wrong.
+
+24
+00:02:05,023 --> 00:02:08,319
+This is the most common mistake with systems.
+
+25
+00:02:12,416 --> 00:02:16,257
+Now, what about a second or higher order equation?
+
+26
+00:02:16,307 --> 00:02:20,383
+Here is the trick. Give each derivative its own name.
+
+27
+00:02:20,433 --> 00:02:26,610
+Let u one be y, u two be y prime, up to u m equal to the m minus one derivative.
+
+28
+00:02:28,566 --> 00:02:32,440
+Then each derivative is simply the next unknown.
+
+29
+00:02:32,490 --> 00:02:36,282
+Only the last equation contains the original f.
+
+30
+00:02:36,332 --> 00:02:42,005
+So an m th order equation becomes a first order system of m equations.
+
+31
+00:02:43,969 --> 00:02:51,037
+For example, the third order equation y triple prime plus two y double prime minus y
+
+32
+00:02:51,087 --> 00:02:55,951
+prime plus y equals t becomes three first order equations.
+
+33
+00:02:59,586 --> 00:03:05,620
+Let me show you where these come from. A car suspension is a mass on a spring with a
+
+34
+00:03:05,670 --> 00:03:11,487
+damper. Newton's second law gives m y double prime plus c y prime plus k y equals
+
+35
+00:03:11,537 --> 00:03:17,571
+the force from the road. An R L C circuit gives exactly the same form for the charge
+
+36
+00:03:17,621 --> 00:03:20,396
+q. Same mathematics, different physics.
+
+37
+00:03:22,414 --> 00:03:28,625
+And the predator prey model of Lotka and Volterra, for example foxes and rabbits, or
+
+38
+00:03:28,675 --> 00:03:34,513
+in our rivers, larger fish eating smaller fish, is a genuine two by two system.
+
+39
+00:03:38,304 --> 00:03:44,162
+Let us take one Euler step for a predator prey system, just to feel how a system
+
+40
+00:03:44,212 --> 00:03:50,143
+works. Suppose x is the number of small fish, in hundreds, and y is the number of
+
+41
+00:03:50,193 --> 00:03:56,273
+predator fish. Take x prime equals zero point five x minus zero point zero two x y,
+
+42
+00:03:56,323 --> 00:04:02,254
+and y prime equals minus zero point four y plus zero point zero one x y, starting
+
+43
+00:04:02,304 --> 00:04:03,879
+from sixty and twenty.
+
+44
+00:04:05,974 --> 00:04:09,475
+Evaluate both slopes at the same starting point.
+
+45
+00:04:09,525 --> 00:04:13,174
+x prime is thirty minus twenty four, which is six.
+
+46
+00:04:13,224 --> 00:04:16,873
+y prime is minus eight plus twelve, which is four.
+
+47
+00:04:16,923 --> 00:04:19,462
+Then step both components together.
+
+48
+00:04:21,484 --> 00:04:27,571
+Notice: we used the old x in the y equation, and the old y in the x equation.
+
+49
+00:04:27,621 --> 00:04:34,027
+Both slopes come from the same point. This is exactly the rule we stated for RK4.
+
+50
+00:04:38,045 --> 00:04:45,013
+Now a full example. Solve y double prime minus two y prime plus two y equals e to
+
+51
+00:04:45,063 --> 00:04:51,944
+the two t sine t, on zero to one, with y of zero equals minus zero point four, y
+
+52
+00:04:51,994 --> 00:04:59,048
+prime of zero equals minus zero point six, using RK4 with h equals zero point one.
+
+53
+00:05:01,022 --> 00:05:05,688
+Step one: reduce. Let u one be y, and u two be y prime.
+
+54
+00:05:05,738 --> 00:05:12,547
+Then u one prime is u two, and u two prime is e to the two t sine t, minus two u
+
+55
+00:05:12,597 --> 00:05:14,262
+one, plus two u two.
+
+56
+00:05:16,233 --> 00:05:22,905
+k one. The first component is h times u two, zero point one times minus zero point
+
+57
+00:05:22,955 --> 00:05:29,708
+six. The second is zero point one times, sine zero minus two times minus zero point
+
+58
+00:05:29,758 --> 00:05:33,069
+four plus two times minus zero point six.
+
+59
+00:05:33,119 --> 00:05:37,249
+That is zero point one times minus zero point four.
+
+60
+00:05:39,295 --> 00:05:45,669
+k two. Go to t equals zero point zero five, and w plus half of k one, which is minus
+
+61
+00:05:45,719 --> 00:05:49,569
+zero point four three and minus zero point six two.
+
+62
+00:05:49,619 --> 00:05:55,381
+The forcing term is e to the zero point one times sine zero point zero five.
+
+63
+00:05:55,431 --> 00:06:01,498
+This gives k two equals minus zero point zero six two, and minus zero point zero
+
+64
+00:06:01,548 --> 00:06:03,793
+three two four seven six four.
+
+65
+00:06:07,808 --> 00:06:13,142
+k three. Again t equals zero point zero five, now with w plus half of k two.
+
+66
+00:06:13,192 --> 00:06:18,951
+This gives minus zero point zero six one six two three eight, and minus zero point
+
+67
+00:06:19,001 --> 00:06:24,902
+zero three one five two four one. k four uses t equals zero point one, with w plus k
+
+68
+00:06:24,952 --> 00:06:30,711
+three, and gives minus zero point zero six three one five two four, and minus zero
+
+69
+00:06:30,761 --> 00:06:33,544
+point zero two one seven eight six four.
+
+70
+00:06:35,628 --> 00:06:41,597
+Now combine each component separately, with weights one, two, two, one over six.
+
+71
+00:06:41,647 --> 00:06:47,768
+The first component gives y at zero point one: minus zero point four six one seven
+
+72
+00:06:47,818 --> 00:06:53,712
+three three three. The second gives y prime: minus zero point six three one six
+
+73
+00:06:53,762 --> 00:06:54,765
+three one two.
+
+74
+00:06:58,541 --> 00:07:04,947
+The exact solution is zero point two e to the two t, times sine t minus two cosine
+
+75
+00:07:04,997 --> 00:07:08,804
+t. Continuing to t equals one, we get this table.
+
+76
+00:07:08,854 --> 00:07:15,024
+Both y and y prime are found with errors below two times ten to the minus five.
+
+77
+00:07:15,074 --> 00:07:19,354
+So RK4 gives us the position and the velocity together.
+
+78
+00:07:23,566 --> 00:07:29,849
+Now an exam problem. Convert y double prime minus two y prime plus y equals t e to
+
+79
+00:07:29,899 --> 00:07:35,949
+the t minus t, with y of zero and y prime of zero both zero, into a first order
+
+80
+00:07:35,999 --> 00:07:40,505
+system, and take one RK4 step with h equals zero point one.
+
+81
+00:07:40,555 --> 00:07:46,837
+Let u one be y and u two be y prime. Then u two prime equals t e to the t minus t,
+
+82
+00:07:46,887 --> 00:07:48,000
+plus two u two, minus u one.
+
+83
+00:07:51,108 --> 00:07:55,069
+k one is zero, because both u's and t are zero.
+
+84
+00:07:55,119 --> 00:08:01,896
+For k two, at t equals zero point zero five, the forcing term is zero point zero
+
+85
+00:08:01,946 --> 00:08:07,186
+five e to the zero point zero five minus zero point zero five.
+
+86
+00:08:07,236 --> 00:08:13,245
+So k two is zero, and zero point zero zero zero two five six three six.
+
+87
+00:08:15,301 --> 00:08:21,732
+k three uses w plus half of k two, and gives zero point zero zero zero zero one two
+
+88
+00:08:21,782 --> 00:08:26,807
+eight two, and zero point zero zero zero two eight one nine nine.
+
+89
+00:08:26,857 --> 00:08:33,209
+k four, at t equals zero point one, gives zero point zero zero zero zero two eight
+
+90
+00:08:33,259 --> 00:08:38,206
+two zero, and zero point zero zero one one zero six eight three.
+
+91
+00:08:40,240 --> 00:08:46,710
+Combining with the weights one, two, two, one over six, y at zero point one is zero
+
+92
+00:08:46,760 --> 00:08:53,309
+point zero zero zero zero zero eight nine seven, and y prime is zero point zero zero
+
+93
+00:08:53,359 --> 00:08:59,750
+zero three six three nine two. The error in y is only three times ten to the minus
+
+94
+00:08:59,800 --> 00:09:00,221
+eight.
+
+95
+00:09:04,284 --> 00:09:10,175
+A question for you. Pause and think. A fourth order equation is reduced to a first
+
+96
+00:09:10,225 --> 00:09:14,087
+order system. How many equations will the system have?
+
+97
+00:09:16,637 --> 00:09:21,224
+Four, one for y and one for each of its first three derivatives.
+
+98
+00:09:21,274 --> 00:09:21,949
+Very good.
+
+99
+00:09:23,894 --> 00:09:30,396
+To summarise. Any system can be written as bold u prime equals bold f of t and bold
+
+100
+00:09:30,446 --> 00:09:35,685
+u. Higher order equations become systems by naming each derivative.
+
+101
+00:09:35,735 --> 00:09:41,842
+Every one step method, including RK4, works component by component, but always
+
+102
+00:09:41,892 --> 00:09:45,474
+finish each k vector before starting the next.
+
+103
+00:09:47,510 --> 00:09:53,776
+For homework, convert y double prime minus two y prime plus y equals t e to the t
+
+104
+00:09:53,826 --> 00:10:00,326
+minus t, with zero initial conditions, into a system, and solve it on zero to one by
+
+105
+00:10:00,376 --> 00:10:06,720
+RK4 with h equals zero point one. You should get y of one approximately zero point
+
+106
+00:10:06,770 --> 00:10:13,114
+one seven one three two two. In the next lecture we learn multistep methods, which
+
+107
+00:10:13,164 --> 00:10:19,352
+reuse old information to save work. My dear students, I wish you good health and
+
+108
+00:10:19,402 --> 00:10:22,627
+every success. Thank you, and Allah Hafez.

@@ -1,0 +1,455 @@
+1
+00:00:02,000 --> 00:00:07,178
+Assalamu alaikum, my dear students. Welcome to Lecture Three of Unit One.
+
+2
+00:00:07,228 --> 00:00:12,048
+Last time, Jacobi needed ten iterations for our four by four system.
+
+3
+00:00:12,098 --> 00:00:17,992
+Today a small change, using each new value the moment it is computed, will cut that
+
+4
+00:00:18,042 --> 00:00:23,004
+in half. Then we prove, once and for all, when these methods converge.
+
+5
+00:00:24,619 --> 00:00:29,839
+By the end of this class you will be able to derive and apply the Gauss Seidel
+
+6
+00:00:29,889 --> 00:00:35,176
+method, prove the fundamental convergence theorem, and compare methods by their
+
+7
+00:00:35,226 --> 00:00:36,189
+spectral radii.
+
+8
+00:00:39,498 --> 00:00:45,601
+In Jacobi, when we compute x two, we already have a brand new x one, but we ignore
+
+9
+00:00:45,651 --> 00:00:51,079
+it. That seems wasteful. Gauss Seidel uses the newest values immediately.
+
+10
+00:00:51,129 --> 00:00:54,155
+Components before i are new, from step k.
+
+11
+00:00:54,205 --> 00:00:56,631
+Components after i are still old.
+
+12
+00:00:58,256 --> 00:01:01,967
+A bonus: each new value can overwrite the old one.
+
+13
+00:01:02,017 --> 00:01:05,351
+Gauss Seidel needs only one vector in memory.
+
+14
+00:01:05,401 --> 00:01:11,368
+The price: x two must wait for x one, so the method is sequential, not parallel.
+
+15
+00:01:14,863 --> 00:01:20,978
+Multiply by a i i and bring every new term, from step k, to the left side.
+
+16
+00:01:22,378 --> 00:01:27,044
+On the left we have the lower triangle of A, which is D minus L.
+
+17
+00:01:27,094 --> 00:01:29,401
+On the right, the upper part, U.
+
+18
+00:01:30,875 --> 00:01:37,411
+D minus L is lower triangular, so it is invertible when every a i i is non zero.
+
+19
+00:01:37,461 --> 00:01:44,161
+But we never form its inverse. The component formula is just forward substitution.
+
+20
+00:01:47,856 --> 00:01:52,542
+Let us return to last lecture's system, again from the zero vector.
+
+21
+00:01:52,592 --> 00:01:58,408
+Only the superscripts change: wherever a component has already been updated, we use
+
+22
+00:01:58,458 --> 00:01:59,398
+its new value.
+
+23
+00:02:00,939 --> 00:02:05,210
+Iteration one. x one is zero point six, as in Jacobi.
+
+24
+00:02:05,260 --> 00:02:11,813
+But x two now uses this new x one: zero point six over eleven, plus two point two
+
+25
+00:02:11,863 --> 00:02:16,705
+seven two seven. That gives two point three two seven three.
+
+26
+00:02:18,268 --> 00:02:24,489
+x three uses both new values: minus zero point one two, plus zero point two three
+
+27
+00:02:24,539 --> 00:02:30,064
+two seven, minus one point one. Minus zero point nine eight seven three.
+
+28
+00:02:30,114 --> 00:02:36,026
+And x four uses the new x two and x three: zero point eight seven eight nine.
+
+29
+00:02:37,580 --> 00:02:43,819
+Compare with Jacobi's first iterate. Gauss Seidel's x three and x four are already
+
+30
+00:02:43,869 --> 00:02:46,350
+much closer to minus one and one.
+
+31
+00:02:49,690 --> 00:02:52,285
+Iteration two, term by term.
+
+32
+00:02:56,881 --> 00:03:03,278
+Continuing, we get this table. After only five iterations, the error is one times
+
+33
+00:03:03,328 --> 00:03:09,167
+ten to the minus four. Jacobi needed ten iterations for the same accuracy.
+
+34
+00:03:12,601 --> 00:03:19,556
+The answer is in the spectral radii. For this system, rho of T j is zero point four
+
+35
+00:03:19,606 --> 00:03:24,030
+two six, and rho of T g is only zero point zero nine.
+
+36
+00:03:25,514 --> 00:03:29,367
+The error is multiplied roughly by rho at every step.
+
+37
+00:03:29,417 --> 00:03:34,964
+Zero point four three to the tenth is about two times ten to the minus four.
+
+38
+00:03:35,014 --> 00:03:40,414
+Zero point zero nine to the fifth is about six times ten to the minus six.
+
+39
+00:03:40,464 --> 00:03:45,275
+The picture shows both error curves, each following its own slope.
+
+40
+00:03:46,896 --> 00:03:53,201
+This suggests a useful number, the asymptotic rate of convergence: minus log base
+
+41
+00:03:53,251 --> 00:03:58,458
+ten of rho. It tells how many decimal digits we gain per iteration.
+
+42
+00:03:59,937 --> 00:04:06,176
+For Jacobi, R is zero point three seven, so about three iterations per digit.
+
+43
+00:04:06,226 --> 00:04:12,221
+For Gauss Seidel, R is one point zero five, about one iteration per digit.
+
+44
+00:04:15,647 --> 00:04:21,469
+Now the theory. First a lemma, the matrix version of the geometric series.
+
+45
+00:04:21,519 --> 00:04:27,817
+If rho of T is less than one, then I minus T is invertible, and its inverse is I
+
+46
+00:04:27,867 --> 00:04:30,436
+plus T plus T squared, and so on.
+
+47
+00:04:31,994 --> 00:04:38,947
+Proof. If T x equals lambda x, then I minus T times x equals one minus lambda times
+
+48
+00:04:38,997 --> 00:04:45,443
+x. Since the size of lambda is less than one, one minus lambda is never zero.
+
+49
+00:04:45,493 --> 00:04:50,336
+So zero is not an eigenvalue, and I minus T is invertible.
+
+50
+00:04:51,904 --> 00:04:55,452
+For the series, let S m be the partial sum.
+
+51
+00:04:55,502 --> 00:05:02,479
+Then I minus T times S m telescopes to I minus T to the m plus one, which tends to I
+
+52
+00:05:02,529 --> 00:05:04,487
+because T is convergent.
+
+53
+00:05:06,054 --> 00:05:11,885
+You know this from school. For a number r with size less than one, one over one
+
+54
+00:05:11,935 --> 00:05:15,681
+minus r equals one plus r plus r squared and so on.
+
+55
+00:05:15,731 --> 00:05:21,784
+The lemma says the same for matrices, with the spectral radius playing the role of
+
+56
+00:05:21,834 --> 00:05:22,826
+the size of r.
+
+57
+00:05:26,678 --> 00:05:32,492
+Here is the main theorem of the unit. For any starting vector, the iteration
+
+58
+00:05:32,542 --> 00:05:38,664
+converges to the unique solution if and only if the spectral radius of T is less
+
+59
+00:05:38,714 --> 00:05:39,359
+than one.
+
+60
+00:05:40,913 --> 00:05:47,729
+Sufficiency. Unrolling the iteration, x k equals T to the k x zero, plus the partial
+
+61
+00:05:47,779 --> 00:05:54,514
+Neumann series times c. The first term dies, the series tends to I minus T inverse,
+
+62
+00:05:54,564 --> 00:05:57,211
+and so x k tends to the solution.
+
+63
+00:05:58,775 --> 00:06:04,451
+Necessity. The error equation says e k equals T to the k times e zero.
+
+64
+00:06:04,501 --> 00:06:11,322
+If this tends to zero for every starting error, then T to the k tends to zero, which
+
+65
+00:06:11,372 --> 00:06:13,367
+forces rho less than one.
+
+66
+00:06:16,680 --> 00:06:23,162
+Computing rho needs eigenvalues. So in practice we use simple sufficient conditions.
+
+67
+00:06:23,212 --> 00:06:29,538
+First: if A is strictly diagonally dominant, both Jacobi and Gauss Seidel converge
+
+68
+00:06:29,588 --> 00:06:30,704
+from any start.
+
+69
+00:06:32,260 --> 00:06:38,291
+The proof for Jacobi is one line. Each row sum of T j is the off diagonal sum
+
+70
+00:06:38,341 --> 00:06:42,082
+divided by the diagonal, which is less than one.
+
+71
+00:06:42,132 --> 00:06:48,638
+For Gauss Seidel, a similar row by row argument bounds its norm by this ratio, also
+
+72
+00:06:48,688 --> 00:06:49,743
+less than one.
+
+73
+00:06:51,380 --> 00:06:56,358
+Second: if A is symmetric positive definite, Gauss Seidel converges.
+
+74
+00:06:56,408 --> 00:07:02,568
+Third, the Stein Rosenberg theorem. If all off diagonal entries are negative or zero
+
+75
+00:07:02,618 --> 00:07:08,779
+and the diagonal is positive, the two methods converge or diverge together, and when
+
+76
+00:07:08,829 --> 00:07:11,588
+they converge, Gauss Seidel is faster.
+
+77
+00:07:13,210 --> 00:07:19,488
+Be careful. For general matrices, Jacobi may converge while Gauss Seidel diverges,
+
+78
+00:07:19,538 --> 00:07:24,426
+or the reverse. Diagonal dominance is sufficient, not necessary.
+
+79
+00:07:24,476 --> 00:07:26,510
+When in doubt, compute rho.
+
+80
+00:07:30,284 --> 00:07:34,227
+Here is a typical exam question, Practice Problem One.
+
+81
+00:07:34,277 --> 00:07:40,291
+First show that both methods converge. The row checks: five beats two, eight beats
+
+82
+00:07:40,341 --> 00:07:45,468
+three, four beats two. Strictly diagonally dominant, so both converge.
+
+83
+00:07:47,016 --> 00:07:51,553
+Gauss Seidel, iteration one. x one is ten over five, two.
+
+84
+00:07:51,603 --> 00:07:57,026
+x two is eleven minus four, over eight, zero point eight seven five.
+
+85
+00:07:57,076 --> 00:08:03,545
+x three is three plus two minus zero point eight seven five, over four: one point
+
+86
+00:08:03,595 --> 00:08:05,476
+zero three one two five.
+
+87
+00:08:07,118 --> 00:08:13,181
+Iteration two: one point nine six eight seven five, one point zero one one seven,
+
+88
+00:08:13,231 --> 00:08:15,973
+and zero point nine eight nine three.
+
+89
+00:08:17,449 --> 00:08:24,436
+Gauss Seidel stops after five iterations, Jacobi after eight, both at two, one, one.
+
+90
+00:08:24,486 --> 00:08:27,619
+Exactly as the spectral radii predict.
+
+91
+00:08:31,062 --> 00:08:33,716
+Where do we meet Gauss Seidel in real life?
+
+92
+00:08:33,766 --> 00:08:38,620
+In circuit simulation, where each node voltage is updated from its neighbours.
+
+93
+00:08:38,670 --> 00:08:43,462
+In the steady temperature of a plate, where Gauss Seidel is called Liebmann's
+
+94
+00:08:43,512 --> 00:08:46,354
+method, which you will see again in Unit Five.
+
+95
+00:08:46,404 --> 00:08:51,636
+And in power system load flow studies, which every electrical engineer in Bangladesh
+
+96
+00:08:51,686 --> 00:08:56,415
+learns: the Gauss Seidel load flow method is still taught and used for small
+
+97
+00:08:56,465 --> 00:08:56,981
+networks.
+
+98
+00:08:58,758 --> 00:09:05,081
+Its weakness is speed on very large problems, where rho of T g is close to one.
+
+99
+00:09:05,131 --> 00:09:09,678
+Next lecture, we fix this with a single parameter, omega.
+
+100
+00:09:13,186 --> 00:09:18,876
+A question for you. Pause and think. Rho of T g is zero point zero nine.
+
+101
+00:09:18,926 --> 00:09:22,942
+Roughly how many iterations for six correct digits?
+
+102
+00:09:25,492 --> 00:09:29,508
+R is about one, so about six iterations. Very good.
+
+103
+00:09:30,988 --> 00:09:36,845
+To summarise. Gauss Seidel uses new values at once, needs one vector, and here
+
+104
+00:09:36,895 --> 00:09:42,827
+converges twice as fast as Jacobi. Any stationary iteration converges for every
+
+105
+00:09:42,877 --> 00:09:49,113
+start exactly when rho is less than one. Diagonal dominance, positive definiteness,
+
+106
+00:09:49,163 --> 00:09:52,748
+and Stein Rosenberg give quick sufficient tests.
+
+107
+00:09:54,375 --> 00:10:00,709
+For homework. Solve four x one minus x two equals two, minus x one plus four x two
+
+108
+00:10:00,759 --> 00:10:07,249
+minus x three equals four, minus x two plus four x three equals ten, by Gauss Seidel
+
+109
+00:10:07,299 --> 00:10:12,543
+from zero, until the relative change is below ten to the minus five.
+
+110
+00:10:12,593 --> 00:10:17,136
+You should need eight iterations and reach one, two, three.
+
+111
+00:10:17,186 --> 00:10:21,262
+Also check that rho of T g equals rho of T j squared.
+
+112
+00:10:21,312 --> 00:10:25,778
+Next time we accelerate Gauss Seidel with over relaxation.
+
+113
+00:10:25,828 --> 00:10:30,371
+My dear students, I wish you good health and every success.
+
+114
+00:10:30,421 --> 00:10:32,473
+Thank you, and Allah Hafez.

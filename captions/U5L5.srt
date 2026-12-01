@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:05,937
+Assalamu alaikum, my dear students. Welcome to Lecture Five.
+
+2
+00:00:05,987 --> 00:00:11,187
+Today we study vibrations and waves: a guitar string, the strings of an ektara,
+
+3
+00:00:11,237 --> 00:00:15,506
+sound in the air, and the shaking of a building in an earthquake.
+
+4
+00:00:15,556 --> 00:00:19,360
+These are governed by the wave equation, a hyperbolic PDE.
+
+5
+00:00:19,410 --> 00:00:24,676
+We will build an explicit scheme, learn how to start it, and meet the famous CFL
+
+6
+00:00:24,726 --> 00:00:25,340
+condition.
+
+7
+00:00:28,573 --> 00:00:34,253
+By the end of this class you will be able to derive the explicit scheme and its
+
+8
+00:00:34,303 --> 00:00:39,765
+starting formula, state and explain the CFL stability condition, and solve a
+
+9
+00:00:39,815 --> 00:00:42,159
+vibrating string problem by hand.
+
+10
+00:00:46,954 --> 00:00:50,344
+A string of length l is fixed at both ends.
+
+11
+00:00:50,394 --> 00:00:55,624
+We know its initial shape f of x, and its initial velocity g of x.
+
+12
+00:00:55,674 --> 00:01:02,184
+The displacement u of x and t satisfies the wave equation, where alpha is the wave
+
+13
+00:01:02,234 --> 00:01:02,664
+speed.
+
+14
+00:01:05,804 --> 00:01:09,722
+Notice two initial conditions, position and velocity.
+
+15
+00:01:09,772 --> 00:01:15,862
+This is just like Newton's second law: to predict a motion, you need both where it
+
+16
+00:01:15,912 --> 00:01:17,359
+starts and how fast.
+
+17
+00:01:22,159 --> 00:01:26,226
+Use centred second differences in both t and x.
+
+18
+00:01:29,126 --> 00:01:32,786
+Define the Courant number lambda as alpha k over h.
+
+19
+00:01:32,836 --> 00:01:37,734
+Careful: for the wave equation there is no square in the definition.
+
+20
+00:01:37,784 --> 00:01:43,409
+Solve for the new value. It needs two previous time levels, j and j minus one.
+
+21
+00:01:43,459 --> 00:01:49,302
+So it is a three level scheme, and its truncation error is order h squared plus k
+
+22
+00:01:49,352 --> 00:01:49,884
+squared.
+
+23
+00:01:54,825 --> 00:01:58,445
+The first row, w i zero, is just f of x i.
+
+24
+00:01:58,495 --> 00:02:03,864
+But the scheme needs two rows to start. How do we get w i one?
+
+25
+00:02:03,914 --> 00:02:07,272
+Expand u at time k by Taylor's theorem.
+
+26
+00:02:10,347 --> 00:02:14,062
+We know u at zero is f, and u t at zero is g.
+
+27
+00:02:14,112 --> 00:02:21,091
+For u t t, use the equation itself: u t t equals alpha squared u x x, which is alpha
+
+28
+00:02:21,141 --> 00:02:27,451
+squared times f double prime. And f double prime is approximated by a second
+
+29
+00:02:27,501 --> 00:02:28,371
+difference.
+
+30
+00:02:31,522 --> 00:02:36,843
+Substitute, and collect terms. This gives the second order starting formula.
+
+31
+00:02:36,893 --> 00:02:38,185
+Please remember it.
+
+32
+00:02:42,906 --> 00:02:48,373
+Now stability. Substituting a Fourier mode gives a quadratic equation for xi.
+
+33
+00:02:48,423 --> 00:02:54,392
+The product of its two roots is one. So if one root is smaller than one in size, the
+
+34
+00:02:54,442 --> 00:02:57,330
+other is larger, and the scheme blows up.
+
+35
+00:02:57,380 --> 00:03:02,918
+The only safe case is two complex roots on the unit circle, which requires the
+
+36
+00:03:02,968 --> 00:03:06,143
+middle coefficient to be at most one in size.
+
+37
+00:03:09,329 --> 00:03:13,712
+That holds for every mode exactly when lambda is at most one.
+
+38
+00:03:13,762 --> 00:03:19,453
+This is the Courant Friedrichs Lewy condition, the CFL condition, from nineteen
+
+39
+00:03:19,503 --> 00:03:20,398
+twenty eight.
+
+40
+00:03:23,443 --> 00:03:26,127
+And there is a beautiful physical meaning.
+
+41
+00:03:26,177 --> 00:03:31,400
+A wave travels at speed alpha. In time t, the true solution at a point depends on
+
+42
+00:03:31,450 --> 00:03:36,802
+initial data within distance alpha t. The numerical solution depends on grid points
+
+43
+00:03:36,852 --> 00:03:42,075
+within distance j h. If the numerical cone is narrower than the physical one, the
+
+44
+00:03:42,125 --> 00:03:45,330
+scheme simply cannot see the information it needs.
+
+45
+00:03:45,380 --> 00:03:49,756
+So the time step must not let the wave jump more than one grid cell.
+
+46
+00:03:54,898 --> 00:03:59,603
+When lambda equals one exactly, the scheme simplifies beautifully.
+
+47
+00:03:59,653 --> 00:04:05,511
+The middle term disappears. And with exact starting values, this scheme reproduces
+
+48
+00:04:05,561 --> 00:04:10,555
+d'Alembert's exact solution at every grid point, with no error at all.
+
+49
+00:04:13,599 --> 00:04:20,570
+Let us see it. u t t equals four u x x, with initial shape sine pi x, zero initial
+
+50
+00:04:20,620 --> 00:04:26,479
+velocity, h equals zero point one, and k equals zero point zero five.
+
+51
+00:04:26,529 --> 00:04:33,244
+Then lambda is two times zero point zero five over zero point one, exactly one.
+
+52
+00:04:33,294 --> 00:04:37,868
+The exact solution is sine pi x times cosine two pi t.
+
+53
+00:04:41,025 --> 00:04:46,969
+With lambda one and g zero, the starting formula is just the average of the two
+
+54
+00:04:47,019 --> 00:04:53,343
+neighbours. For example, w one one is half of sine zero point two pi plus zero: zero
+
+55
+00:04:53,393 --> 00:04:59,565
+point two nine three nine. Then w one two is w two one plus w zero one minus w one
+
+56
+00:04:59,615 --> 00:05:05,939
+zero: zero point five five nine zero minus zero point three zero nine zero, which is
+
+57
+00:05:05,989 --> 00:05:08,063
+exactly zero point two five.
+
+58
+00:05:13,116 --> 00:05:18,762
+Why is lambda equal to one so special? d'Alembert's solution is the sum of a wave
+
+59
+00:05:18,812 --> 00:05:22,771
+moving left and a wave moving right, each at speed alpha.
+
+60
+00:05:22,821 --> 00:05:27,835
+With lambda one, in one time step each wave moves exactly one grid cell.
+
+61
+00:05:27,885 --> 00:05:33,039
+So the grid values are simply shifted, with no interpolation and no error.
+
+62
+00:05:33,089 --> 00:05:36,486
+The scheme follows the characteristics perfectly.
+
+63
+00:05:41,417 --> 00:05:47,927
+Look at the table. At t equals zero point two five, every value is zero: the string
+
+64
+00:05:47,977 --> 00:05:53,459
+is momentarily flat, because cosine of two pi times a quarter is zero.
+
+65
+00:05:53,509 --> 00:06:00,019
+And after twenty steps, at t equals one, the computed and exact values agree to ten
+
+66
+00:06:00,069 --> 00:06:01,204
+decimal places.
+
+67
+00:06:06,167 --> 00:06:12,597
+Now an examination problem. u t t equals u x x on zero to one, fixed ends, initial
+
+68
+00:06:12,647 --> 00:06:16,785
+shape x times one minus x, and zero initial velocity.
+
+69
+00:06:16,835 --> 00:06:23,265
+Use h equals zero point two and k equals zero point one, up to t equals zero point
+
+70
+00:06:23,315 --> 00:06:29,903
+five. Here lambda is zero point five, so the CFL condition holds, and lambda squared
+
+71
+00:06:29,953 --> 00:06:31,721
+is zero point two five.
+
+72
+00:06:34,937 --> 00:06:41,660
+The initial values are zero point one six, zero point two four, zero point two four,
+
+73
+00:06:41,710 --> 00:06:48,432
+zero point one six. The starting formula becomes zero point seven five f i plus zero
+
+74
+00:06:48,482 --> 00:06:51,980
+point one two five times the two neighbours.
+
+75
+00:06:52,030 --> 00:06:58,027
+So w one one is zero point one five, and w two one is zero point two three.
+
+76
+00:07:03,060 --> 00:07:08,703
+The main scheme is one point five w i j, plus zero point two five times the
+
+77
+00:07:08,753 --> 00:07:12,043
+neighbours, minus the value two levels back.
+
+78
+00:07:12,093 --> 00:07:18,267
+So w one two is one point five times zero point one five, plus zero point two five
+
+79
+00:07:18,317 --> 00:07:22,290
+times zero point two three, minus zero point one six.
+
+80
+00:07:22,340 --> 00:07:28,135
+That is zero point one two two five. And w two two is exactly zero point two.
+
+81
+00:07:31,339 --> 00:07:38,040
+Continuing to t equals zero point five, the string has almost flattened: the values
+
+82
+00:07:38,090 --> 00:07:44,221
+are minus zero point zero zero one four and zero point zero zero seven five.
+
+83
+00:07:49,236 --> 00:07:53,450
+Let us do one more step, to practise the three level scheme.
+
+84
+00:07:53,500 --> 00:07:59,349
+w one three equals one point five times w one two, plus zero point two five times w
+
+85
+00:07:59,399 --> 00:08:05,248
+two two plus zero, minus w one one. That is one point five times zero point one two
+
+86
+00:08:05,298 --> 00:08:11,148
+two five, plus zero point two five times zero point two, minus zero point one five.
+
+87
+00:08:11,198 --> 00:08:16,336
+The result is zero point zero eight three seven five, matching the table.
+
+88
+00:08:21,640 --> 00:08:27,671
+d'Alembert's formula says the solution is the average of the initial shape shifted
+
+89
+00:08:27,721 --> 00:08:31,824
+left and right by t, using the odd periodic extension F.
+
+90
+00:08:31,874 --> 00:08:37,979
+At t equals one half, F of x plus one half is one quarter minus x squared, and F of
+
+91
+00:08:38,029 --> 00:08:41,020
+x minus one half is exactly its negative.
+
+92
+00:08:41,070 --> 00:08:46,211
+So the true solution is zero everywhere: the string is perfectly flat.
+
+93
+00:08:49,408 --> 00:08:55,043
+Our errors are at most seven point five times ten to the minus three, of order h
+
+94
+00:08:55,093 --> 00:09:00,729
+squared plus k squared. With lambda one, by contrast, we would have obtained the
+
+95
+00:09:00,779 --> 00:09:01,653
+exact answer.
+
+96
+00:09:06,722 --> 00:09:13,475
+A question for you. Pause and think. For u t t equals nine u x x with h equals zero
+
+97
+00:09:13,525 --> 00:09:17,410
+point one, what is the largest stable time step?
+
+98
+00:09:19,960 --> 00:09:26,550
+Alpha is three, so three k over zero point one must be at most one: k at most one
+
+99
+00:09:26,600 --> 00:09:28,272
+thirtieth. Very good.
+
+100
+00:09:31,336 --> 00:09:36,885
+To summarise. The wave equation needs a three level scheme and a second order
+
+101
+00:09:36,935 --> 00:09:42,921
+starting formula. It is stable exactly when the Courant number alpha k over h is at
+
+102
+00:09:42,971 --> 00:09:48,811
+most one. And when lambda equals one, the scheme reproduces d'Alembert's solution
+
+103
+00:09:48,861 --> 00:09:49,393
+exactly.
+
+104
+00:09:52,511 --> 00:09:57,874
+For homework, repeat Exam Problem Five with k equals zero point two, so that lambda
+
+105
+00:09:57,924 --> 00:10:03,223
+equals one, and verify that at t equals zero point four you obtain zero point zero
+
+106
+00:10:03,273 --> 00:10:08,506
+four, zero point zero eight, zero point zero eight, zero point zero four, exactly
+
+107
+00:10:08,556 --> 00:10:13,658
+d'Alembert's values. In the next and final lecture, we review stability, common
+
+108
+00:10:13,708 --> 00:10:18,811
+pitfalls, and how to choose a method. My dear students, I wish you all success.
+
+109
+00:10:18,861 --> 00:10:20,572
+Thank you, and Allah Hafez.

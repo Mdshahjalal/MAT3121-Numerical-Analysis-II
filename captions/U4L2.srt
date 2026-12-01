@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:06,747
+Assalamu alaikum, my dear students. Welcome to Lecture Two of Unit Four.
+
+2
+00:00:06,797 --> 00:00:10,744
+Last time, linearity let us hit the target with one formula.
+
+3
+00:00:10,794 --> 00:00:15,941
+But most real problems are nonlinear: a beam with large deflection, a chemical
+
+4
+00:00:15,991 --> 00:00:21,338
+reactor, a hanging cable. Today we learn to aim properly, by turning the boundary
+
+5
+00:00:21,388 --> 00:00:26,601
+value problem into a root finding problem, and solving it with Newton's method.
+
+6
+00:00:29,167 --> 00:00:34,522
+By the end of this class you will be able to formulate nonlinear shooting as a
+
+7
+00:00:34,572 --> 00:00:40,342
+scalar equation for the missing slope, derive the variational equation that Newton's
+
+8
+00:00:40,392 --> 00:00:45,192
+method needs, and carry out the iterations for an examination problem.
+
+9
+00:00:49,444 --> 00:00:56,248
+Consider the nonlinear problem y double prime equals f of x, y and y prime, with y
+
+10
+00:00:56,298 --> 00:01:00,009
+of a equal to alpha and y of b equal to beta.
+
+11
+00:01:00,059 --> 00:01:05,526
+We replace it by an initial value problem with an unknown slope t.
+
+12
+00:01:07,993 --> 00:01:14,597
+Call its solution y of x and t. For each t, the shell lands at the height y of b and
+
+13
+00:01:14,647 --> 00:01:21,252
+t. We want it to land at beta. So we must solve one scalar equation: g of t equals y
+
+14
+00:01:21,302 --> 00:01:24,104
+of b and t, minus beta, equals zero.
+
+15
+00:01:26,563 --> 00:01:29,768
+Here is the important idea of the lecture.
+
+16
+00:01:29,818 --> 00:01:36,203
+A boundary value problem has become a root finding problem in one variable, exactly
+
+17
+00:01:36,253 --> 00:01:42,637
+the kind of problem you solved in Numerical Analysis One with the secant and Newton
+
+18
+00:01:42,687 --> 00:01:47,443
+methods. Every evaluation of g means solving one IVP with RK4.
+
+19
+00:01:51,725 --> 00:01:54,519
+The simplest choice is the secant method.
+
+20
+00:01:54,569 --> 00:02:00,276
+Take two guesses, t zero and t one, shoot twice, and draw the straight line through
+
+21
+00:02:00,326 --> 00:02:05,339
+the two results. Where that line crosses the target gives the next guess.
+
+22
+00:02:07,778 --> 00:02:11,663
+It needs no derivatives, and it converges superlinearly.
+
+23
+00:02:11,713 --> 00:02:17,426
+But we can do better with Newton's method, if we can find the derivative of g with
+
+24
+00:02:17,476 --> 00:02:18,339
+respect to t.
+
+25
+00:02:23,108 --> 00:02:29,252
+Newton's method needs g prime of t, which is the partial derivative of y at b with
+
+26
+00:02:29,302 --> 00:02:35,445
+respect to t. Let us call z of x and t the partial derivative of y with respect to
+
+27
+00:02:35,495 --> 00:02:41,110
+t. Differentiate the whole IVP with respect to t, using the chain rule, and
+
+28
+00:02:41,160 --> 00:02:44,207
+interchange the order of differentiation.
+
+29
+00:02:46,734 --> 00:02:51,774
+This gives a linear equation for z, called the variational equation.
+
+30
+00:02:51,824 --> 00:02:58,062
+What are its initial conditions? y at a is alpha for every t, so its derivative with
+
+31
+00:02:58,112 --> 00:03:03,601
+respect to t is zero. And y prime at a equals t, so its derivative is one.
+
+32
+00:03:06,050 --> 00:03:12,793
+Then Newton's iteration is simply: new t equals old t, minus the miss distance,
+
+33
+00:03:12,843 --> 00:03:14,341
+divided by z at b.
+
+34
+00:03:18,694 --> 00:03:25,284
+In practice, at each Newton step we solve one four dimensional first order system.
+
+35
+00:03:25,334 --> 00:03:30,629
+u one is y, u two is y prime, u three is z, and u four is z prime.
+
+36
+00:03:30,679 --> 00:03:37,108
+Notice that the z equation uses the current values of y and y prime, so all four
+
+37
+00:03:37,158 --> 00:03:39,051
+must be solved together.
+
+38
+00:03:41,594 --> 00:03:47,371
+A natural first guess is the slope of the straight chord joining the two boundary
+
+39
+00:03:47,421 --> 00:03:50,320
+points: beta minus alpha, over b minus a.
+
+40
+00:03:50,370 --> 00:03:54,563
+Then we stop when the miss distance is below the tolerance.
+
+41
+00:03:59,127 --> 00:04:02,730
+Let us see it work on a classic textbook problem.
+
+42
+00:04:02,780 --> 00:04:08,918
+y double prime equals one eighth of thirty two plus two x cubed minus y y prime, on
+
+43
+00:04:08,968 --> 00:04:15,031
+one to three, with y of one equal to seventeen and y of three equal to forty three
+
+44
+00:04:15,081 --> 00:04:19,803
+over three. The exact solution is x squared plus sixteen over x.
+
+45
+00:04:22,326 --> 00:04:27,950
+f y is minus y prime over eight, and f y prime is minus y over eight.
+
+46
+00:04:28,000 --> 00:04:34,775
+So the variational equation is z double prime equals minus y prime over eight times
+
+47
+00:04:34,825 --> 00:04:41,518
+z, minus y over eight times z prime. The chord slope gives t zero equals minus one
+
+48
+00:04:41,568 --> 00:04:43,491
+point three three three.
+
+49
+00:04:46,038 --> 00:04:51,919
+With h equals zero point one, the first shot lands at twenty point four seven nine,
+
+50
+00:04:51,969 --> 00:04:55,778
+far above the target fourteen point three three three.
+
+51
+00:04:55,828 --> 00:04:58,851
+z at three is zero point four one zero two.
+
+52
+00:04:58,901 --> 00:05:04,782
+So t one equals minus one point three three three minus six point one four six over
+
+53
+00:05:04,832 --> 00:05:10,427
+zero point four one zero two, which is minus sixteen point three one seven six.
+
+54
+00:05:14,926 --> 00:05:20,975
+Continuing, look at this table. The miss distance shrinks very fast, and t settles
+
+55
+00:05:21,025 --> 00:05:24,173
+at minus fourteen point zero zero zero two.
+
+56
+00:05:24,223 --> 00:05:28,709
+The exact slope is two minus sixteen, that is minus fourteen.
+
+57
+00:05:28,759 --> 00:05:30,717
+Four iterations are enough.
+
+58
+00:05:33,240 --> 00:05:40,092
+The final solution has errors of about six times ten to the minus five, coming from
+
+59
+00:05:40,142 --> 00:05:42,835
+RK4 with h equals zero point one.
+
+60
+00:05:46,988 --> 00:05:53,708
+Now an examination problem. y double prime equals minus y prime squared, minus y,
+
+61
+00:05:53,758 --> 00:06:00,393
+plus log x, on one to two, with y of one equal to zero and y of two equal to log
+
+62
+00:06:00,443 --> 00:06:05,992
+two. Use Newton's method and RK4 with h equals zero point two five.
+
+63
+00:06:06,042 --> 00:06:08,917
+The exact solution is simply log x.
+
+64
+00:06:11,468 --> 00:06:15,726
+First the partial derivatives. f y is minus one.
+
+65
+00:06:15,776 --> 00:06:23,265
+f y prime is minus two y prime. So the variational equation is z double prime equals
+
+66
+00:06:23,315 --> 00:06:26,406
+minus z, minus two y prime z prime.
+
+67
+00:06:28,886 --> 00:06:32,246
+The four dimensional system follows directly.
+
+68
+00:06:32,296 --> 00:06:38,383
+And the first guess is the chord slope, log two over one, which is zero point six
+
+69
+00:06:38,433 --> 00:06:40,354
+nine three one four seven.
+
+70
+00:06:44,772 --> 00:06:50,361
+Iteration one. RK4 with four steps gives y of two equal to zero point five five
+
+71
+00:06:50,411 --> 00:06:56,072
+three six four, too low, and z of two equal to zero point four nine two one two.
+
+72
+00:06:56,122 --> 00:07:01,783
+So t one equals zero point six nine three one four seven, minus, zero point five
+
+73
+00:07:01,833 --> 00:07:07,637
+five three six four minus zero point six nine three one five, over zero point four
+
+74
+00:07:07,687 --> 00:07:12,063
+nine two one two. That is zero point nine seven six six three.
+
+75
+00:07:14,648 --> 00:07:21,003
+Continuing, the table shows the slope converging to one point zero zero zero zero
+
+76
+00:07:21,053 --> 00:07:27,012
+nine. The exact slope is one, because the derivative of log x at one is one.
+
+77
+00:07:27,062 --> 00:07:32,467
+The tiny difference is the RK4 truncation error with this large step.
+
+78
+00:07:34,925 --> 00:07:40,947
+The final values agree with log x to about six times ten to the minus six.
+
+79
+00:07:40,997 --> 00:07:47,676
+For example, at x equals one point five, we get zero point four zero five four six
+
+80
+00:07:47,726 --> 00:07:54,487
+zero seven five, against the exact zero point four zero five four six five one one.
+
+81
+00:07:59,254 --> 00:08:02,628
+How would the secant method do on the same problem?
+
+82
+00:08:02,678 --> 00:08:05,917
+It needs no variational equation, only two shots.
+
+83
+00:08:05,967 --> 00:08:11,555
+With t zero equals zero point six nine three one four seven, the shell lands at zero
+
+84
+00:08:11,605 --> 00:08:16,991
+point five five three six four. With t one equals one, it lands at zero point six
+
+85
+00:08:17,041 --> 00:08:22,361
+nine three one zero nine, just below the target log two, which is zero point six
+
+86
+00:08:22,411 --> 00:08:24,106
+nine three one four seven.
+
+87
+00:08:26,742 --> 00:08:31,915
+Now draw the straight line through these two shots, and see where it meets the
+
+88
+00:08:31,965 --> 00:08:37,137
+target. One secant step gives t two equals one point zero zero zero zero eight
+
+89
+00:08:37,187 --> 00:08:40,552
+three, already very close to Newton's final answer.
+
+90
+00:08:40,602 --> 00:08:45,842
+The secant method is cheaper per step, because it solves only a two dimensional
+
+91
+00:08:45,892 --> 00:08:49,592
+system, but it usually needs one or two more iterations.
+
+92
+00:08:54,109 --> 00:08:59,829
+A word of caution. If the equation has rapidly growing solutions, y at b becomes
+
+93
+00:08:59,879 --> 00:09:05,744
+extremely sensitive to t. A tiny change in the aim sends the shell miles away, and
+
+94
+00:09:05,794 --> 00:09:11,731
+Newton may fail. Then we use multiple shooting, or the finite difference methods of
+
+95
+00:09:11,781 --> 00:09:12,957
+the next lecture.
+
+96
+00:09:15,473 --> 00:09:21,250
+A question for you. Pause and think. What are the initial conditions of the
+
+97
+00:09:21,300 --> 00:09:23,581
+variational equation, and why?
+
+98
+00:09:26,131 --> 00:09:30,432
+z of a is zero, because y of a equals alpha for every t.
+
+99
+00:09:30,482 --> 00:09:34,705
+And z prime of a is one, because y prime of a equals t.
+
+100
+00:09:34,755 --> 00:09:35,482
+Excellent.
+
+101
+00:09:38,015 --> 00:09:44,408
+To summarise. Nonlinear shooting turns the boundary value problem into one equation
+
+102
+00:09:44,458 --> 00:09:48,988
+g of t equals zero. The secant method needs no derivatives.
+
+103
+00:09:49,038 --> 00:09:55,199
+Newton's method uses the variational equation, solved together with the original
+
+104
+00:09:55,249 --> 00:09:58,148
+equation as a four dimensional system.
+
+105
+00:10:00,681 --> 00:10:05,914
+For homework, solve the exam problem again using the secant method with t zero
+
+106
+00:10:05,964 --> 00:10:11,333
+equals zero point six nine three and t one equals one, and compare the number of
+
+107
+00:10:11,383 --> 00:10:16,684
+iterations. In the next lecture we meet a completely different approach: finite
+
+108
+00:10:16,734 --> 00:10:21,764
+differences. My dear students, may Allah grant you success in your studies.
+
+109
+00:10:21,814 --> 00:10:23,592
+Thank you, and Allah Hafez.

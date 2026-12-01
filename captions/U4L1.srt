@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:07,535
+Assalamu alaikum, my dear students. Welcome, everyone, to Unit Four of Numerical
+
+2
+00:00:07,585 --> 00:00:12,702
+Analysis Two: boundary value problems for ordinary differential equations.
+
+3
+00:00:12,752 --> 00:00:18,357
+This is Lecture One. Today we meet a new kind of problem, and our first method to
+
+4
+00:00:18,407 --> 00:00:20,941
+solve it, the linear shooting method.
+
+5
+00:00:23,450 --> 00:00:29,261
+By the end of this class you will be able to test whether a boundary value problem
+
+6
+00:00:29,311 --> 00:00:34,907
+has a unique solution, derive and prove the linear shooting method, and solve a
+
+7
+00:00:34,957 --> 00:00:37,337
+complete problem by hand with RK4.
+
+8
+00:00:41,914 --> 00:00:46,438
+In Unit Three, every condition was given at one point, the start.
+
+9
+00:00:46,488 --> 00:00:50,519
+We knew y and y prime at a, and we simply marched forward.
+
+10
+00:00:52,890 --> 00:00:59,031
+Now the conditions are split between two points: y at a equals alpha, and y at b
+
+11
+00:00:59,081 --> 00:01:03,365
+equals beta. This is a two point boundary value problem.
+
+12
+00:01:05,742 --> 00:01:10,463
+Think of a beam fixed at both ends, like a bridge girder over a canal.
+
+13
+00:01:10,513 --> 00:01:14,620
+Or a metal rod whose two ends are held at fixed temperatures.
+
+14
+00:01:14,670 --> 00:01:17,823
+Or an electric cable hanging between two poles.
+
+15
+00:01:17,873 --> 00:01:22,661
+In each case we know what happens at both ends, not the starting slope.
+
+16
+00:01:25,166 --> 00:01:31,363
+And that is the difficulty. The slope at a is unknown, so the methods of Unit Three
+
+17
+00:01:31,413 --> 00:01:33,019
+cannot start directly.
+
+18
+00:01:37,144 --> 00:01:41,000
+Imagine a cannon at x equals a, and a target at x equals b.
+
+19
+00:01:41,050 --> 00:01:46,495
+We guess a launch slope t, solve the initial value problem, and see where the shell
+
+20
+00:01:46,545 --> 00:01:49,276
+lands. Too low? Raise the slope. Too high?
+
+21
+00:01:49,326 --> 00:01:53,910
+Lower it. When we hit beta, we have solved the boundary value problem.
+
+22
+00:01:53,960 --> 00:01:57,021
+Here you see several shots for today's example.
+
+23
+00:01:57,071 --> 00:01:59,206
+Only one of them hits the target.
+
+24
+00:02:01,837 --> 00:02:07,879
+This is the shooting method. It reuses our excellent IVP solvers, such as RK4.
+
+25
+00:02:07,929 --> 00:02:14,440
+Later in this unit we will also meet global methods, finite differences and Rayleigh
+
+26
+00:02:14,490 --> 00:02:20,063
+Ritz, which build both boundary conditions into one system of equations.
+
+27
+00:02:24,384 --> 00:02:28,970
+Before we compute, we must know that a unique solution exists.
+
+28
+00:02:29,020 --> 00:02:34,430
+Suppose f, and its partial derivatives with respect to y and y prime, are
+
+29
+00:02:34,480 --> 00:02:40,189
+continuous. If f y is positive everywhere, and f y prime is bounded, then the
+
+30
+00:02:40,239 --> 00:02:43,779
+boundary value problem has exactly one solution.
+
+31
+00:02:46,303 --> 00:02:50,897
+For a linear problem, f equals p y prime plus q y plus r.
+
+32
+00:02:50,947 --> 00:02:55,541
+Here f y is just q, and f y prime is p, which is bounded.
+
+33
+00:02:55,591 --> 00:03:00,429
+So the condition becomes simply: q positive on the interval.
+
+34
+00:03:00,479 --> 00:03:03,118
+Please remember this simple test.
+
+35
+00:03:07,412 --> 00:03:14,663
+Example one. y double prime equals minus e to the minus x y, minus sine y prime, on
+
+36
+00:03:14,713 --> 00:03:21,789
+one to two. f y is x e to the minus x y, which is positive because x is positive.
+
+37
+00:03:21,839 --> 00:03:26,187
+f y prime is minus cosine y prime, bounded by one.
+
+38
+00:03:26,237 --> 00:03:28,474
+So the solution is unique.
+
+39
+00:03:31,038 --> 00:03:37,619
+Now a warning. y double prime equals minus y, with zero at both ends of the interval
+
+40
+00:03:37,669 --> 00:03:40,934
+zero to pi. Here q is minus one, negative.
+
+41
+00:03:40,984 --> 00:03:46,459
+And indeed, c times sine x satisfies everything, for every value of c.
+
+42
+00:03:46,509 --> 00:03:52,063
+Infinitely many solutions. The conditions of the theorem really matter.
+
+43
+00:03:56,405 --> 00:04:00,969
+For a linear problem, shooting needs no trial and error at all.
+
+44
+00:04:01,019 --> 00:04:06,974
+We solve two initial value problems. Problem one is the full equation, starting at
+
+45
+00:04:07,024 --> 00:04:13,053
+alpha with slope zero. Problem two is the homogeneous equation, without r, starting
+
+46
+00:04:13,103 --> 00:04:14,738
+at zero with slope one.
+
+47
+00:04:17,257 --> 00:04:20,746
+Now take y equals y one plus c times y two.
+
+48
+00:04:20,796 --> 00:04:27,575
+Because the equation is linear, y satisfies the full equation for any c, and y at a
+
+49
+00:04:27,625 --> 00:04:33,171
+is still alpha. We only have to choose c so that y at b equals beta.
+
+50
+00:04:35,635 --> 00:04:39,809
+This gives the linear shooting formula. Beautiful and simple.
+
+51
+00:04:42,109 --> 00:04:47,447
+Can y two at b be zero? No. Then y two would be a nonzero solution of the
+
+52
+00:04:47,497 --> 00:04:53,498
+homogeneous problem with zero boundary values, which contradicts uniqueness when q
+
+53
+00:04:53,548 --> 00:04:59,549
+is positive. Geometrically: y one misses the target, y two is a correction that is
+
+54
+00:04:59,599 --> 00:05:04,494
+zero at a, and we add exactly the right multiple of it to hit beta.
+
+55
+00:05:08,856 --> 00:05:15,614
+Each second order IVP becomes a first order system, exactly as in Unit Three.
+
+56
+00:05:15,664 --> 00:05:19,150
+We advance both systems together by RK4.
+
+57
+00:05:21,538 --> 00:05:26,176
+At the end, compute c from the values at b, and combine.
+
+58
+00:05:26,226 --> 00:05:33,207
+As a bonus, w two gives the derivative y prime, and c itself approximates y prime at
+
+59
+00:05:33,257 --> 00:05:33,374
+a.
+
+60
+00:05:35,842 --> 00:05:41,615
+One warning. If y one grows very fast, the two large terms nearly cancel, and we
+
+61
+00:05:41,665 --> 00:05:47,584
+lose significant digits. Then we shoot backwards from b, or use the global methods
+
+62
+00:05:47,634 --> 00:05:48,894
+of later lectures.
+
+63
+00:05:53,200 --> 00:06:00,310
+Let us solve an examination problem. y double prime equals four times y minus x, on
+
+64
+00:06:00,360 --> 00:06:06,176
+zero to one, with y of zero equal to zero and y of one equal to two.
+
+65
+00:06:06,226 --> 00:06:08,764
+Step size zero point two five.
+
+66
+00:06:11,236 --> 00:06:16,603
+Here p is zero, q is four, which is positive, and r is minus four x.
+
+67
+00:06:16,653 --> 00:06:22,338
+So a unique solution exists. Problem one starts at zero with slope zero.
+
+68
+00:06:22,388 --> 00:06:25,683
+Problem two starts at zero with slope one.
+
+69
+00:06:29,921 --> 00:06:36,198
+IVP one, first step. At x equals zero everything is zero, so k one is zero.
+
+70
+00:06:36,248 --> 00:06:39,994
+k two is at x equals zero point one two five.
+
+71
+00:06:40,044 --> 00:06:46,742
+Only the forcing term, minus four x, survives: minus zero point five, times zero
+
+72
+00:06:46,792 --> 00:06:48,008
+point two five.
+
+73
+00:06:50,561 --> 00:06:58,023
+k three uses u plus half of k two, so u two is minus zero point zero six two five.
+
+74
+00:06:58,073 --> 00:07:03,795
+k four is at x equals zero point two five, with u plus k three.
+
+75
+00:07:06,187 --> 00:07:12,883
+Combining with weights one, two, two, one over six: u one is minus zero point zero
+
+76
+00:07:12,933 --> 00:07:19,546
+one zero four one six seven, and u two is minus zero point one two seven six zero
+
+77
+00:07:19,596 --> 00:07:20,287
+four two.
+
+78
+00:07:24,549 --> 00:07:29,310
+IVP two, the same way. k one is zero point two five and zero.
+
+79
+00:07:29,360 --> 00:07:33,489
+Then zero point two five and zero point one two five.
+
+80
+00:07:33,539 --> 00:07:39,010
+Then zero point two six five six two five and zero point one two five.
+
+81
+00:07:39,060 --> 00:07:45,319
+Then zero point two eight one two five and zero point two six five six two five.
+
+82
+00:07:47,855 --> 00:07:55,007
+So v one is zero point two six zero four one six seven, and v two is one point one
+
+83
+00:07:55,057 --> 00:07:57,467
+two seven six zero four two.
+
+84
+00:08:01,604 --> 00:08:05,236
+Continuing to x equals one, we get this table.
+
+85
+00:08:05,286 --> 00:08:11,637
+Now c equals two plus zero point eight one two one, over one point eight one two
+
+86
+00:08:11,687 --> 00:08:15,959
+one, which is one point five five one eight four four.
+
+87
+00:08:16,009 --> 00:08:19,320
+Then each w i is u one plus c times v one.
+
+88
+00:08:21,860 --> 00:08:27,728
+Compare with the exact solution. All errors are below eight times ten to the minus
+
+89
+00:08:27,778 --> 00:08:31,337
+five, with a step as large as zero point two five.
+
+90
+00:08:31,387 --> 00:08:36,967
+And c approximates the true starting slope, one point five five one four four.
+
+91
+00:08:37,017 --> 00:08:39,855
+We found the correct aim for our cannon.
+
+92
+00:08:42,371 --> 00:08:47,186
+A lovely check: in every row, u one plus v one equals x.
+
+93
+00:08:47,236 --> 00:08:53,874
+Because y one plus y two equals x exactly here, and RK4 preserves this linear
+
+94
+00:08:53,924 --> 00:08:57,870
+relation. Use such checks in your examination.
+
+95
+00:09:02,370 --> 00:09:08,366
+A question for you. Pause and think. Why does linear shooting need no trial and
+
+96
+00:09:08,416 --> 00:09:11,045
+error, unlike aiming a real cannon?
+
+97
+00:09:13,595 --> 00:09:19,973
+Because of linearity. y one plus c y two solves the equation for every c, and y at b
+
+98
+00:09:20,023 --> 00:09:24,412
+depends linearly on c, so one formula gives the exact aim.
+
+99
+00:09:24,462 --> 00:09:25,178
+Very good.
+
+100
+00:09:27,707 --> 00:09:33,465
+To summarise. A linear problem has a unique solution when q is positive.
+
+101
+00:09:33,515 --> 00:09:39,031
+Linear shooting combines two initial value problems with one formula.
+
+102
+00:09:39,081 --> 00:09:42,984
+And it inherits the fourth order accuracy of RK4.
+
+103
+00:09:45,445 --> 00:09:51,757
+For homework, solve y double prime equals minus two over x y prime, plus two over x
+
+104
+00:09:51,807 --> 00:09:57,965
+squared y, plus sine of log x over x squared, with y of one equal to one and y of
+
+105
+00:09:58,015 --> 00:10:01,644
+two equal to two, using h equals zero point one.
+
+106
+00:10:01,694 --> 00:10:07,009
+You should find c equal to zero point nine one seven six two one four.
+
+107
+00:10:07,059 --> 00:10:13,141
+In the next lecture we aim at nonlinear targets, where we really must adjust our
+
+108
+00:10:13,191 --> 00:10:19,119
+aim, using Newton's method. My dear students, I wish you good health and every
+
+109
+00:10:19,169 --> 00:10:21,879
+success. Thank you, and Allah Hafez.

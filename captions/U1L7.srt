@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:08,031
+Assalamu alaikum, my dear students. Welcome to Lecture Seven, the final lecture of
+
+2
+00:00:08,081 --> 00:00:14,111
+Unit One. Last time, Householder turned a symmetric matrix into a tridiagonal one.
+
+3
+00:00:14,161 --> 00:00:20,118
+Today the Q R method finishes the job. It finds all the eigenvalues at once, by a
+
+4
+00:00:20,168 --> 00:00:24,938
+surprisingly simple rule: factor, then multiply in reverse order.
+
+5
+00:00:26,561 --> 00:00:33,034
+By the end of this class you will be able to explain why every Q R iterate has the
+
+6
+00:00:33,084 --> 00:00:39,637
+same eigenvalues, compute a Q R factorisation with plane rotations, and carry out Q
+
+7
+00:00:39,687 --> 00:00:43,376
+R iterations on a symmetric tridiagonal matrix.
+
+8
+00:00:46,685 --> 00:00:53,811
+Every non singular matrix can be written as Q times R, with Q orthogonal and R upper
+
+9
+00:00:53,861 --> 00:00:58,340
+triangular. The Q R algorithm: factor A k as Q k R k.
+
+10
+00:00:58,390 --> 00:01:03,808
+Then multiply in reverse order, R k Q k, to get the next matrix.
+
+11
+00:01:05,379 --> 00:01:12,070
+Why are the eigenvalues unchanged? From the factorisation, R k is Q k transpose
+
+12
+00:01:12,120 --> 00:01:13,947
+times A k. Substitute.
+
+13
+00:01:15,433 --> 00:01:18,876
+So every iterate is orthogonally similar to A.
+
+14
+00:01:18,926 --> 00:01:24,724
+It has the same characteristic polynomial, the same eigenvalues, and it stays
+
+15
+00:01:24,774 --> 00:01:28,521
+symmetric. One can also show it stays tridiagonal.
+
+16
+00:01:31,823 --> 00:01:38,141
+And the remarkable fact. If A is symmetric with eigenvalues of distinct sizes, the
+
+17
+00:01:38,191 --> 00:01:44,120
+iterates converge to a diagonal matrix, with the eigenvalues on the diagonal,
+
+18
+00:01:44,170 --> 00:01:45,207
+largest first.
+
+19
+00:01:46,763 --> 00:01:53,353
+How fast? The off diagonal entry b j plus one shrinks like the ratio lambda j plus
+
+20
+00:01:53,403 --> 00:01:59,913
+one over lambda j, to the power k. The same kind of ratio as in the power method.
+
+21
+00:01:59,963 --> 00:02:06,310
+In fact, Q R is a clever way of running the power method on all eigenvectors at
+
+22
+00:02:06,360 --> 00:02:06,715
+once.
+
+23
+00:02:08,358 --> 00:02:11,745
+Why does it work? Multiply out the factorisations.
+
+24
+00:02:11,795 --> 00:02:17,039
+The product of the first k Q matrices, times the product of the R matrices in
+
+25
+00:02:17,089 --> 00:02:22,676
+reverse, equals A to the power k. So the first column of the accumulated Q is just
+
+26
+00:02:22,726 --> 00:02:28,245
+the power method applied to e one, and it turns towards the dominant eigenvector.
+
+27
+00:02:28,295 --> 00:02:33,676
+The other columns, kept orthogonal, turn towards the next eigenvectors in turn.
+
+28
+00:02:37,124 --> 00:02:43,884
+How do we factor a tridiagonal matrix? We remove the sub diagonal entries one at a
+
+29
+00:02:43,934 --> 00:02:50,694
+time with plane rotations. The rotation P k equals the identity except in rows and
+
+30
+00:02:50,744 --> 00:02:55,511
+columns k and k plus one, where it holds c, s, minus s, c.
+
+31
+00:02:57,077 --> 00:03:03,865
+Here x k is the current diagonal entry, and b k plus one the entry just below it.
+
+32
+00:03:03,915 --> 00:03:10,873
+Then the new entry below the diagonal is minus s x plus c b, which is exactly zero.
+
+33
+00:03:12,357 --> 00:03:17,300
+After n minus one rotations the matrix is upper triangular.
+
+34
+00:03:17,350 --> 00:03:22,377
+That is R. And Q is the product of the transposed rotations.
+
+35
+00:03:25,764 --> 00:03:29,522
+Apply the Q R method to this tridiagonal matrix.
+
+36
+00:03:29,572 --> 00:03:35,790
+Its exact eigenvalues are three plus root two, three, and three minus root two.
+
+37
+00:03:37,269 --> 00:03:42,325
+Rotation one removes the one below the first diagonal entry three.
+
+38
+00:03:42,375 --> 00:03:47,662
+The root of nine plus one is root ten, three point one six two three.
+
+39
+00:03:47,712 --> 00:03:53,619
+So c one is zero point nine four nine, and s one is zero point three one six.
+
+40
+00:03:55,174 --> 00:04:02,381
+P one mixes rows one and two. New row one is c times row one plus s times row two.
+
+41
+00:04:02,431 --> 00:04:07,515
+New row two is minus s times row one plus c times row two.
+
+42
+00:04:11,107 --> 00:04:17,243
+Rotation two removes the one in row three, below the new diagonal entry two point
+
+43
+00:04:17,293 --> 00:04:23,505
+five two nine eight. The root of two point five two nine eight squared plus one is
+
+44
+00:04:23,555 --> 00:04:27,629
+root seven point four, two point seven two zero three.
+
+45
+00:04:29,182 --> 00:04:33,356
+Mixing rows two and three gives the upper triangular R.
+
+46
+00:04:34,756 --> 00:04:39,932
+Check one entry. The new row two is c two times the old row two, plus s two times
+
+47
+00:04:39,982 --> 00:04:45,094
+row three. Its middle entry is zero point nine three times two point five three,
+
+48
+00:04:45,144 --> 00:04:50,449
+plus zero point three seven times one, which is two point seven two zero three, the
+
+49
+00:04:50,499 --> 00:04:55,675
+length we computed. The last entry is zero point nine three times zero point nine
+
+50
+00:04:55,725 --> 00:05:00,901
+four nine plus zero point three seven times three: one point nine eight five one.
+
+51
+00:05:02,560 --> 00:05:06,926
+And Q is P one transpose times P two transpose.
+
+52
+00:05:10,076 --> 00:05:13,544
+Now multiply in reverse order, R times Q.
+
+53
+00:05:13,594 --> 00:05:17,492
+The result is again symmetric and tridiagonal.
+
+54
+00:05:18,978 --> 00:05:24,678
+Check the trace: three point six plus three point one two nine seven plus two point
+
+55
+00:05:24,728 --> 00:05:27,795
+two seven zero three is nine, the trace of A.
+
+56
+00:05:27,845 --> 00:05:33,476
+Already the diagonal has started to spread out towards four point four, three, and
+
+57
+00:05:33,526 --> 00:05:39,296
+one point six. And the off diagonal entries have shrunk from one to about zero point
+
+58
+00:05:39,346 --> 00:05:39,642
+nine.
+
+59
+00:05:43,094 --> 00:05:48,221
+Repeating the same two rotations at each step, we obtain this table.
+
+60
+00:05:48,271 --> 00:05:54,616
+The diagonal converges to the three eigenvalues, and the off diagonals tend to zero.
+
+61
+00:05:56,092 --> 00:06:01,894
+Look at the ratios. b three shrinks by about lambda three over lambda two, one point
+
+62
+00:06:01,944 --> 00:06:05,586
+five nine over three, zero point five three per step.
+
+63
+00:06:05,636 --> 00:06:11,230
+b two shrinks by lambda two over lambda one, three over four point four one, zero
+
+64
+00:06:11,280 --> 00:06:14,365
+point six eight. Exactly as the theorem says.
+
+65
+00:06:14,415 --> 00:06:19,102
+But this is slow: after twelve steps, b two is still two hundredths.
+
+66
+00:06:22,531 --> 00:06:28,724
+In practice we accelerate with shifts. At each step subtract sigma times I, factor
+
+67
+00:06:28,774 --> 00:06:35,043
+and multiply, then add sigma I back. The Wilkinson shift sigma is the eigenvalue of
+
+68
+00:06:35,093 --> 00:06:39,992
+the trailing two by two block closest to the last diagonal entry.
+
+69
+00:06:41,545 --> 00:06:47,733
+With this shift, b three falls from zero point seven to zero point zero three, and
+
+70
+00:06:47,783 --> 00:06:52,906
+then to four times ten to the minus seven, in only three iterations.
+
+71
+00:06:52,956 --> 00:06:55,188
+The convergence becomes cubic.
+
+72
+00:06:56,740 --> 00:07:02,349
+When b n is below the tolerance, the last diagonal entry is accepted as an
+
+73
+00:07:02,399 --> 00:07:08,620
+eigenvalue. We delete the last row and column, and continue with a smaller matrix.
+
+74
+00:07:08,670 --> 00:07:10,532
+This is called deflation.
+
+75
+00:07:13,911 --> 00:07:18,334
+Let us deflate our unshifted example after ten iterations.
+
+76
+00:07:18,384 --> 00:07:24,502
+b three is only zero point zero zero three four, so we accept a three, one point
+
+77
+00:07:24,552 --> 00:07:30,825
+five eight five seven nine five. The true value is one point five eight five seven
+
+78
+00:07:30,875 --> 00:07:33,833
+eight six, an error of nine millionths.
+
+79
+00:07:35,464 --> 00:07:41,500
+Now only a two by two block remains, and a two by two block can be solved directly.
+
+80
+00:07:41,550 --> 00:07:47,659
+Its eigenvalues are half the trace, plus or minus half the root of the difference of
+
+81
+00:07:47,709 --> 00:07:51,545
+the diagonal entries squared plus four b two squared.
+
+82
+00:07:53,091 --> 00:07:59,089
+This gives four point four one four two one four, correct to six decimals, and two
+
+83
+00:07:59,139 --> 00:08:05,284
+point nine nine nine nine nine two. All three eigenvalues, from ten cheap iterations
+
+84
+00:08:05,334 --> 00:08:06,611
+and one quadratic.
+
+85
+00:08:09,934 --> 00:08:15,479
+Let us place our methods side by side. The power method finds the dominant
+
+86
+00:08:15,529 --> 00:08:19,713
+eigenvalue. Inverse power finds the one nearest a shift.
+
+87
+00:08:19,763 --> 00:08:25,761
+Householder reduces a symmetric matrix to tridiagonal form in n minus two steps.
+
+88
+00:08:25,811 --> 00:08:31,204
+And Q R then finds all eigenvalues, cheaply, with order n work per step.
+
+89
+00:08:32,831 --> 00:08:39,626
+In software, this pipeline, Householder, then shifted Q R with deflation, is what
+
+90
+00:08:39,676 --> 00:08:45,795
+happens every time you type e i g in MATLAB or call numpy linalg e i g h.
+
+91
+00:08:49,306 --> 00:08:55,917
+A question for you. Pause and think. Is A two equal to R one times Q one similar to
+
+92
+00:08:55,967 --> 00:08:56,800
+A one? Why?
+
+93
+00:08:59,350 --> 00:09:05,961
+Yes. A two equals Q one transpose times A one times Q one, and Q one is orthogonal.
+
+94
+00:09:06,011 --> 00:09:06,764
+Very good.
+
+95
+00:09:08,324 --> 00:09:12,729
+To summarise the lecture. Factor, then multiply in reverse.
+
+96
+00:09:12,779 --> 00:09:18,317
+The iterates are similar to A and converge to the diagonal of eigenvalues.
+
+97
+00:09:18,367 --> 00:09:22,318
+Givens rotations factor a tridiagonal matrix cheaply.
+
+98
+00:09:22,368 --> 00:09:27,226
+Shifts make convergence cubic, and deflation shrinks the problem.
+
+99
+00:09:28,853 --> 00:09:34,726
+And the whole unit in one breath. Norms and the spectral radius tell us when
+
+100
+00:09:34,776 --> 00:09:40,882
+iterations converge. Jacobi, Gauss Seidel and S O R solve large sparse systems.
+
+101
+00:09:40,932 --> 00:09:45,714
+And the power method, Householder and Q R compute eigenvalues.
+
+102
+00:09:47,270 --> 00:09:53,329
+For homework, Practice Problem Five. Perform two Q R iterations on two, one, zero;
+
+103
+00:09:53,379 --> 00:09:59,514
+one, three, one; zero, one, four. After one iteration the diagonal is three, three,
+
+104
+00:09:59,564 --> 00:10:05,474
+three. After two it is three point seven zero six, three point five two one, one
+
+105
+00:10:05,524 --> 00:10:09,274
+point seven seven three. Check the trace each time.
+
+106
+00:10:09,324 --> 00:10:15,012
+The eigenvalues are three plus root three, three, and three minus root three.
+
+107
+00:10:15,062 --> 00:10:18,514
+Next, Unit Two: nonlinear systems of equations.
+
+108
+00:10:18,564 --> 00:10:22,910
+My dear students, I wish you good health and every success.
+
+109
+00:10:22,960 --> 00:10:24,921
+Thank you, and Allah Hafez.

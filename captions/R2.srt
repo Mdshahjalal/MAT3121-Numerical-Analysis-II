@@ -1,0 +1,371 @@
+1
+00:00:02,000 --> 00:00:07,770
+Assalamu alaikum, my dear students. Welcome to the review of Unit Two, nonlinear
+
+2
+00:00:07,820 --> 00:00:13,663
+systems of equations. Today we collect the four methods of the unit on one board,
+
+3
+00:00:13,713 --> 00:00:19,774
+solve a complete exam problem with Newton's method, and see once more why the theory
+
+4
+00:00:19,824 --> 00:00:20,356
+matters.
+
+5
+00:00:24,074 --> 00:00:29,824
+By the end of this review you should be able to choose, apply and justify the right
+
+6
+00:00:29,874 --> 00:00:32,061
+method for any nonlinear system.
+
+7
+00:00:37,381 --> 00:00:43,235
+We want a vector x with F of x equal to zero, where F has n nonlinear components.
+
+8
+00:00:43,285 --> 00:00:49,357
+Every method in this unit is an iteration, and they differ in three things: how fast
+
+9
+00:00:49,407 --> 00:00:54,678
+they converge, how much each step costs, and how close the start must be.
+
+10
+00:00:58,324 --> 00:01:04,305
+Here is the whole unit in one table. Fixed point iteration is cheap but linear.
+
+11
+00:01:04,355 --> 00:01:07,587
+Newton is quadratic but needs the Jacobian.
+
+12
+00:01:07,637 --> 00:01:11,862
+Broyden is superlinear and needs the Jacobian only once.
+
+13
+00:01:11,912 --> 00:01:15,602
+Steepest descent is slow but works from far away.
+
+14
+00:01:21,208 --> 00:01:27,076
+First the fixed point theorem. If G maps a closed box D into itself and every
+
+15
+00:01:27,126 --> 00:01:33,532
+partial derivative is bounded by K over n, with K less than one, then G has a unique
+
+16
+00:01:33,582 --> 00:01:38,988
+fixed point in D and the iteration converges to it from any start in D.
+
+17
+00:01:42,642 --> 00:01:48,889
+But the theorem is only sufficient. Consider our exam system, rewritten as x equals
+
+18
+00:01:48,939 --> 00:01:53,821
+y minus two, and y equals the square root of ten minus x squared.
+
+19
+00:01:53,871 --> 00:01:59,891
+Near the root one three, the derivative of g one with respect to y is one, which
+
+20
+00:01:59,941 --> 00:02:01,180
+breaks the bound.
+
+21
+00:02:04,908 --> 00:02:10,067
+Yet the iteration still converges, slowly, swinging around the root.
+
+22
+00:02:10,117 --> 00:02:16,426
+The true rate is the spectral radius of the Jacobian of G at the root, which is one
+
+23
+00:02:16,476 --> 00:02:19,873
+over root three, zero point five seven seven.
+
+24
+00:02:25,839 --> 00:02:32,273
+Now an example where the theorem does apply, from practice problem one of the notes.
+
+25
+00:02:32,323 --> 00:02:38,757
+G one is x one squared plus x two squared plus eight, over ten, and G two is x one x
+
+26
+00:02:38,807 --> 00:02:45,240
+two squared plus x one plus eight, over ten, on the box from zero to one point five.
+
+27
+00:02:48,895 --> 00:02:54,924
+Step one: G maps D into itself. G one lies between zero point eight and one point
+
+28
+00:02:54,974 --> 00:03:00,929
+two five, and G two between zero point eight and one point two eight seven five.
+
+29
+00:03:00,979 --> 00:03:06,858
+Step two: the four partial derivatives are at most zero point three, zero point
+
+30
+00:03:06,908 --> 00:03:11,211
+three, zero point three two five and zero point four five.
+
+31
+00:03:14,937 --> 00:03:20,612
+Both hypotheses hold, so there is exactly one fixed point, one, one, and the
+
+32
+00:03:20,662 --> 00:03:24,303
+iteration reaches it in thirteen steps from zero.
+
+33
+00:03:24,353 --> 00:03:28,069
+Write both steps on your script; each earns marks.
+
+34
+00:03:33,718 --> 00:03:39,795
+Newton's method linearises F at the current point and solves the linear system for
+
+35
+00:03:39,845 --> 00:03:45,549
+the correction. Never invert the Jacobian; solve the system by elimination or
+
+36
+00:03:45,599 --> 00:03:46,596
+Cramer's rule.
+
+37
+00:03:50,245 --> 00:03:56,127
+Near a simple root, Newton's error is squared at every step, apart from a constant.
+
+38
+00:03:56,177 --> 00:04:01,558
+That is quadratic convergence: the number of correct digits roughly doubles.
+
+39
+00:04:05,130 --> 00:04:08,617
+Why quadratic? Expand F about the current point.
+
+40
+00:04:08,667 --> 00:04:14,734
+Since F of the root is zero, the linear part is exactly what Newton solves, and the
+
+41
+00:04:14,784 --> 00:04:18,124
+leftover is the second order Taylor remainder.
+
+42
+00:04:18,174 --> 00:04:24,315
+So the new error is the inverse Jacobian times a term of size the old error squared.
+
+43
+00:04:28,036 --> 00:04:32,643
+This argument needs the Jacobian at the root to be nonsingular.
+
+44
+00:04:32,693 --> 00:04:38,557
+If it is singular, as at a double root, Newton slows down to linear convergence.
+
+45
+00:04:44,173 --> 00:04:50,331
+Here is our exam problem. Solve x squared plus y squared equals ten, and x minus y
+
+46
+00:04:50,381 --> 00:04:56,387
+plus two equals zero, by Newton's method, starting from one point two, two point
+
+47
+00:04:56,437 --> 00:05:00,399
+eight. Geometrically, a circle meets a straight line.
+
+48
+00:05:04,050 --> 00:05:10,393
+The Jacobian has two x and two y in the first row, and one and minus one in the
+
+49
+00:05:10,443 --> 00:05:10,959
+second.
+
+50
+00:05:14,540 --> 00:05:20,390
+At the starting point, F is minus zero point seven two and zero point four.
+
+51
+00:05:20,440 --> 00:05:26,918
+The Jacobian is two point four, five point six, one, minus one, and its determinant
+
+52
+00:05:26,968 --> 00:05:32,189
+is minus two point four minus five point six, which is minus eight.
+
+53
+00:05:38,194 --> 00:05:44,940
+Solve J y equals minus F, so the right side is zero point seven two and minus zero
+
+54
+00:05:44,990 --> 00:05:51,903
+point four. By Cramer's rule, y one is minus zero point seven two plus two point two
+
+55
+00:05:51,953 --> 00:05:56,047
+four, over minus eight: minus zero point one nine.
+
+56
+00:05:59,713 --> 00:06:06,710
+And y two is minus zero point nine six minus zero point seven two, over minus eight:
+
+57
+00:06:06,760 --> 00:06:08,305
+zero point two one.
+
+58
+00:06:11,888 --> 00:06:17,027
+So the first iterate is one point zero one, three point zero one.
+
+59
+00:06:17,077 --> 00:06:23,573
+Check the line equation: one point zero one minus three point zero one plus two is
+
+60
+00:06:23,623 --> 00:06:29,001
+zero exactly. Newton satisfies every linear equation after one step.
+
+61
+00:06:35,122 --> 00:06:41,291
+Continuing, the second iterate is one point zero zero zero zero two five, three
+
+62
+00:06:41,341 --> 00:06:47,667
+point zero zero zero zero two five. Look at the errors: zero point two, then zero
+
+63
+00:06:47,717 --> 00:06:54,279
+point zero one, then two point five times ten to the minus five, then one point five
+
+64
+00:06:54,329 --> 00:06:56,404
+times ten to the minus ten.
+
+65
+00:07:00,140 --> 00:07:05,724
+The ratio of each error to the square of the previous one stays at one quarter.
+
+66
+00:07:05,774 --> 00:07:11,429
+That is the signature of quadratic convergence, and it is exactly what examiners
+
+67
+00:07:11,479 --> 00:07:12,641
+want you to show.
+
+68
+00:07:16,284 --> 00:07:20,134
+The system has a second root, minus three, minus one.
+
+69
+00:07:20,184 --> 00:07:23,592
+Started near it, Newton finds that one instead.
+
+70
+00:07:23,642 --> 00:07:26,241
+The starting point decides the root.
+
+71
+00:07:31,892 --> 00:07:36,244
+When the Jacobian is expensive or unavailable, use Broyden.
+
+72
+00:07:36,294 --> 00:07:42,214
+Start from the true Jacobian, then update its inverse with a rank one correction
+
+73
+00:07:42,264 --> 00:07:48,408
+from the Sherman Morrison formula. Only n function values per step, and superlinear
+
+74
+00:07:48,458 --> 00:07:49,303
+convergence.
+
+75
+00:07:53,027 --> 00:07:59,020
+When we have no good starting point, use steepest descent on g, the sum of squares
+
+76
+00:07:59,070 --> 00:08:03,294
+of the components of F. Its gradient is two J transpose F.
+
+77
+00:08:03,344 --> 00:08:09,043
+Move downhill with a step from quadratic interpolation, then switch to Newton.
+
+78
+00:08:14,822 --> 00:08:21,131
+Here are the mistakes I see most often. First, students compute the inverse of the
+
+79
+00:08:21,181 --> 00:08:26,791
+Jacobian instead of solving the system. It costs more and invites errors.
+
+80
+00:08:26,841 --> 00:08:32,452
+Second, they forget the minus sign on the right side, J y equals minus F.
+
+81
+00:08:36,107 --> 00:08:41,574
+Third, in the fixed point theorem they check the derivative bound but forget to
+
+82
+00:08:41,624 --> 00:08:47,230
+check that G maps D into itself. Fourth, they claim quadratic convergence without
+
+83
+00:08:47,280 --> 00:08:52,817
+showing the error ratios. And fifth, in Broyden they use the new F in the update
+
+84
+00:08:52,867 --> 00:08:55,261
+before computing y as a difference.
+
+85
+00:09:00,912 --> 00:09:07,117
+A quick question. Pause and think. The Jacobian is not available in closed form, but
+
+86
+00:09:07,167 --> 00:09:10,691
+each function evaluation is cheap. Which method?
+
+87
+00:09:13,241 --> 00:09:15,276
+Broyden's method. Very good.
+
+88
+00:09:18,851 --> 00:09:24,822
+For revision, solve the five practice problems of the Unit Two notes, the Unit Two
+
+89
+00:09:24,872 --> 00:09:30,844
+quiz, and the second assignment. The midterm examination covers Units One and Two,
+
+90
+00:09:30,894 --> 00:09:32,606
+so revise both together.
+
+91
+00:09:36,253 --> 00:09:41,500
+My dear students, Unit Two is complete. Next we enter differential equations,
+
+92
+00:09:41,550 --> 00:09:46,453
+beginning with Euler's method. I wish you good health and every success.
+
+93
+00:09:46,503 --> 00:09:48,311
+Thank you, and Allah Hafez.

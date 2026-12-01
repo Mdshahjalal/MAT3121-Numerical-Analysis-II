@@ -1,0 +1,487 @@
+1
+00:00:02,000 --> 00:00:07,377
+Assalamu alaikum, my dear students. Welcome to Lecture Five of Unit One.
+
+2
+00:00:07,427 --> 00:00:13,557
+So far we solved A x equals b. Today we turn to the second great problem of matrix
+
+3
+00:00:13,607 --> 00:00:19,511
+algebra: A v equals lambda v. We will locate eigenvalues with circles, and then
+
+4
+00:00:19,561 --> 00:00:24,636
+compute the largest one by simply multiplying by A, again and again.
+
+5
+00:00:26,262 --> 00:00:32,046
+By the end of this class you will be able to locate eigenvalues with Gerschgorin's
+
+6
+00:00:32,096 --> 00:00:37,524
+theorem, find the dominant eigenvalue by the power method, accelerate it with
+
+7
+00:00:37,574 --> 00:00:42,006
+Aitken, and find other eigenvalues by the inverse power method.
+
+8
+00:00:45,674 --> 00:00:51,506
+Eigenvalues are everywhere. The natural frequencies of a bridge or a building.
+
+9
+00:00:51,556 --> 00:00:57,086
+The stability of a dynamical system. Principal components in data science.
+
+10
+00:00:57,136 --> 00:01:02,666
+Energy levels in quantum mechanics. Even Google's PageRank is the dominant
+
+11
+00:01:02,716 --> 00:01:04,853
+eigenvector of a huge matrix.
+
+12
+00:01:06,480 --> 00:01:11,660
+In school we found eigenvalues as roots of the characteristic polynomial.
+
+13
+00:01:11,710 --> 00:01:17,678
+For n of five or more, no formula exists for these roots, by the theorem of Abel and
+
+14
+00:01:17,728 --> 00:01:22,837
+Ruffini. And even for small n, the roots are very sensitive to rounding.
+
+15
+00:01:22,887 --> 00:01:26,204
+So eigenvalues are always computed iteratively.
+
+16
+00:01:27,819 --> 00:01:33,691
+Three facts we will use. A real symmetric matrix has real eigenvalues and
+
+17
+00:01:33,741 --> 00:01:38,640
+orthonormal eigenvectors. Similar matrices share eigenvalues.
+
+18
+00:01:38,690 --> 00:01:45,455
+And if A v equals lambda v, then A to the k v is lambda to the k v, and A minus q I,
+
+19
+00:01:45,505 --> 00:01:49,755
+inverse, times v is one over lambda minus q, times v.
+
+20
+00:01:53,334 --> 00:02:00,088
+Before computing, let us locate. Gerschgorin's theorem: every eigenvalue lies in the
+
+21
+00:02:00,138 --> 00:02:06,649
+union of discs. Disc i has centre a i i, and radius equal to the sum of the other
+
+22
+00:02:06,699 --> 00:02:08,674
+absolute values in row i.
+
+23
+00:02:10,236 --> 00:02:17,297
+The proof is short. Take an eigenvector with its largest component equal to one, at
+
+24
+00:02:17,347 --> 00:02:24,322
+position k. Row k of A x equals lambda x gives lambda minus a k k times x k equals
+
+25
+00:02:24,372 --> 00:02:26,121
+the off diagonal sum.
+
+26
+00:02:27,692 --> 00:02:32,222
+Take absolute values. Every x j has size at most one.
+
+27
+00:02:32,272 --> 00:02:34,383
+So lambda lies in disc k.
+
+28
+00:02:37,695 --> 00:02:42,238
+Example. This symmetric matrix has diagonal four, three, three.
+
+29
+00:02:42,288 --> 00:02:45,081
+The row radii are two, three and three.
+
+30
+00:02:46,554 --> 00:02:50,150
+The union runs from zero to six on the real axis.
+
+31
+00:02:50,200 --> 00:02:56,325
+Since A is symmetric, its eigenvalues are real, so they lie in the interval zero to
+
+32
+00:02:56,375 --> 00:03:01,979
+six. Indeed they are one, three and six. Notice that six sits exactly on the
+
+33
+00:03:02,029 --> 00:03:04,137
+boundary: the bound is sharp.
+
+34
+00:03:07,736 --> 00:03:13,959
+Now the power method. Suppose lambda one strictly dominates in size, and A has n
+
+35
+00:03:14,009 --> 00:03:20,389
+independent eigenvectors. Write any starting vector in the eigenvector basis, with
+
+36
+00:03:20,439 --> 00:03:21,801
+beta one not zero.
+
+37
+00:03:23,358 --> 00:03:28,818
+Multiply by A to the k. Each eigenvector picks up lambda j to the k.
+
+38
+00:03:28,868 --> 00:03:32,464
+Take lambda one to the k outside the bracket.
+
+39
+00:03:33,945 --> 00:03:40,024
+Every ratio lambda j over lambda one is smaller than one in size, so those terms
+
+40
+00:03:40,074 --> 00:03:46,077
+die. The direction of A to the k x zero turns towards the dominant eigenvector.
+
+41
+00:03:46,127 --> 00:03:52,130
+And the ratio of successive components tends to lambda one, with error of order
+
+42
+00:03:52,180 --> 00:03:55,425
+lambda two over lambda one, to the power k.
+
+43
+00:03:57,055 --> 00:04:02,584
+In practice we rescale at every step, so that the largest component is one.
+
+44
+00:04:02,634 --> 00:04:05,336
+This prevents overflow and underflow.
+
+45
+00:04:08,560 --> 00:04:15,662
+The algorithm. Multiply y equals A x. The eigenvalue estimate mu is the component y
+
+46
+00:04:15,712 --> 00:04:21,694
+p, where p is the position of the largest component of the previous x.
+
+47
+00:04:21,744 --> 00:04:25,917
+Then find the new p, divide y by y p, and repeat.
+
+48
+00:04:27,489 --> 00:04:33,163
+Please note the words smallest index. When two components tie in size, take the
+
+49
+00:04:33,213 --> 00:04:35,772
+first. We will see why this matters.
+
+50
+00:04:37,244 --> 00:04:43,043
+And three warnings. If the starting vector has no component along v one, so beta one
+
+51
+00:04:43,093 --> 00:04:48,613
+is zero, the method fails in theory, although rounding errors usually rescue it.
+
+52
+00:04:48,663 --> 00:04:53,696
+If lambda two is almost as large as lambda one, convergence is very slow.
+
+53
+00:04:53,746 --> 00:04:59,475
+And if lambda two equals minus lambda one, or the dominant eigenvalues are complex,
+
+54
+00:04:59,525 --> 00:05:02,260
+the iterates oscillate and never settle.
+
+55
+00:05:06,084 --> 00:05:11,772
+Find the dominant eigenvalue of this matrix, starting from one, one, one.
+
+56
+00:05:13,172 --> 00:05:17,689
+Iteration one. Row one: minus four plus fourteen, ten.
+
+57
+00:05:17,739 --> 00:05:21,155
+Row two: minus five plus thirteen, eight.
+
+58
+00:05:21,205 --> 00:05:25,637
+Row three: minus one plus two, one. Mu is y one, ten.
+
+59
+00:05:25,687 --> 00:05:26,821
+Divide by ten.
+
+60
+00:05:28,474 --> 00:05:33,733
+Iteration two. Minus four plus eleven point two, seven point two.
+
+61
+00:05:33,783 --> 00:05:37,653
+Minus five plus ten point four, five point four.
+
+62
+00:05:37,703 --> 00:05:42,064
+Minus one plus zero point two, minus zero point eight.
+
+63
+00:05:43,627 --> 00:05:49,970
+Continuing, mu falls towards six: six point five, six point two three, six point one
+
+64
+00:05:50,020 --> 00:05:56,135
+one, and so on. Each step halves the error, because lambda two over lambda one is
+
+65
+00:05:56,185 --> 00:05:58,038
+three over six, one half.
+
+66
+00:06:01,852 --> 00:06:07,999
+Mu converges linearly. So we can use Aitken's delta squared formula from your first
+
+67
+00:06:08,049 --> 00:06:09,940
+numerical analysis course.
+
+68
+00:06:11,415 --> 00:06:17,498
+The first value: ten, minus minus two point eight squared, over six point five minus
+
+69
+00:06:17,548 --> 00:06:23,485
+fourteen point four plus ten. Ten minus seven point eight four over two point one.
+
+70
+00:06:23,535 --> 00:06:29,545
+Six point two six six seven. Already better than the tenth power iterate is at step
+
+71
+00:06:29,595 --> 00:06:29,983
+three!
+
+72
+00:06:31,602 --> 00:06:36,407
+The eigenvector tends to one, five sevenths, minus one quarter.
+
+73
+00:06:36,457 --> 00:06:41,878
+Check: A times this vector is six, thirty sevenths, minus three halves.
+
+74
+00:06:41,928 --> 00:06:44,113
+Exactly six times the vector.
+
+75
+00:06:47,897 --> 00:06:53,799
+For a symmetric matrix we can do better. Normalise with the two norm, and estimate
+
+76
+00:06:53,849 --> 00:06:57,937
+the eigenvalue by the Rayleigh quotient, x transpose A x.
+
+77
+00:06:57,987 --> 00:07:03,672
+The error now falls like the ratio squared, so we gain twice as many digits per
+
+78
+00:07:03,722 --> 00:07:04,034
+step.
+
+79
+00:07:05,652 --> 00:07:11,262
+For our Gerschgorin matrix, from one, zero, zero, the Rayleigh quotients are four,
+
+80
+00:07:11,312 --> 00:07:16,923
+five, five point six seven, five point nine one, five point nine eight, five point
+
+81
+00:07:16,973 --> 00:07:22,583
+nine nine four. The errors two, one, zero point three three, zero point zero nine,
+
+82
+00:07:22,633 --> 00:07:27,070
+shrink by about one quarter each step, which is one half squared.
+
+83
+00:07:28,677 --> 00:07:33,138
+And to find other eigenvalues, use the inverse power method.
+
+84
+00:07:33,188 --> 00:07:38,327
+The eigenvalues of A minus q I, inverse, are one over lambda minus q.
+
+85
+00:07:38,377 --> 00:07:42,162
+The largest belongs to the eigenvalue closest to q.
+
+86
+00:07:42,212 --> 00:07:48,102
+So apply the power method to this inverse, solving a linear system at each step
+
+87
+00:07:48,152 --> 00:07:49,681
+instead of inverting.
+
+88
+00:07:51,382 --> 00:07:57,023
+With q equal zero point nine, we find the eigenvalue one in three or four
+
+89
+00:07:57,073 --> 00:08:03,417
+iterations, because the ratio is zero point one over two point one, less than five
+
+90
+00:08:03,467 --> 00:08:04,274
+hundredths.
+
+91
+00:08:05,830 --> 00:08:10,854
+In engineering, the smallest eigenvalue is often the most important one.
+
+92
+00:08:10,904 --> 00:08:16,702
+It gives the lowest natural frequency of a structure, or the critical load at which
+
+93
+00:08:16,752 --> 00:08:22,480
+a column buckles. The inverse power method with q equal to zero finds it directly,
+
+94
+00:08:22,530 --> 00:08:27,201
+and a good shift found from Gerschgorin's discs makes it very fast.
+
+95
+00:08:31,086 --> 00:08:37,465
+Practice Problem Three. Gerschgorin first: all three discs are centred at two, with
+
+96
+00:08:37,515 --> 00:08:43,353
+radii one, two, one. A is symmetric, so the eigenvalues lie in zero to four.
+
+97
+00:08:44,830 --> 00:08:49,573
+Iterations one and two are easy: mu is two, then two point five.
+
+98
+00:08:49,623 --> 00:08:55,490
+At iteration three, y is two point eight, minus two point eight, one point two.
+
+99
+00:08:55,540 --> 00:09:01,631
+A tie! By the rule, p stays at one, and x three is one, minus one, zero point four
+
+100
+00:09:01,681 --> 00:09:02,305
+two nine.
+
+101
+00:09:03,930 --> 00:09:09,850
+Iteration four: y is three, minus three point four two nine, one point eight five
+
+102
+00:09:09,900 --> 00:09:15,673
+seven. Mu is y one, which is three. Now p moves to two, and from here mu climbs
+
+103
+00:09:15,723 --> 00:09:21,570
+steadily: three point four one seven, three point four one four six, towards two
+
+104
+00:09:21,620 --> 00:09:22,602
+plus root two.
+
+105
+00:09:24,224 --> 00:09:29,935
+Aitken, from the exact sequence, gives three point two five, three point four, two
+
+106
+00:09:29,985 --> 00:09:35,556
+point six one five, then three point four one four six, and three point four one
+
+107
+00:09:35,606 --> 00:09:41,388
+four two. Notice the jump caused by the switch of p: Aitken assumes a smooth linear
+
+108
+00:09:41,438 --> 00:09:44,549
+sequence, so use it only after p has settled.
+
+109
+00:09:48,187 --> 00:09:54,160
+A question for you. Pause and think. A matrix has eigenvalues five and minus five.
+
+110
+00:09:54,210 --> 00:09:56,143
+Will the power method work?
+
+111
+00:09:58,693 --> 00:10:02,683
+No. Neither dominates, and the iterates will oscillate.
+
+112
+00:10:02,733 --> 00:10:03,418
+Very good.
+
+113
+00:10:04,965 --> 00:10:09,584
+To summarise. Gerschgorin's discs locate the eigenvalues cheaply.
+
+114
+00:10:09,634 --> 00:10:15,474
+The power method finds the dominant eigenvalue at rate lambda two over lambda one.
+
+115
+00:10:15,524 --> 00:10:20,862
+Aitken accelerates it. The Rayleigh quotient doubles the rate for symmetric
+
+116
+00:10:20,912 --> 00:10:26,609
+matrices. And the inverse power method finds the eigenvalue nearest any shift q.
+
+117
+00:10:28,224 --> 00:10:33,553
+For homework, apply the inverse power method with q equal zero to the Problem Three
+
+118
+00:10:33,603 --> 00:10:38,802
+matrix, from one, one, one, and find the smallest eigenvalue, two minus root two,
+
+119
+00:10:38,852 --> 00:10:44,051
+zero point five eight five eight. Next time, Householder's method, which prepares
+
+120
+00:10:44,101 --> 00:10:48,133
+any symmetric matrix for computing all its eigenvalues at once.
+
+121
+00:10:48,183 --> 00:10:51,957
+My dear students, I wish you good health and every success.
+
+122
+00:10:52,007 --> 00:10:53,706
+Thank you, and Allah Hafez.

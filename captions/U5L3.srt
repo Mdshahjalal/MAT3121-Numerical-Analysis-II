@@ -1,0 +1,439 @@
+1
+00:00:02,000 --> 00:00:06,143
+Assalamu alaikum, my dear students. Welcome to Lecture Three.
+
+2
+00:00:06,193 --> 00:00:09,649
+So far our problems were steady. Today time enters.
+
+3
+00:00:09,699 --> 00:00:15,217
+We study the heat equation, which describes how heat spreads through a rod, how a
+
+4
+00:00:15,267 --> 00:00:20,441
+pollutant diffuses in a river, and even how option prices evolve in finance.
+
+5
+00:00:20,491 --> 00:00:24,566
+And we meet the most important idea of this unit: stability.
+
+6
+00:00:27,141 --> 00:00:32,851
+By the end of this class you will be able to derive the explicit forward difference
+
+7
+00:00:32,901 --> 00:00:38,264
+scheme, use the Bender Schmidt formula by hand, and prove, using von Neumann's
+
+8
+00:00:38,314 --> 00:00:43,400
+method, that the scheme is stable exactly when lambda is at most one half.
+
+9
+00:00:47,589 --> 00:00:53,313
+Here is the model problem. u t equals alpha squared u x x on a rod of length l.
+
+10
+00:00:53,363 --> 00:00:58,503
+The ends are held at zero, and the initial temperature f of x is given.
+
+11
+00:00:58,553 --> 00:01:04,570
+This is an initial boundary value problem: we know the start, and we know the ends,
+
+12
+00:01:04,620 --> 00:01:06,690
+and we march forward in time.
+
+13
+00:01:09,209 --> 00:01:15,708
+Use step h in space and k in time. The single most important number is the mesh
+
+14
+00:01:15,758 --> 00:01:19,439
+ratio lambda, alpha squared k over h squared.
+
+15
+00:01:19,489 --> 00:01:24,247
+Notice h squared in the denominator. Please remember this.
+
+16
+00:01:28,747 --> 00:01:33,535
+Use a forward difference in time and a centred difference in space.
+
+17
+00:01:33,585 --> 00:01:36,784
+Then solve for the new value w i, j plus one.
+
+18
+00:01:36,834 --> 00:01:41,261
+Everything on the right is known from the previous time level.
+
+19
+00:01:41,311 --> 00:01:44,727
+So we simply march forward, one level at a time.
+
+20
+00:01:44,777 --> 00:01:47,182
+That is why it is called explicit.
+
+21
+00:01:49,770 --> 00:01:55,587
+The truncation error is first order in k from the time difference, and second order
+
+22
+00:01:55,637 --> 00:01:57,778
+in h from the space difference.
+
+23
+00:02:00,148 --> 00:02:05,397
+If we choose lambda exactly one half, the centre coefficient vanishes.
+
+24
+00:02:05,447 --> 00:02:10,998
+The new value is simply the average of its two neighbours at the old time.
+
+25
+00:02:11,048 --> 00:02:16,523
+This is the Bender Schmidt formula, very convenient for hand calculation.
+
+26
+00:02:21,072 --> 00:02:26,629
+Let us try it. u t equals u x x on zero to one, with zero ends and initial
+
+27
+00:02:26,679 --> 00:02:32,843
+temperature sine pi x. Take h equals zero point two five and lambda one half, so k
+
+28
+00:02:32,893 --> 00:02:36,101
+is h squared over two, one over thirty two.
+
+29
+00:02:36,151 --> 00:02:42,466
+The initial values at the three interior points are zero point seven zero seven one,
+
+30
+00:02:42,516 --> 00:02:45,572
+one, and zero point seven zero seven one.
+
+31
+00:02:48,176 --> 00:02:53,183
+Step one. w one is half of zero plus one, zero point five.
+
+32
+00:02:53,233 --> 00:03:00,247
+w two is half of zero point seven zero seven one plus zero point seven zero seven
+
+33
+00:03:00,297 --> 00:03:04,258
+one, which is zero point seven zero seven one.
+
+34
+00:03:04,308 --> 00:03:07,747
+w three is zero point five, by symmetry.
+
+35
+00:03:10,308 --> 00:03:17,540
+Step two. w one is half of zero point seven zero seven one, zero point three five
+
+36
+00:03:17,590 --> 00:03:24,642
+three six. w two is half of zero point five plus zero point five, which is zero
+
+37
+00:03:24,692 --> 00:03:25,630
+point five.
+
+38
+00:03:29,950 --> 00:03:35,835
+After four steps, at t equals zero point one two five, the centre value is zero
+
+39
+00:03:35,885 --> 00:03:41,844
+point two five. The exact solution, e to the minus pi squared t times sine pi x,
+
+40
+00:03:41,894 --> 00:03:48,154
+gives zero point two nine one two. The error, about four times ten to the minus two,
+
+41
+00:03:48,204 --> 00:03:54,464
+is due to the very coarse mesh, and it decreases like k plus h squared as we refine.
+
+42
+00:03:58,924 --> 00:04:03,726
+There is a lovely physical way to see the limit lambda at most one half.
+
+43
+00:04:03,776 --> 00:04:09,185
+The new temperature is a weighted average of three old temperatures, with weights
+
+44
+00:04:09,235 --> 00:04:11,948
+lambda, one minus two lambda, and lambda.
+
+45
+00:04:11,998 --> 00:04:13,498
+The weights add to one.
+
+46
+00:04:16,001 --> 00:04:20,178
+If lambda is at most one half, all three weights are non negative.
+
+47
+00:04:20,228 --> 00:04:25,430
+Then the new value lies between the smallest and largest old values: no new hot or
+
+48
+00:04:25,480 --> 00:04:28,569
+cold spots can appear, just as in real heat flow.
+
+49
+00:04:28,619 --> 00:04:32,988
+But if lambda is larger than one half, the centre weight is negative.
+
+50
+00:04:33,038 --> 00:04:36,383
+A warm point becomes colder than its cold neighbours.
+
+51
+00:04:36,433 --> 00:04:41,635
+That is physically impossible, and it is the start of the oscillations we will see
+
+52
+00:04:41,685 --> 00:04:41,956
+next.
+
+53
+00:04:46,390 --> 00:04:53,068
+Now a dramatic experiment. Same problem, h equals zero point one, up to t equals
+
+54
+00:04:53,118 --> 00:04:59,880
+zero point five. First with k equals zero point zero zero zero five, so lambda is
+
+55
+00:04:59,930 --> 00:05:06,524
+zero point zero five. Then with k equals zero point zero one, so lambda is one.
+
+56
+00:05:08,992 --> 00:05:14,824
+With lambda equal to zero point zero five, the errors are about two times ten to the
+
+57
+00:05:14,874 --> 00:05:20,705
+minus four. Excellent. But with lambda equal to one, the computed values are of size
+
+58
+00:05:20,755 --> 00:05:26,307
+six million, with alternating signs, while the true temperature is less than one
+
+59
+00:05:26,357 --> 00:05:28,337
+hundredth. Complete nonsense.
+
+60
+00:05:30,847 --> 00:05:33,969
+The reason is not a mistake in arithmetic.
+
+61
+00:05:34,019 --> 00:05:40,162
+Tiny round off errors, of size ten to the minus sixteen, were multiplied by almost
+
+62
+00:05:40,212 --> 00:05:44,164
+three at every step. After fifty steps they exploded.
+
+63
+00:05:44,214 --> 00:05:45,675
+This is instability.
+
+64
+00:05:50,231 --> 00:05:56,310
+How can we predict this? Von Neumann's idea: errors can be written as sums of
+
+65
+00:05:56,360 --> 00:06:02,836
+Fourier modes. Put one mode, xi to the power j times e to the i beta i h, into the
+
+66
+00:06:02,886 --> 00:06:06,577
+scheme, and see what happens to it in one step.
+
+67
+00:06:09,036 --> 00:06:12,947
+Divide by xi to the j times e to the i beta i h.
+
+68
+00:06:12,997 --> 00:06:19,465
+The two neighbour terms give e to the plus and minus i beta h, whose sum is two
+
+69
+00:06:19,515 --> 00:06:26,314
+cosine beta h. Using one minus cosine equals two sine squared of half the angle, we
+
+70
+00:06:26,364 --> 00:06:28,706
+get the amplification factor.
+
+71
+00:06:31,254 --> 00:06:36,431
+The scheme is stable if the size of xi is at most one, for every mode.
+
+72
+00:06:36,481 --> 00:06:41,508
+xi is never bigger than one. But it must not be less than minus one.
+
+73
+00:06:41,558 --> 00:06:44,793
+The worst case is sine squared equal to one.
+
+74
+00:06:44,843 --> 00:06:50,991
+So we need one minus four lambda at least minus one, which means lambda at most one
+
+75
+00:06:51,041 --> 00:06:51,364
+half.
+
+76
+00:06:53,963 --> 00:07:00,445
+In our failed example, lambda was one, and the worst mode had sine squared of zero
+
+77
+00:07:00,495 --> 00:07:05,146
+point four five pi. Then xi was about minus two point nine.
+
+78
+00:07:05,196 --> 00:07:07,855
+That is exactly the factor we saw.
+
+79
+00:07:12,064 --> 00:07:18,291
+Now an examination problem. u t equals u x x with zero ends and a tent shaped
+
+80
+00:07:18,341 --> 00:07:25,057
+initial temperature: two x on the left half, and two times one minus x on the right
+
+81
+00:07:25,107 --> 00:07:31,904
+half. Use h equals zero point two and Bender Schmidt, up to t equals zero point one.
+
+82
+00:07:34,367 --> 00:07:40,672
+So we need five steps. The initial values are zero point four, zero point eight,
+
+83
+00:07:40,722 --> 00:07:47,185
+zero point eight, zero point four. Step one: zero point four, zero point six, zero
+
+84
+00:07:47,235 --> 00:07:53,778
+point six, zero point four. Step two: zero point three, zero point five, zero point
+
+85
+00:07:53,828 --> 00:07:55,604
+five, zero point three.
+
+86
+00:07:58,143 --> 00:08:04,201
+Continuing, at t equals zero point one we get zero point one six two five and zero
+
+87
+00:08:04,251 --> 00:08:10,235
+point two six two five. The exact Fourier series gives zero point one seven seven
+
+88
+00:08:10,285 --> 00:08:13,290
+six and zero point two eight seven three.
+
+89
+00:08:13,340 --> 00:08:19,473
+Errors of about two times ten to the minus two, from the coarse mesh and the corner
+
+90
+00:08:19,523 --> 00:08:20,963
+in the initial data.
+
+91
+00:08:25,518 --> 00:08:29,547
+Here is the deep reason why stability matters so much.
+
+92
+00:08:29,597 --> 00:08:35,514
+The Lax equivalence theorem says: for a well posed linear problem, a consistent
+
+93
+00:08:35,564 --> 00:08:38,913
+scheme converges if and only if it is stable.
+
+94
+00:08:38,963 --> 00:08:44,805
+Consistency alone is not enough. You met the same idea for ODEs in Unit Three.
+
+95
+00:08:47,331 --> 00:08:53,258
+And here is the practical price. Since lambda must be at most one half, halving h
+
+96
+00:08:53,308 --> 00:08:59,162
+forces k to be quartered. A fine grid in space means a very large number of tiny
+
+97
+00:08:59,212 --> 00:09:05,139
+time steps. In the next lecture we remove this restriction with implicit methods.
+
+98
+00:09:09,613 --> 00:09:16,116
+A question for you. Pause and think. With alpha equal to one and h equal to zero
+
+99
+00:09:16,166 --> 00:09:20,047
+point one, what is the largest stable time step?
+
+100
+00:09:22,597 --> 00:09:29,263
+Lambda equals k over zero point zero one must be at most one half, so k is at most
+
+101
+00:09:29,313 --> 00:09:32,294
+zero point zero zero five. Very good.
+
+102
+00:09:34,758 --> 00:09:41,119
+To summarise. The explicit scheme is simple: each new value is a weighted average of
+
+103
+00:09:41,169 --> 00:09:46,386
+three old values. Bender Schmidt is the special case lambda one half.
+
+104
+00:09:46,436 --> 00:09:52,721
+And von Neumann analysis shows the scheme is stable only when lambda is at most one
+
+105
+00:09:52,771 --> 00:09:53,103
+half.
+
+106
+00:09:55,632 --> 00:10:01,346
+For homework, repeat Exam Problem Three with h equals zero point one and lambda one
+
+107
+00:10:01,396 --> 00:10:06,347
+half, up to t equals zero point one, and compare the error with today's.
+
+108
+00:10:06,397 --> 00:10:12,181
+In the next lecture we learn implicit methods, and the famous Crank Nicolson scheme.
+
+109
+00:10:12,231 --> 00:10:15,445
+My dear students, may Allah bless your studies.
+
+110
+00:10:15,495 --> 00:10:17,320
+Thank you, and Allah Hafez.

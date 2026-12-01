@@ -1,0 +1,475 @@
+1
+00:00:02,000 --> 00:00:07,480
+Assalamu alaikum, my dear students. Welcome to Lecture Seven, the final lecture of
+
+2
+00:00:07,530 --> 00:00:13,144
+Unit Three. We now have many methods. But a method with a small truncation error can
+
+3
+00:00:13,194 --> 00:00:16,381
+still give complete nonsense, if it is unstable.
+
+4
+00:00:16,431 --> 00:00:21,709
+Today we learn when to trust a method, what stiffness is, and how to choose the
+
+5
+00:00:21,759 --> 00:00:23,867
+right method for a real problem.
+
+6
+00:00:25,537 --> 00:00:31,209
+By the end of this class you will be able to test a multistep method with the root
+
+7
+00:00:31,259 --> 00:00:36,722
+condition, find intervals of absolute stability, recognise a stiff problem, and
+
+8
+00:00:36,772 --> 00:00:38,467
+choose a suitable method.
+
+9
+00:00:42,136 --> 00:00:48,565
+Three words, three ideas. A method is consistent if its local truncation error goes
+
+10
+00:00:48,615 --> 00:00:54,967
+to zero as h goes to zero. It is convergent if the actual error at the mesh points
+
+11
+00:00:55,017 --> 00:01:01,134
+goes to zero. And it is stable if small changes in the starting data cause only
+
+12
+00:01:01,184 --> 00:01:03,398
+small changes in the results.
+
+13
+00:01:05,032 --> 00:01:08,838
+For one step methods, there is a beautiful theorem.
+
+14
+00:01:08,888 --> 00:01:13,449
+If phi is Lipschitz in w, the method is automatically stable.
+
+15
+00:01:13,499 --> 00:01:19,723
+Then it is convergent exactly when it is consistent, that is, when phi with h equal
+
+16
+00:01:19,773 --> 00:01:25,469
+to zero reduces to f. Remember the slogan: consistency plus stability equals
+
+17
+00:01:25,519 --> 00:01:26,376
+convergence.
+
+18
+00:01:30,289 --> 00:01:33,938
+For multistep methods, stability is more delicate.
+
+19
+00:01:33,988 --> 00:01:39,931
+Apply the method to y prime equals zero. The solutions are powers of the roots of
+
+20
+00:01:39,981 --> 00:01:43,038
+the characteristic polynomial P of lambda.
+
+21
+00:01:43,088 --> 00:01:46,293
+Consistency requires P of one equal to zero.
+
+22
+00:01:46,343 --> 00:01:52,508
+But any other root bigger than one in size, a so called parasitic root, will amplify
+
+23
+00:01:52,558 --> 00:01:54,061
+errors without limit.
+
+24
+00:01:55,831 --> 00:02:01,859
+The root condition says: every root has size at most one, and roots of size exactly
+
+25
+00:02:01,909 --> 00:02:07,937
+one are simple. The method is strongly stable if lambda equals one is the only root
+
+26
+00:02:07,987 --> 00:02:14,088
+on the unit circle, weakly stable if there are others, and unstable if the condition
+
+27
+00:02:14,138 --> 00:02:14,527
+fails.
+
+28
+00:02:16,147 --> 00:02:22,554
+And the great theorem of Dahlquist: a consistent multistep method converges if and
+
+29
+00:02:22,604 --> 00:02:25,703
+only if it satisfies the root condition.
+
+30
+00:02:29,041 --> 00:02:34,919
+Example. AB2 is w i plus one equals w i plus h over two times three f i minus f i
+
+31
+00:02:34,969 --> 00:02:40,700
+minus one. So P of lambda is lambda squared minus lambda, which is lambda times
+
+32
+00:02:40,750 --> 00:02:43,994
+lambda minus one. The roots are one and zero.
+
+33
+00:02:44,044 --> 00:02:49,263
+Only lambda equals one is on the unit circle, so AB2 is strongly stable.
+
+34
+00:02:49,313 --> 00:02:54,825
+In fact every Adams method has roots one and zeros, so all Adams methods are
+
+35
+00:02:54,875 --> 00:02:55,996
+strongly stable.
+
+36
+00:02:57,762 --> 00:03:03,408
+Milne's corrector is w i plus one equals w i minus one plus something.
+
+37
+00:03:03,458 --> 00:03:09,755
+So P of lambda is lambda squared minus one, with roots plus one and minus one.
+
+38
+00:03:09,805 --> 00:03:15,370
+Both lie on the unit circle, so Milne's method is only weakly stable.
+
+39
+00:03:15,420 --> 00:03:18,950
+Errors may slowly grow in long calculations.
+
+40
+00:03:22,344 --> 00:03:27,709
+Zero stability is about h going to zero. But in practice h is fixed.
+
+41
+00:03:27,759 --> 00:03:34,159
+So we use the test equation y prime equals lambda y, with the real part of lambda
+
+42
+00:03:34,209 --> 00:03:37,662
+negative. The exact solution decays to zero.
+
+43
+00:03:37,712 --> 00:03:41,405
+We ask: does the numerical solution also decay?
+
+44
+00:03:43,044 --> 00:03:49,477
+For Euler, w i plus one equals w i plus h lambda w i, so Q equals one plus z.
+
+45
+00:03:49,527 --> 00:03:56,212
+The numerical solution decays only when the size of one plus z is less than one.
+
+46
+00:03:56,262 --> 00:04:02,696
+For real negative lambda, this means h must be less than two over the size of
+
+47
+00:04:02,746 --> 00:04:03,285
+lambda.
+
+48
+00:04:04,938 --> 00:04:09,340
+For Modified Euler, Q is one plus z plus z squared over two.
+
+49
+00:04:09,390 --> 00:04:15,500
+For real z, Q equals half of z plus one squared plus one, which is always positive,
+
+50
+00:04:15,550 --> 00:04:20,621
+and it is less than one exactly when z is between minus two and zero.
+
+51
+00:04:20,671 --> 00:04:26,781
+For RK4 the real interval is a little longer: from minus two point seven eight five
+
+52
+00:04:26,831 --> 00:04:27,375
+to zero.
+
+53
+00:04:31,025 --> 00:04:34,109
+Here are the regions in the complex plane.
+
+54
+00:04:34,159 --> 00:04:40,304
+Inside each curve the method is stable. Euler's region is the small disc centred at
+
+55
+00:04:40,354 --> 00:04:46,275
+minus one. Modified Euler's region is a little larger, and RK4's is the largest.
+
+56
+00:04:46,325 --> 00:04:52,394
+But all of them are bounded. For any explicit method, a very large negative lambda
+
+57
+00:04:52,444 --> 00:04:54,036
+forces a very small h.
+
+58
+00:04:57,658 --> 00:05:00,961
+Now look at backward Euler, an implicit method.
+
+59
+00:05:01,011 --> 00:05:06,812
+It uses the slope at the new point. Applying it to the test equation, Q equals one
+
+60
+00:05:06,862 --> 00:05:12,733
+over one minus z. For every z with negative real part, this has size less than one.
+
+61
+00:05:12,783 --> 00:05:16,158
+So backward Euler is stable for every step size.
+
+62
+00:05:16,208 --> 00:05:21,152
+We call such a method A stable. The trapezoidal rule is also A stable.
+
+63
+00:05:24,588 --> 00:05:30,283
+Now the practical heart of the lecture. A problem is stiff when its solution has a
+
+64
+00:05:30,333 --> 00:05:33,786
+very fast decaying part together with a slow part.
+
+65
+00:05:33,836 --> 00:05:39,531
+Think of a chemical reaction where one substance reacts in microseconds, while the
+
+66
+00:05:39,581 --> 00:05:44,295
+main reaction takes hours. Or a circuit with one tiny time constant.
+
+67
+00:05:45,906 --> 00:05:52,145
+For a stiff problem, an explicit method must keep h smaller than two over the size
+
+68
+00:05:52,195 --> 00:05:58,282
+of lambda, just for stability, even long after the fast part has died away, when
+
+69
+00:05:58,332 --> 00:06:01,810
+accuracy alone would allow a much larger step.
+
+70
+00:06:01,860 --> 00:06:06,259
+Here is a dramatic example: y prime equals minus thirty y.
+
+71
+00:06:06,309 --> 00:06:12,472
+Euler with h equals zero point one gives z equals minus three, and Q equals minus
+
+72
+00:06:12,522 --> 00:06:18,915
+two. The numbers double and change sign every step, reaching three hundred forty one
+
+73
+00:06:18,965 --> 00:06:24,515
+at t equals one. The true value is three times ten to the minus fourteen.
+
+74
+00:06:28,439 --> 00:06:34,942
+An exam problem. y prime equals minus twenty y plus twenty, y of zero equals zero.
+
+75
+00:06:34,992 --> 00:06:39,417
+The exact solution is one minus e to the minus twenty t.
+
+76
+00:06:39,467 --> 00:06:45,810
+Here lambda is minus twenty, so Euler needs h less than two over twenty, that is
+
+77
+00:06:45,860 --> 00:06:47,008
+zero point one.
+
+78
+00:06:48,648 --> 00:06:55,777
+With h equals zero point zero two five, Euler becomes w i plus one equals half w i
+
+79
+00:06:55,827 --> 00:07:02,956
+plus half. The values are zero point five, zero point seven five, zero point eight
+
+80
+00:07:03,006 --> 00:07:06,108
+seven five, approaching one. Stable.
+
+81
+00:07:07,683 --> 00:07:14,270
+With h equals zero point one five, Euler becomes w i plus one equals minus two w i
+
+82
+00:07:14,320 --> 00:07:19,692
+plus three. The values are three, minus three, nine, minus fifteen.
+
+83
+00:07:19,742 --> 00:07:23,011
+The distance from one doubles every step.
+
+84
+00:07:23,061 --> 00:07:25,439
+Unstable, a complete disaster.
+
+85
+00:07:27,081 --> 00:07:31,727
+Now backward Euler with the same h equals zero point one five.
+
+86
+00:07:31,777 --> 00:07:36,044
+Solving for w i plus one gives w i plus three, over four.
+
+87
+00:07:36,094 --> 00:07:42,254
+The values are zero point seven five, zero point nine three seven five, zero point
+
+88
+00:07:42,304 --> 00:07:45,814
+nine eight four four. Smoothly approaching one.
+
+89
+00:07:45,864 --> 00:07:50,131
+This is why implicit methods are used for stiff problems.
+
+90
+00:07:51,834 --> 00:07:56,864
+In professional software you will meet this distinction directly.
+
+91
+00:07:56,914 --> 00:08:03,272
+In MATLAB, o d e forty five is an explicit Runge Kutta code for ordinary problems,
+
+92
+00:08:03,322 --> 00:08:09,289
+while o d e fifteen s is designed for stiff problems, using implicit backward
+
+93
+00:08:09,339 --> 00:08:15,853
+differentiation formulas. Python's SciPy offers the same choice, with R K forty five
+
+94
+00:08:15,903 --> 00:08:22,339
+and B D F. If an explicit solver becomes mysteriously slow, taking millions of tiny
+
+95
+00:08:22,389 --> 00:08:26,950
+steps, suspect stiffness, and switch to an implicit solver.
+
+96
+00:08:30,641 --> 00:08:36,347
+Finally, let us compare all the methods of this unit on our model problem with h
+
+97
+00:08:36,397 --> 00:08:42,103
+equals zero point two. Look at the error at t equals two, and the cost per step.
+
+98
+00:08:43,575 --> 00:08:49,211
+My advice. For a general problem, start with RK4, or an adaptive Runge Kutta
+
+99
+00:08:49,261 --> 00:08:54,075
+Fehlberg code. If f is very expensive, use a predictor corrector.
+
+100
+00:08:54,125 --> 00:08:59,163
+If you need extreme accuracy on a smooth problem, use extrapolation.
+
+101
+00:08:59,213 --> 00:09:03,802
+And if the problem is stiff, use an implicit, A stable method.
+
+102
+00:09:07,635 --> 00:09:11,273
+Let me collect the common pitfalls of the whole unit.
+
+103
+00:09:11,323 --> 00:09:16,700
+A small truncation error does not guarantee a small global error; always check
+
+104
+00:09:16,750 --> 00:09:20,249
+stability. Multistep methods are not self starting.
+
+105
+00:09:20,299 --> 00:09:23,867
+And never use an explicit method on a stiff problem.
+
+106
+00:09:25,476 --> 00:09:31,663
+A question for you. Pause and think. For y prime equals minus fifty y, what is the
+
+107
+00:09:31,713 --> 00:09:35,695
+largest step size for which Euler's method is stable?
+
+108
+00:09:38,245 --> 00:09:42,607
+Two over fifty, that is, h less than zero point zero four.
+
+109
+00:09:42,657 --> 00:09:43,368
+Excellent.
+
+110
+00:09:46,889 --> 00:09:52,260
+Let me close the unit. We learned to check well posedness, and we built Euler,
+
+111
+00:09:52,310 --> 00:09:57,890
+Modified Euler, Midpoint, Taylor, Runge Kutta, extrapolation, Adams and predictor
+
+112
+00:09:57,940 --> 00:10:01,156
+corrector methods. We extended them to systems.
+
+113
+00:10:01,206 --> 00:10:06,577
+And today we learned to judge them by stability, and to handle stiff problems.
+
+114
+00:10:08,186 --> 00:10:13,361
+For homework, find the interval of absolute stability of AB2 for real lambda, and
+
+115
+00:10:13,411 --> 00:10:18,392
+check that it is from minus one to zero. My dear students, this completes Unit
+
+116
+00:10:18,442 --> 00:10:23,165
+Three. You now have the tools that engineers and scientists use every day.
+
+117
+00:10:23,215 --> 00:10:26,971
+Practise the problems carefully, and believe in yourselves.
+
+118
+00:10:27,021 --> 00:10:30,648
+I wish you all good health, happiness, and great success.
+
+119
+00:10:30,698 --> 00:10:32,389
+Thank you, and Allah Hafez.

@@ -1,0 +1,431 @@
+1
+00:00:02,000 --> 00:00:07,776
+Assalamu alaikum, my dear students. Welcome to the review of Unit One, iterative
+
+2
+00:00:07,826 --> 00:00:13,311
+techniques in matrix algebra. Today we pull the whole unit together, solve a
+
+3
+00:00:13,361 --> 00:00:18,700
+complete exam problem step by step, and list the mistakes that cost marks.
+
+4
+00:00:20,646 --> 00:00:25,929
+By the end of this review you should be able to answer any Unit One question with
+
+5
+00:00:25,979 --> 00:00:26,653
+confidence.
+
+6
+00:00:30,269 --> 00:00:36,787
+Unit One had two halves. In the first half we solved large sparse linear systems by
+
+7
+00:00:36,837 --> 00:00:41,852
+iteration: Jacobi, Gauss Seidel, and successive over relaxation.
+
+8
+00:00:43,731 --> 00:00:49,907
+In the second half we computed eigenvalues: Gerschgorin's discs to locate them, the
+
+9
+00:00:49,957 --> 00:00:56,133
+power and inverse power methods for one eigenvalue, and Householder followed by Q R
+
+10
+00:00:56,183 --> 00:00:57,333
+for all of them.
+
+11
+00:00:59,283 --> 00:01:05,806
+One idea connects both halves: repeated multiplication by a matrix, whose behaviour
+
+12
+00:01:05,856 --> 00:01:08,498
+is decided by its spectral radius.
+
+13
+00:01:12,186 --> 00:01:18,505
+First the tools. The infinity norm of a matrix is its largest absolute row sum, the
+
+14
+00:01:18,555 --> 00:01:24,796
+one norm its largest column sum, and the spectral radius is the largest eigenvalue
+
+15
+00:01:24,846 --> 00:01:29,860
+in size. Every natural norm bounds the spectral radius from above.
+
+16
+00:01:31,814 --> 00:01:37,889
+The fundamental theorem: the iteration x equals T x plus c converges for every
+
+17
+00:01:37,939 --> 00:01:42,365
+starting vector if and only if rho of T is less than one.
+
+18
+00:01:42,415 --> 00:01:46,134
+A norm less than one is a quick sufficient test.
+
+19
+00:01:48,092 --> 00:01:51,579
+And two error bounds you must be able to quote.
+
+20
+00:01:51,629 --> 00:01:57,675
+The a priori bound predicts the number of iterations; the a posteriori bound uses
+
+21
+00:01:57,725 --> 00:01:58,728
+the last step.
+
+22
+00:02:02,634 --> 00:02:08,033
+Now the three methods side by side. Write A as D minus L minus U.
+
+23
+00:02:08,083 --> 00:02:13,901
+Jacobi uses only old values. Gauss Seidel uses each new value at once.
+
+24
+00:02:13,951 --> 00:02:20,187
+S O R takes the Gauss Seidel value and over relaxes it with a factor omega.
+
+25
+00:02:22,155 --> 00:02:28,850
+Remember the sufficient conditions. Strict diagonal dominance: both Jacobi and Gauss
+
+26
+00:02:28,900 --> 00:02:35,194
+Seidel converge. Symmetric positive definite: Gauss Seidel converges, and S O R
+
+27
+00:02:35,244 --> 00:02:38,969
+converges for every omega between zero and two.
+
+28
+00:02:40,929 --> 00:02:47,561
+And for S O R, Kahan's theorem says rho of T omega is at least the size of omega
+
+29
+00:02:47,611 --> 00:02:54,327
+minus one. For symmetric positive definite tridiagonal matrices, we know the best
+
+30
+00:02:54,377 --> 00:02:55,496
+omega exactly.
+
+31
+00:02:59,283 --> 00:03:05,739
+Now a complete exam problem. Solve this system, whose exact solution is one, one,
+
+32
+00:03:05,789 --> 00:03:12,486
+one. Part a: show that Jacobi and Gauss Seidel converge, and find the optimal omega.
+
+33
+00:03:14,366 --> 00:03:19,104
+The row checks: four beats one, four beats two, four beats one.
+
+34
+00:03:19,154 --> 00:03:23,284
+Strictly diagonally dominant, so both methods converge.
+
+35
+00:03:23,334 --> 00:03:28,223
+The matrix is also symmetric, tridiagonal, and positive definite.
+
+36
+00:03:30,175 --> 00:03:34,724
+The Jacobi matrix has one quarter on both off diagonals.
+
+37
+00:03:34,774 --> 00:03:41,621
+Its characteristic polynomial is minus lambda times lambda squared minus one eighth.
+
+38
+00:03:41,671 --> 00:03:44,660
+So rho of T j is one over root eight.
+
+39
+00:03:46,624 --> 00:03:53,041
+Then rho of T g is one eighth, and omega optimal is two over one plus the root of
+
+40
+00:03:53,091 --> 00:03:57,353
+seven eighths: one point zero three three three seven.
+
+41
+00:04:01,615 --> 00:04:06,402
+Part b: two S O R iterations with omega optimal from zero.
+
+42
+00:04:06,452 --> 00:04:13,074
+The formula: one minus omega times the old value, plus omega over four times the
+
+43
+00:04:13,124 --> 00:04:19,663
+Gauss Seidel bracket. Here one minus omega is minus zero point zero three three
+
+44
+00:04:19,713 --> 00:04:20,664
+three seven.
+
+45
+00:04:22,714 --> 00:04:29,899
+Iteration one. x one is one point zero three three four times three, over four: zero
+
+46
+00:04:29,949 --> 00:04:36,704
+point seven seven five zero. x two uses the new x one: zero point seven one six
+
+47
+00:04:36,754 --> 00:04:40,838
+nine. And x three: zero point nine six zero two.
+
+48
+00:04:42,811 --> 00:04:47,830
+Iteration two, now with the small correction from the old values.
+
+49
+00:04:47,880 --> 00:04:54,381
+x one: minus zero point zero two five nine, plus zero point nine six zero two, gives
+
+50
+00:04:54,431 --> 00:04:56,877
+zero point nine three four four.
+
+51
+00:04:58,833 --> 00:05:04,537
+After two iterations, the error is already below seven hundredths, and after three,
+
+52
+00:05:04,587 --> 00:05:06,201
+below three thousandths.
+
+53
+00:05:10,016 --> 00:05:16,064
+For comparison, here is plain Gauss Seidel on the same system, also from zero.
+
+54
+00:05:16,114 --> 00:05:22,631
+Iteration one gives zero point seven five, zero point six eight seven five, and zero
+
+55
+00:05:22,681 --> 00:05:28,807
+point nine two one nine. Iteration two gives zero point nine two one nine, zero
+
+56
+00:05:28,857 --> 00:05:33,497
+point nine six zero nine, and zero point nine nine zero two.
+
+57
+00:05:35,532 --> 00:05:42,456
+After two iterations the Gauss Seidel error is zero point zero seven eight, against
+
+58
+00:05:42,506 --> 00:05:49,262
+zero point zero six six for S O R. A small but real gain, exactly as the spectral
+
+59
+00:05:49,312 --> 00:05:50,439
+radii predict.
+
+60
+00:05:54,897 --> 00:06:01,128
+Examiners like this question. How many Jacobi iterations guarantee an error below
+
+61
+00:06:01,178 --> 00:06:04,385
+ten to the minus six from the zero vector?
+
+62
+00:06:04,435 --> 00:06:10,743
+The row sums of T j give an infinity norm of one half, and the first step has size
+
+63
+00:06:10,793 --> 00:06:12,449
+zero point seven five.
+
+64
+00:06:14,482 --> 00:06:20,906
+So we need one half to the k, over one half, times zero point seven five, below ten
+
+65
+00:06:20,956 --> 00:06:27,302
+to the minus six. That is one half to the k below six point six seven times ten to
+
+66
+00:06:27,352 --> 00:06:31,982
+the minus seven, which first happens at k equals twenty one.
+
+67
+00:06:33,938 --> 00:06:40,195
+In practice Jacobi stops much earlier, because the true rate is rho of T j, zero
+
+68
+00:06:40,245 --> 00:06:43,978
+point three five, not the norm, zero point five.
+
+69
+00:06:44,028 --> 00:06:46,659
+The bound is safe but pessimistic.
+
+70
+00:06:50,777 --> 00:06:57,412
+Part c: compare the three methods for a relative change below ten to the minus six.
+
+71
+00:06:57,462 --> 00:07:03,532
+Jacobi needs fifteen iterations, Gauss Seidel nine, and optimal S O R seven.
+
+72
+00:07:05,413 --> 00:07:11,280
+Explain this in one sentence on your script: the smaller the spectral radius, the
+
+73
+00:07:11,330 --> 00:07:16,977
+more digits we gain per step. Here the gain from S O R is modest because Gauss
+
+74
+00:07:17,027 --> 00:07:23,040
+Seidel is already fast. On a large grid, where rho of T j is close to one, the gain
+
+75
+00:07:23,090 --> 00:07:23,917
+is dramatic.
+
+76
+00:07:27,712 --> 00:07:31,945
+Now the second half. Locate first with Gerschgorin's discs.
+
+77
+00:07:31,995 --> 00:07:37,826
+For our matrix, the discs are centred at four with radii one, two and one, so all
+
+78
+00:07:37,876 --> 00:07:43,707
+eigenvalues lie between two and six. They are four minus root two, four, and four
+
+79
+00:07:43,757 --> 00:07:44,724
+plus root two.
+
+80
+00:07:46,742 --> 00:07:52,650
+Then choose the method by the question. The dominant eigenvalue: the power method,
+
+81
+00:07:52,700 --> 00:07:58,608
+at rate lambda two over lambda one, here four over five point four one, zero point
+
+82
+00:07:58,658 --> 00:08:03,040
+seven four. The eigenvalue nearest a number q: inverse power.
+
+83
+00:08:03,090 --> 00:08:08,490
+With q equal two point five, the rate is a tiny zero point zero five seven.
+
+84
+00:08:10,508 --> 00:08:16,182
+And all eigenvalues of a symmetric matrix: Householder reduction to tridiagonal
+
+85
+00:08:16,232 --> 00:08:19,153
+form, then Q R with shifts and deflation.
+
+86
+00:08:19,203 --> 00:08:25,167
+Householder needs n minus two reflections, each chosen to zero one column below the
+
+87
+00:08:25,217 --> 00:08:30,674
+sub diagonal. Q R then factors and multiplies in reverse order, and with the
+
+88
+00:08:30,724 --> 00:08:36,109
+Wilkinson shift the last off diagonal entry vanishes in two or three steps.
+
+89
+00:08:40,331 --> 00:08:45,032
+Let me list the mistakes I see every year in examination scripts.
+
+90
+00:08:45,082 --> 00:08:51,171
+The first is the most common: a student writes Jacobi but uses new values as soon as
+
+91
+00:08:51,221 --> 00:08:56,360
+they are computed. That is Gauss Seidel, and it gets the wrong numbers.
+
+92
+00:08:56,410 --> 00:09:02,426
+The second is a sign error in the splitting, because our L and U carry minus signs.
+
+93
+00:09:02,476 --> 00:09:08,199
+The third is a wrong logical step: a matrix that is not diagonally dominant may
+
+94
+00:09:08,249 --> 00:09:14,192
+still converge, so you must compute the spectral radius before saying it diverges.
+
+95
+00:09:16,358 --> 00:09:22,490
+And always check your final answer: substitute it back into the equations, or check
+
+96
+00:09:22,540 --> 00:09:25,172
+the trace after Householder and Q R.
+
+97
+00:09:28,988 --> 00:09:35,209
+A quick question. Pause and think. A student uses S O R with omega equal to two
+
+98
+00:09:35,259 --> 00:09:39,178
+point one on a symmetric positive definite matrix.
+
+99
+00:09:39,228 --> 00:09:40,210
+What happens?
+
+100
+00:09:42,760 --> 00:09:46,918
+Kahan: rho is at least one point one, so it diverges.
+
+101
+00:09:46,968 --> 00:09:47,711
+Very good.
+
+102
+00:09:49,750 --> 00:09:54,829
+For revision, solve the five practice problems at the end of the Unit One notes,
+
+103
+00:09:54,879 --> 00:10:00,216
+then the Unit One quiz. If you can do them without looking at the solutions, you are
+
+104
+00:10:00,266 --> 00:10:00,601
+ready.
+
+105
+00:10:02,529 --> 00:10:08,253
+My dear students, Unit One is complete. Next we move to nonlinear systems, where
+
+106
+00:10:08,303 --> 00:10:11,285
+Newton's method meets the Jacobian matrix.
+
+107
+00:10:11,335 --> 00:10:14,244
+I wish you good health and every success.
+
+108
+00:10:14,294 --> 00:10:16,193
+Thank you, and Allah Hafez.

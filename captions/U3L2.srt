@@ -1,0 +1,467 @@
+1
+00:00:02,000 --> 00:00:07,050
+Assalamu alaikum, my dear students. Welcome to Lecture Two of Unit Three.
+
+2
+00:00:07,100 --> 00:00:12,919
+Last time we learned Euler's method. It is simple, but its error is only of order h.
+
+3
+00:00:12,969 --> 00:00:18,787
+Today we learn three ways to do much better: the Modified Euler method, the Midpoint
+
+4
+00:00:18,837 --> 00:00:22,071
+method, and the Taylor methods of higher order.
+
+5
+00:00:23,681 --> 00:00:29,179
+By the end of this class you will be able to derive the Modified Euler and Midpoint
+
+6
+00:00:29,229 --> 00:00:34,795
+methods, compute the total derivatives needed for Taylor methods, and carry out each
+
+7
+00:00:34,845 --> 00:00:37,001
+method by hand with full working.
+
+8
+00:00:40,354 --> 00:00:43,396
+Here is a new way to look at the problem.
+
+9
+00:00:43,446 --> 00:00:47,997
+Integrate the differential equation from t i to t i plus one.
+
+10
+00:00:48,047 --> 00:00:52,522
+The change in y equals the integral of f along the solution.
+
+11
+00:00:52,572 --> 00:00:57,123
+So every method is really a way to approximate this integral.
+
+12
+00:00:58,749 --> 00:01:03,112
+Euler uses a rectangle, with the height taken at the left end.
+
+13
+00:01:03,162 --> 00:01:08,523
+You learned in Numerical Analysis One that the trapezoidal rule is much more
+
+14
+00:01:08,573 --> 00:01:11,869
+accurate. It averages the heights at both ends.
+
+15
+00:01:13,411 --> 00:01:19,594
+But there is a problem. The unknown y i plus one appears on the right side as well.
+
+16
+00:01:19,644 --> 00:01:25,828
+The formula is implicit. The solution is beautiful: first predict y i plus one with
+
+17
+00:01:25,878 --> 00:01:29,808
+Euler, then use that prediction inside the trapezoid.
+
+18
+00:01:33,388 --> 00:01:37,832
+So we get the Modified Euler method, also called Heun's method.
+
+19
+00:01:37,882 --> 00:01:42,184
+Step one, the predictor: an ordinary Euler step gives w star.
+
+20
+00:01:42,234 --> 00:01:47,676
+Step two, the corrector: average the slope at the start with the slope at the
+
+21
+00:01:47,726 --> 00:01:49,103
+predicted end point.
+
+22
+00:01:50,717 --> 00:01:55,709
+Geometrically, Euler follows one tangent and overshoots or undershoots.
+
+23
+00:01:55,759 --> 00:02:01,461
+Heun looks ahead, measures the slope at the end of the step, and averages the two
+
+24
+00:02:01,511 --> 00:02:05,224
+slopes. The bending of the curve is partly corrected.
+
+25
+00:02:05,274 --> 00:02:10,977
+Its local truncation error is of order h squared, so it is a second order method.
+
+26
+00:02:14,340 --> 00:02:18,319
+A second idea is to take the slope at the middle of the step.
+
+27
+00:02:18,369 --> 00:02:23,340
+We do not know y at the midpoint, so we estimate it with half an Euler step.
+
+28
+00:02:23,390 --> 00:02:26,445
+Then we use the slope there for the whole step.
+
+29
+00:02:27,978 --> 00:02:33,861
+Both Modified Euler and Midpoint use two function evaluations per step, and both
+
+30
+00:02:33,911 --> 00:02:37,346
+have local truncation error of order h squared.
+
+31
+00:02:37,396 --> 00:02:43,502
+In the next lecture we will prove this, because both are members of the Runge Kutta
+
+32
+00:02:43,552 --> 00:02:44,985
+family of order two.
+
+33
+00:02:48,670 --> 00:02:55,404
+Let us apply Modified Euler to our model problem, y prime equals y minus t squared
+
+34
+00:02:55,454 --> 00:03:01,444
+plus one, y of zero equals zero point five, with h equals zero point two.
+
+35
+00:03:02,926 --> 00:03:08,555
+Step one. The slope at the start is f of zero and zero point five, which is one
+
+36
+00:03:08,605 --> 00:03:14,305
+point five. The predictor is zero point five plus zero point two times one point
+
+37
+00:03:14,355 --> 00:03:20,199
+five, giving zero point eight. The slope at the predicted end, f of zero point two
+
+38
+00:03:20,249 --> 00:03:26,237
+and zero point eight, is zero point eight minus zero point zero four plus one, which
+
+39
+00:03:26,287 --> 00:03:27,890
+is one point seven six.
+
+40
+00:03:29,578 --> 00:03:36,395
+Now correct. Zero point five plus zero point one times one point five plus one point
+
+41
+00:03:36,445 --> 00:03:42,854
+seven six. That is zero point five plus zero point three two six, which is zero
+
+42
+00:03:42,904 --> 00:03:44,490
+point eight two six.
+
+43
+00:03:46,053 --> 00:03:52,033
+Step two. f of zero point two and zero point eight two six is one point seven eight
+
+44
+00:03:52,083 --> 00:03:55,811
+six. The predictor is one point one eight three two.
+
+45
+00:03:55,861 --> 00:03:59,298
+The slope there is two point zero two three two.
+
+46
+00:03:59,348 --> 00:04:05,111
+So w two is zero point eight two six plus zero point one times three point eight
+
+47
+00:04:05,161 --> 00:04:09,179
+zero nine two, which is one point two zero six nine two.
+
+48
+00:04:13,036 --> 00:04:16,524
+Now the Midpoint method on the same problem.
+
+49
+00:04:16,574 --> 00:04:23,035
+Step one. Half an Euler step: zero point five plus zero point one times one point
+
+50
+00:04:23,085 --> 00:04:29,627
+five, which is zero point six five. The slope at the midpoint, f of zero point one
+
+51
+00:04:29,677 --> 00:04:36,299
+and zero point six five, is zero point six five minus zero point zero one plus one,
+
+52
+00:04:36,349 --> 00:04:42,971
+one point six four. So w one is zero point five plus zero point two times one point
+
+53
+00:04:43,021 --> 00:04:46,669
+six four, which is zero point eight two eight.
+
+54
+00:04:48,471 --> 00:04:54,553
+Step two. f of zero point two and zero point eight two eight is one point seven
+
+55
+00:04:54,603 --> 00:04:59,831
+eight eight. The midpoint estimate is one point zero zero six eight.
+
+56
+00:04:59,881 --> 00:05:03,556
+The slope there is one point nine one six eight.
+
+57
+00:05:03,606 --> 00:05:07,282
+So w two equals one point two one one three six.
+
+58
+00:05:10,691 --> 00:05:13,782
+Here is the comparison up to t equals two.
+
+59
+00:05:13,832 --> 00:05:19,913
+Look at the error columns. At t equals two, Euler's error is zero point four four.
+
+60
+00:05:19,963 --> 00:05:25,969
+Modified Euler's error is zero point zero seven two, and Midpoint's error is only
+
+61
+00:05:26,019 --> 00:05:32,026
+zero point zero one five. With twice the work per step, we gain roughly ten times
+
+62
+00:05:32,076 --> 00:05:32,998
+the accuracy.
+
+63
+00:05:36,647 --> 00:05:42,647
+Now a different idea. Why stop the Taylor expansion at the first derivative?
+
+64
+00:05:42,697 --> 00:05:48,537
+Expand y of t i plus one up to n terms. Since y prime equals f, the second
+
+65
+00:05:48,587 --> 00:05:54,507
+derivative of y is the total derivative of f along the solution, and so on.
+
+66
+00:05:56,066 --> 00:05:59,542
+Careful here. These are total derivatives.
+
+67
+00:05:59,592 --> 00:06:04,160
+By the chain rule, f prime equals f t plus f y times f.
+
+68
+00:06:04,210 --> 00:06:10,876
+This is the most common mistake in examinations: students forget the f y times f
+
+69
+00:06:10,926 --> 00:06:11,295
+term.
+
+70
+00:06:12,947 --> 00:06:19,678
+So the Taylor method of order n uses T n, which is f plus h over two f prime, plus h
+
+71
+00:06:19,728 --> 00:06:23,149
+squared over six f double prime, and so on.
+
+72
+00:06:23,199 --> 00:06:27,185
+Its local truncation error is of order h to the n.
+
+73
+00:06:27,235 --> 00:06:31,706
+Euler's method is simply the Taylor method of order one.
+
+74
+00:06:35,612 --> 00:06:39,251
+Let us apply Taylor methods to the model problem.
+
+75
+00:06:39,301 --> 00:06:45,197
+First the derivatives. f prime is the derivative of y minus t squared plus one,
+
+76
+00:06:45,247 --> 00:06:51,294
+which is y prime minus two t. Substituting y prime, we get y minus t squared plus
+
+77
+00:06:51,344 --> 00:06:57,617
+one minus two t. Differentiating again, f double prime and f triple prime are both y
+
+78
+00:06:57,667 --> 00:07:00,477
+minus t squared minus two t minus one.
+
+79
+00:07:02,178 --> 00:07:06,651
+For order two, T two equals f plus h over two f prime.
+
+80
+00:07:06,701 --> 00:07:13,183
+With h equals zero point two, this simplifies to one point one times y minus t
+
+81
+00:07:13,233 --> 00:07:16,617
+squared plus one, minus zero point two t.
+
+82
+00:07:16,667 --> 00:07:23,484
+So w one is zero point five plus zero point two times one point six five, which is
+
+83
+00:07:23,534 --> 00:07:30,101
+zero point eight three. And w two is zero point eight three plus zero point two
+
+84
+00:07:30,151 --> 00:07:35,879
+times one point nine two nine, which is one point two one five eight.
+
+85
+00:07:37,698 --> 00:07:43,273
+For order four, collecting all the terms with h equals zero point two, T four
+
+86
+00:07:43,323 --> 00:07:49,264
+becomes one point one zero seven times w minus t squared, minus zero point two one
+
+87
+00:07:49,314 --> 00:07:55,327
+four t, plus one point zero nine three. Then w one equals zero point eight two nine
+
+88
+00:07:55,377 --> 00:08:00,514
+three. The exact value is zero point eight two nine two nine eight six.
+
+89
+00:08:00,564 --> 00:08:01,975
+Excellent agreement.
+
+90
+00:08:03,667 --> 00:08:09,450
+At t equals two, Taylor order two has error zero point zero four two, and Taylor
+
+91
+00:08:09,500 --> 00:08:13,825
+order four has error only eight times ten to the minus five.
+
+92
+00:08:13,875 --> 00:08:19,221
+But there is a price. We need f prime, f double prime, and f triple prime.
+
+93
+00:08:19,271 --> 00:08:22,575
+For a complicated f, this is very impractical.
+
+94
+00:08:22,625 --> 00:08:26,877
+This motivates the Runge Kutta methods of the next lecture.
+
+95
+00:08:30,477 --> 00:08:36,775
+Here is an exam style problem. Solve y prime equals one plus y over t, from one to
+
+96
+00:08:36,825 --> 00:08:43,278
+two, with y of one equal to two and h equals zero point two five, by Taylor's method
+
+97
+00:08:43,328 --> 00:08:49,626
+of order two. First f prime: the derivative of one plus y over t is y prime over t
+
+98
+00:08:49,676 --> 00:08:56,052
+minus y over t squared. Substituting y prime, everything cancels except one over t.
+
+99
+00:08:56,102 --> 00:08:56,826
+Very neat.
+
+100
+00:08:58,536 --> 00:09:05,217
+So w one equals two plus zero point two five times one plus two plus zero point one
+
+101
+00:09:05,267 --> 00:09:09,597
+two five, which is two point seven eight one two five.
+
+102
+00:09:09,647 --> 00:09:16,166
+The exact solution is t log t plus two t, which gives two point seven seven eight
+
+103
+00:09:16,216 --> 00:09:19,085
+nine at t equals one point two five.
+
+104
+00:09:22,558 --> 00:09:28,963
+A question for you. Pause and think. Which method needs derivatives of f: Modified
+
+105
+00:09:29,013 --> 00:09:31,325
+Euler, or Taylor of order two?
+
+106
+00:09:33,875 --> 00:09:38,548
+Taylor needs f prime. Modified Euler only evaluates f twice.
+
+107
+00:09:38,598 --> 00:09:39,335
+Very good.
+
+108
+00:09:40,893 --> 00:09:46,329
+To summarise. The trapezoidal idea gives Modified Euler, a predictor and a
+
+109
+00:09:46,379 --> 00:09:51,666
+corrector. The Midpoint method uses the slope at the centre of the step.
+
+110
+00:09:51,716 --> 00:09:57,152
+Both are second order. Taylor methods reach any order, but they need total
+
+111
+00:09:57,202 --> 00:09:58,412
+derivatives of f.
+
+112
+00:10:00,035 --> 00:10:05,364
+For homework, solve y prime equals y minus t, y of zero equals two, with h equals
+
+113
+00:10:05,414 --> 00:10:09,747
+zero point one, by Modified Euler, up to t equals zero point five.
+
+114
+00:10:09,797 --> 00:10:13,598
+You should get three point one four seven four four seven.
+
+115
+00:10:13,648 --> 00:10:18,645
+In the next lecture we meet the most popular methods of all, the Runge Kutta
+
+116
+00:10:18,695 --> 00:10:23,759
+methods. My dear students, keep practising, and may Allah bless your efforts.
+
+117
+00:10:23,809 --> 00:10:25,552
+Thank you, and Allah Hafez.

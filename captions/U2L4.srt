@@ -1,0 +1,459 @@
+1
+00:00:02,000 --> 00:00:06,203
+Assalamu alaikum, my dear students. Welcome to Lecture Four.
+
+2
+00:00:06,253 --> 00:00:11,095
+In the last class we saw that Newton's method is fast, but expensive.
+
+3
+00:00:11,145 --> 00:00:16,340
+Today we learn a clever way to keep most of the speed, at much lower cost.
+
+4
+00:00:16,390 --> 00:00:22,153
+This is Broyden's quasi Newton method, together with the Sherman Morrison formula.
+
+5
+00:00:23,766 --> 00:00:29,124
+By the end of the class you will be able to state the secant condition, derive
+
+6
+00:00:29,174 --> 00:00:34,809
+Broyden's update, use the Sherman Morrison formula to update the inverse directly,
+
+7
+00:00:34,859 --> 00:00:38,276
+and carry out two full Broyden iterations by hand.
+
+8
+00:00:41,565 --> 00:00:47,272
+Think about a real engineering model, for example a large simulation of a power
+
+9
+00:00:47,322 --> 00:00:53,176
+network with one thousand unknowns. Newton needs one million partial derivatives,
+
+10
+00:00:53,226 --> 00:00:57,622
+and an order n cubed linear solve, in every single iteration.
+
+11
+00:00:57,672 --> 00:01:02,651
+Sometimes F is a black box, and we cannot even write the derivatives.
+
+12
+00:01:04,269 --> 00:01:10,232
+Quasi Newton methods replace the Jacobian by an approximation A k, which is updated
+
+13
+00:01:10,282 --> 00:01:15,592
+cheaply from step to step. The cost drops to order n squared per step, and
+
+14
+00:01:15,642 --> 00:01:21,388
+convergence is still superlinear. Remember the secant method in one variable: it
+
+15
+00:01:21,438 --> 00:01:24,430
+replaced f prime by a difference quotient.
+
+16
+00:01:24,480 --> 00:01:27,183
+Broyden does the same in n dimensions.
+
+17
+00:01:30,623 --> 00:01:34,650
+In n dimensions we demand the secant condition.
+
+18
+00:01:34,700 --> 00:01:41,938
+A k times s k equals y k, where s k is the step, x k minus x k minus one, and y k is
+
+19
+00:01:41,988 --> 00:01:48,965
+the change in F. This says: A k must reproduce the observed change of F along the
+
+20
+00:01:49,015 --> 00:01:49,832
+last step.
+
+21
+00:01:51,493 --> 00:01:56,239
+But this gives only n equations for n squared unknown entries.
+
+22
+00:01:56,289 --> 00:02:02,196
+So Broyden adds a second, very natural condition, the least change condition.
+
+23
+00:02:02,246 --> 00:02:08,695
+In every direction z perpendicular to s k, we have no new information, so A k should
+
+24
+00:02:08,745 --> 00:02:11,093
+act exactly like A k minus one.
+
+25
+00:02:12,725 --> 00:02:19,395
+The unique matrix satisfying both conditions is a rank one update of the old matrix.
+
+26
+00:02:20,795 --> 00:02:27,921
+Let us check it. Multiply by s k. The fraction becomes y k minus A k minus one s k,
+
+27
+00:02:27,971 --> 00:02:33,108
+times s k transpose s k over norm s k squared, which is one.
+
+28
+00:02:33,158 --> 00:02:40,024
+So A k s k equals y k. And if z is perpendicular to s k, then s k transpose z is
+
+29
+00:02:40,074 --> 00:02:45,211
+zero, so A k z equals A k minus one z. Both conditions hold.
+
+30
+00:02:48,766 --> 00:02:53,419
+We still need to solve a linear system with A k at every step.
+
+31
+00:02:53,469 --> 00:02:59,639
+To avoid that, we update the inverse directly, using the Sherman Morrison formula.
+
+32
+00:02:59,689 --> 00:03:05,935
+If A is nonsingular, and y transpose A inverse x is not minus one, then the inverse
+
+33
+00:03:05,985 --> 00:03:09,651
+of A plus x y transpose is given by this formula.
+
+34
+00:03:11,279 --> 00:03:17,932
+The proof is just multiplication. Multiply A plus x y transpose by the right side.
+
+35
+00:03:17,982 --> 00:03:24,636
+After expanding, the numerator becomes one plus y transpose A inverse x, times x y
+
+36
+00:03:24,686 --> 00:03:28,805
+transpose A inverse, which cancels the denominator.
+
+37
+00:03:28,855 --> 00:03:32,402
+Everything collapses to the identity matrix.
+
+38
+00:03:34,048 --> 00:03:39,467
+Applying it to Broyden's update and simplifying, we get the inverse update.
+
+39
+00:03:39,517 --> 00:03:43,259
+This is the formula to remember for the examination.
+
+40
+00:03:43,309 --> 00:03:48,145
+Only matrix vector products appear, so the cost is order n squared.
+
+41
+00:03:51,441 --> 00:03:57,275
+So the algorithm is as follows. Step zero: compute the Jacobian at the starting
+
+42
+00:03:57,325 --> 00:04:02,414
+point once, and invert it once. The first step is just a Newton step.
+
+43
+00:04:02,464 --> 00:04:08,670
+Then in every later step: evaluate F, form y, apply the inverse update, and take the
+
+44
+00:04:08,720 --> 00:04:12,394
+step. No more derivatives, no more linear systems.
+
+45
+00:04:16,152 --> 00:04:22,133
+Now the examination problem. Apply Broyden's method to x squared plus y squared
+
+46
+00:04:22,183 --> 00:04:28,546
+minus four equals zero, and x y minus one equals zero, starting from two, zero point
+
+47
+00:04:28,596 --> 00:04:32,440
+five. This was your homework from the last lecture.
+
+48
+00:04:33,993 --> 00:04:40,746
+Step zero. A zero is J at two, zero point five, which is four, one, zero point five,
+
+49
+00:04:40,796 --> 00:04:44,066
+two. Its determinant is seven point five.
+
+50
+00:04:44,116 --> 00:04:50,545
+So A zero inverse is two, minus one, minus zero point five, four, all divided by
+
+51
+00:04:50,595 --> 00:04:55,566
+seven point five. F at the start is zero point two five, zero.
+
+52
+00:04:57,209 --> 00:05:01,362
+The first step is s one equals minus A zero inverse F.
+
+53
+00:05:01,412 --> 00:05:07,821
+That gives minus zero point zero six six six six seven, and zero point zero one six
+
+54
+00:05:07,871 --> 00:05:14,281
+six six seven. So x one is one point nine three three three three three, zero point
+
+55
+00:05:14,331 --> 00:05:16,382
+five one six six six seven.
+
+56
+00:05:19,871 --> 00:05:26,591
+Step one, the update. F at x one equals zero point zero zero four seven two two, and
+
+57
+00:05:26,641 --> 00:05:30,057
+minus zero point zero zero one one one one.
+
+58
+00:05:30,107 --> 00:05:36,828
+Subtract the old F to get y one: minus zero point two four five two seven eight, and
+
+59
+00:05:36,878 --> 00:05:40,294
+minus zero point zero zero one one one one.
+
+60
+00:05:41,936 --> 00:05:48,309
+Now the pieces of the formula. A zero inverse y one is minus zero point zero six
+
+61
+00:05:48,359 --> 00:05:53,528
+five two five nine, and zero point zero one five seven five nine.
+
+62
+00:05:53,578 --> 00:06:00,112
+The denominator, s one transpose A zero inverse y one, equals zero point zero zero
+
+63
+00:06:00,162 --> 00:06:06,777
+four six one three. The vector s one minus A zero inverse y one is minus zero point
+
+64
+00:06:06,827 --> 00:06:12,959
+zero zero one four zero seven, and zero point zero zero zero nine zero seven.
+
+65
+00:06:13,009 --> 00:06:19,704
+And the row vector s one transpose A zero inverse is minus zero point zero one eight
+
+66
+00:06:19,754 --> 00:06:25,003
+eight eight nine, and zero point zero one seven seven seven eight.
+
+67
+00:06:26,885 --> 00:06:33,052
+Put them together. A one inverse equals A zero inverse, plus one over zero point
+
+68
+00:06:33,102 --> 00:06:38,881
+zero zero four six one three, times the column vector times the row vector.
+
+69
+00:06:38,931 --> 00:06:40,823
+The result is shown here.
+
+70
+00:06:44,576 --> 00:06:50,898
+Then s two equals minus A one inverse F one, which is minus zero point zero zero one
+
+71
+00:06:50,948 --> 00:06:55,374
+four four one, and zero point zero zero zero nine two nine.
+
+72
+00:06:55,424 --> 00:07:01,746
+So x two equals one point nine three one eight nine three, zero point five one seven
+
+73
+00:07:01,796 --> 00:07:06,677
+five nine six. Notice that we did not compute any new derivative.
+
+74
+00:07:08,304 --> 00:07:11,551
+Now compare with Newton on the same problem.
+
+75
+00:07:11,601 --> 00:07:15,897
+Newton reaches ten to the minus twelve in four iterations.
+
+76
+00:07:15,947 --> 00:07:22,115
+Broyden needs six. But Broyden evaluated the Jacobian only once, and never solved a
+
+77
+00:07:22,165 --> 00:07:26,611
+new linear system. For large problems, that is a big saving.
+
+78
+00:07:28,236 --> 00:07:33,820
+And here is a beautiful check. From x squared plus y squared equals four, and x y
+
+79
+00:07:33,870 --> 00:07:39,455
+equals one, we get x plus y squared equals six, and x minus y squared equals two.
+
+80
+00:07:39,505 --> 00:07:45,020
+So x is root six plus root two over two, which is one point nine three one eight
+
+81
+00:07:45,070 --> 00:07:50,654
+five two, and y is root six minus root two over two, which is zero point five one
+
+82
+00:07:50,704 --> 00:07:52,185
+seven six three eight.
+
+83
+00:07:55,901 --> 00:08:02,004
+Let us also apply Broyden to the three by three system from Lecture One, starting
+
+84
+00:08:02,054 --> 00:08:06,410
+from zero point one, zero point one, minus zero point one.
+
+85
+00:08:06,460 --> 00:08:12,487
+The first step is exactly the Newton step, so x one is zero point four nine nine
+
+86
+00:08:12,537 --> 00:08:18,868
+eight seven, zero point zero one nine four seven, minus zero point five two one five
+
+87
+00:08:18,918 --> 00:08:24,717
+two. Then F at x one gives y one, and one Sherman Morrison update gives A one
+
+88
+00:08:24,767 --> 00:08:30,794
+inverse. Notice how close it stays to A zero inverse; only a small correction is
+
+89
+00:08:30,844 --> 00:08:31,250
+added.
+
+90
+00:08:33,106 --> 00:08:38,448
+The step sizes are then one point one times ten to the minus two, eight times ten to
+
+91
+00:08:38,498 --> 00:08:43,518
+the minus three, eight times ten to the minus four, four times ten to the minus
+
+92
+00:08:43,568 --> 00:08:46,278
+five, and two times ten to the minus seven.
+
+93
+00:08:46,328 --> 00:08:49,231
+The ratio of successive steps keeps shrinking.
+
+94
+00:08:49,281 --> 00:08:52,376
+That is the signature of superlinear convergence.
+
+95
+00:08:52,426 --> 00:08:57,704
+In engineering software, for example circuit simulators and large structural codes,
+
+96
+00:08:57,754 --> 00:09:02,004
+this kind of update is widely used whenever the Jacobian is costly.
+
+97
+00:09:05,613 --> 00:09:11,064
+On the three by three system from Lecture One, Broyden took six iterations while
+
+98
+00:09:11,114 --> 00:09:16,152
+Newton took five. Look at this graph of step sizes on a logarithmic scale.
+
+99
+00:09:16,202 --> 00:09:21,791
+Fixed point iteration falls along a straight line, which means linear convergence.
+
+100
+00:09:21,841 --> 00:09:25,229
+Newton's curve bends down most steeply, quadratic.
+
+101
+00:09:25,279 --> 00:09:27,773
+Broyden lies in between: superlinear.
+
+102
+00:09:31,657 --> 00:09:37,466
+Two pitfalls. If the denominator, s transpose A inverse y, is nearly zero, the
+
+103
+00:09:37,516 --> 00:09:41,448
+update breaks down, so restart with a fresh Jacobian.
+
+104
+00:09:41,498 --> 00:09:47,307
+Also, A k need not converge to the true Jacobian, but the steps still converge
+
+105
+00:09:47,357 --> 00:09:50,838
+superlinearly. Now a question. Pause and think.
+
+106
+00:09:50,888 --> 00:09:55,120
+How many Jacobian evaluations does Broyden need in total?
+
+107
+00:09:57,670 --> 00:10:00,174
+Only one, at the start. Excellent.
+
+108
+00:10:03,653 --> 00:10:09,481
+To summarise. Broyden replaces the Jacobian by a matrix that satisfies the secant
+
+109
+00:10:09,531 --> 00:10:14,997
+condition with the least change. Sherman Morrison lets us update the inverse
+
+110
+00:10:15,047 --> 00:10:21,021
+directly, at order n squared cost. Convergence is superlinear, slightly slower than
+
+111
+00:10:21,071 --> 00:10:24,868
+Newton in iterations, but much cheaper per iteration.
+
+112
+00:10:26,485 --> 00:10:32,042
+For homework, carry out the third Broyden iteration of today's problem and check it
+
+113
+00:10:32,092 --> 00:10:37,650
+against the table. In the next lecture we solve the remaining weakness of all these
+
+114
+00:10:37,700 --> 00:10:42,243
+methods, the need for a good starting point, using steepest descent.
+
+115
+00:10:42,293 --> 00:10:44,067
+Thank you, and Allah Hafez.

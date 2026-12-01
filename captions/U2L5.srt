@@ -1,0 +1,439 @@
+1
+00:00:02,000 --> 00:00:07,332
+Assalamu alaikum, my dear students. Welcome to Lecture Five, the final lecture of
+
+2
+00:00:07,382 --> 00:00:12,315
+Unit Two. Newton and Broyden are fast, but they need a good starting point.
+
+3
+00:00:12,365 --> 00:00:17,763
+Today we learn steepest descent, a method that converges from almost anywhere, and
+
+4
+00:00:17,813 --> 00:00:20,819
+we use it to find a starting point for Newton.
+
+5
+00:00:20,869 --> 00:00:24,340
+At the end, we compare all four methods of this unit.
+
+6
+00:00:26,406 --> 00:00:31,922
+By the end of the class you will be able to turn root finding into minimisation,
+
+7
+00:00:31,972 --> 00:00:37,211
+show that the steepest descent direction is minus J transpose F, perform the
+
+8
+00:00:37,261 --> 00:00:42,708
+quadratic line search by hand, and choose the right method for a given problem.
+
+9
+00:00:46,740 --> 00:00:51,926
+Imagine you are lost on a foggy hill at night, and you want to reach the lowest
+
+10
+00:00:51,976 --> 00:00:56,632
+valley. You cannot see far, but you can feel the slope under your feet.
+
+11
+00:00:56,682 --> 00:01:01,670
+The natural strategy is to walk in the direction where the ground falls most
+
+12
+00:01:01,720 --> 00:01:04,454
+steeply. That is exactly steepest descent.
+
+13
+00:01:06,453 --> 00:01:10,866
+Define g of x as the sum of the squares of all the f i.
+
+14
+00:01:10,916 --> 00:01:14,762
+This is F transpose F, and it is never negative.
+
+15
+00:01:14,812 --> 00:01:21,578
+Now the key observation: F of p equals zero exactly when g attains its minimum value
+
+16
+00:01:21,628 --> 00:01:26,042
+zero at p. So finding a root becomes finding a minimum.
+
+17
+00:01:30,072 --> 00:01:36,219
+For a unit vector z, the directional derivative of g is gradient g transpose z.
+
+18
+00:01:36,269 --> 00:01:42,652
+By the Cauchy Schwarz inequality, this is at least minus the norm of the gradient,
+
+19
+00:01:42,702 --> 00:01:47,202
+with equality only when z points along minus the gradient.
+
+20
+00:01:47,252 --> 00:01:51,909
+So g decreases fastest in the direction of minus gradient g.
+
+21
+00:01:53,945 --> 00:01:59,950
+Now compute the gradient. By the chain rule, the partial derivative of g with
+
+22
+00:02:00,000 --> 00:02:06,399
+respect to x j is the sum of two f i times the partial of f i with respect to x j.
+
+23
+00:02:06,449 --> 00:02:11,039
+In matrix form, the gradient of g equals two J transpose F.
+
+24
+00:02:11,089 --> 00:02:14,971
+We already know how to compute J, so this is easy.
+
+25
+00:02:17,007 --> 00:02:23,800
+So the iteration is: x new equals x minus alpha z, where z is the unit gradient
+
+26
+00:02:23,850 --> 00:02:30,904
+direction, and alpha is the step length. The best alpha minimises the one variable
+
+27
+00:02:30,954 --> 00:02:35,322
+function h of alpha, equal to g of x minus alpha z.
+
+28
+00:02:39,513 --> 00:02:45,419
+Minimising h exactly is expensive, so we fit a parabola through three points.
+
+29
+00:02:45,469 --> 00:02:51,606
+Start with alpha three equal to one. If g three is not smaller than g one, halve
+
+30
+00:02:51,656 --> 00:02:56,866
+alpha three until it is. Then take alpha two as half of alpha three.
+
+31
+00:02:58,820 --> 00:03:03,957
+Next, compute Newton's divided differences h one, h two and h three.
+
+32
+00:03:04,007 --> 00:03:10,058
+The parabola P of alpha is g one plus h one alpha plus h three alpha times alpha
+
+33
+00:03:10,108 --> 00:03:16,389
+minus alpha two. Setting its derivative to zero gives alpha zero equals one half of
+
+34
+00:03:16,439 --> 00:03:22,414
+alpha two minus h one over h three. Finally, choose whichever of alpha zero and
+
+35
+00:03:22,464 --> 00:03:24,855
+alpha three gives the smaller g.
+
+36
+00:03:29,386 --> 00:03:35,633
+Now the examination problem. f one equals four x squared minus twenty x plus one
+
+37
+00:03:35,683 --> 00:03:42,245
+quarter y squared plus eight, and f two equals one half x y squared plus two x minus
+
+38
+00:03:42,295 --> 00:03:45,472
+five y plus eight. Start from zero, zero.
+
+39
+00:03:45,522 --> 00:03:52,084
+First the Jacobian: eight x minus twenty, y over two; y squared over two plus two, x
+
+40
+00:03:52,134 --> 00:03:53,107
+y minus five.
+
+41
+00:03:55,222 --> 00:04:01,350
+At the origin, F equals eight, eight, so g one equals one hundred twenty eight.
+
+42
+00:04:01,400 --> 00:04:04,557
+J is minus twenty, zero, two, minus five.
+
+43
+00:04:04,607 --> 00:04:11,048
+J transpose F equals minus one hundred sixty plus sixteen, and minus forty, that is
+
+44
+00:04:11,098 --> 00:04:17,383
+minus one forty four and minus forty. Double it: the gradient is minus two eighty
+
+45
+00:04:17,433 --> 00:04:23,562
+eight, minus eighty. Its norm is two ninety eight point nine zero five, so z is
+
+46
+00:04:23,612 --> 00:04:29,271
+minus zero point nine six three five, minus zero point two six seven six.
+
+47
+00:04:31,462 --> 00:04:37,281
+Line search. With alpha three equal to one, g is one hundred thirty one point two,
+
+48
+00:04:37,331 --> 00:04:40,359
+which is not smaller than one twenty eight.
+
+49
+00:04:40,409 --> 00:04:46,300
+So we halve. With alpha three equal to zero point five, g three is sixty nine point
+
+50
+00:04:46,350 --> 00:04:52,170
+three six. Then alpha two is zero point two five, and g two is seventy eight point
+
+51
+00:04:52,220 --> 00:04:52,885
+zero five.
+
+52
+00:04:56,800 --> 00:05:02,980
+Now the divided differences. h one equals seventy eight point zero five minus one
+
+53
+00:05:03,030 --> 00:05:09,288
+twenty eight, over zero point two five, which is minus one ninety nine point seven
+
+54
+00:05:09,338 --> 00:05:13,365
+nine. h two equals minus thirty four point seven six.
+
+55
+00:05:13,415 --> 00:05:17,596
+And h three equals three hundred thirty point zero six.
+
+56
+00:05:19,627 --> 00:05:24,940
+So alpha zero is one half of zero point two five plus one ninety nine point seven
+
+57
+00:05:24,990 --> 00:05:30,369
+nine over three thirty point zero six, which is zero point four two seven six six.
+
+58
+00:05:30,419 --> 00:05:35,335
+And g at alpha zero is sixty eight point three three, smaller than g three.
+
+59
+00:05:35,385 --> 00:05:40,697
+So we accept it, and the new point is zero point four one two one, zero point one
+
+60
+00:05:40,747 --> 00:05:45,531
+one four five. Already g has fallen from one twenty eight to sixty eight.
+
+61
+00:05:49,660 --> 00:05:54,755
+Continuing for six iterations, g falls steadily: one twenty eight, sixty eight,
+
+62
+00:05:54,805 --> 00:05:59,184
+thirty, fifteen, six point six, three point two, and one point five.
+
+63
+00:05:59,234 --> 00:06:02,180
+Steady, but slow. Look at the contour picture.
+
+64
+00:06:02,230 --> 00:06:05,436
+The path zig zags down the valley toward the root.
+
+65
+00:06:05,486 --> 00:06:10,842
+Then, from x six, we switch to Newton's method, shown in yellow, and it reaches the
+
+66
+00:06:10,892 --> 00:06:13,903
+root zero point five, two, in only three steps.
+
+67
+00:06:16,029 --> 00:06:21,795
+This is the professional strategy. Use steepest descent to get close, because it is
+
+68
+00:06:21,845 --> 00:06:25,299
+robust. Then switch to Newton, because it is fast.
+
+69
+00:06:25,349 --> 00:06:31,045
+And check the answer: at zero point five, two, f one equals one minus ten plus one
+
+70
+00:06:31,095 --> 00:06:36,931
+plus eight, which is zero, and f two equals one plus one minus ten plus eight, which
+
+71
+00:06:36,981 --> 00:06:37,842
+is also zero.
+
+72
+00:06:42,214 --> 00:06:47,677
+One more example, the three by three system from Lecture One, now starting from the
+
+73
+00:06:47,727 --> 00:06:53,057
+origin, where Newton would be risky. At zero, F equals minus one point five, zero
+
+74
+00:06:53,107 --> 00:06:56,046
+point two five, and ten point four seven two.
+
+75
+00:06:56,096 --> 00:06:59,234
+So g equals one hundred eleven point nine seven.
+
+76
+00:06:59,284 --> 00:07:04,482
+The Jacobian is diagonal there, and the gradient two J transpose F equals minus
+
+77
+00:07:04,532 --> 00:07:09,330
+nine, minus eight point one, and four hundred nineteen point three eight.
+
+78
+00:07:11,462 --> 00:07:17,587
+The line search gives alpha zero equal to zero point five two three, and in a single
+
+79
+00:07:17,637 --> 00:07:22,512
+step g falls from one hundred twelve to only two point three three.
+
+80
+00:07:22,562 --> 00:07:28,686
+The new point is zero point zero one one, zero point zero one, minus zero point five
+
+81
+00:07:28,736 --> 00:07:34,125
+two three. Already the third component is very close to minus pi over six.
+
+82
+00:07:36,146 --> 00:07:40,217
+In the second iteration something interesting happens.
+
+83
+00:07:40,267 --> 00:07:46,627
+Alpha three must be halved twice, to zero point two five, and then h three comes out
+
+84
+00:07:46,677 --> 00:07:52,960
+negative, minus nine point three eight. The parabola opens downward, so its turning
+
+85
+00:07:53,010 --> 00:07:58,989
+point is a maximum, not a minimum. We reject alpha zero and take alpha equal to
+
+86
+00:07:59,039 --> 00:08:05,399
+alpha three. After four iterations g is zero point four seven, and from there Newton
+
+87
+00:08:05,449 --> 00:08:10,588
+converges quadratically to zero point five, zero, minus pi over six.
+
+88
+00:08:15,128 --> 00:08:20,582
+Some important facts. The values of g never increase, and every limit point is a
+
+89
+00:08:20,632 --> 00:08:26,086
+stationary point of g. But convergence is only linear, and in narrow valleys the
+
+90
+00:08:26,136 --> 00:08:30,764
+method zig zags slowly. Also, a stationary point need not be a root.
+
+91
+00:08:30,814 --> 00:08:36,200
+g may have a positive local minimum. And one more practical rule: if h three is
+
+92
+00:08:36,250 --> 00:08:41,704
+negative, the parabola opens downward, so reject alpha zero and use alpha three.
+
+93
+00:08:45,679 --> 00:08:49,039
+Now let us compare all four methods of this unit.
+
+94
+00:08:49,089 --> 00:08:54,885
+Fixed point iteration is simple and needs no derivatives, but it is linear and needs
+
+95
+00:08:54,935 --> 00:08:59,061
+a contraction. Newton is quadratic, but local and expensive.
+
+96
+00:08:59,111 --> 00:09:03,585
+Broyden is superlinear, and needs the Jacobian only at the start.
+
+97
+00:09:03,635 --> 00:09:09,222
+Steepest descent is slow, but global, so it is best for finding a starting point.
+
+98
+00:09:11,301 --> 00:09:14,334
+Here is a small question. Pause and think.
+
+99
+00:09:14,384 --> 00:09:20,352
+A system has five hundred unknowns, the Jacobian is very expensive, and you have a
+
+100
+00:09:20,402 --> 00:09:23,876
+good starting guess. Which method do you choose?
+
+101
+00:09:26,426 --> 00:09:28,431
+Broyden's method. Very good.
+
+102
+00:09:32,128 --> 00:09:35,529
+Let me close the unit with the formula sheet.
+
+103
+00:09:35,579 --> 00:09:41,818
+Please copy it carefully. Fixed point: iterate G, with the derivative bound K over
+
+104
+00:09:41,868 --> 00:09:48,107
+n. Newton: solve J y equals minus F. Broyden: the Sherman Morrison inverse update.
+
+105
+00:09:48,157 --> 00:09:54,013
+Steepest descent: gradient two J transpose F, with the quadratic line search.
+
+106
+00:09:56,043 --> 00:10:01,451
+For homework, carry out the second steepest descent iteration of today's problem,
+
+107
+00:10:01,501 --> 00:10:07,111
+and check that you get zero point two one three zero, zero point nine nine nine one.
+
+108
+00:10:07,161 --> 00:10:09,941
+My dear students, this completes Unit Two.
+
+109
+00:10:09,991 --> 00:10:14,725
+Practise the problems, check every Jacobian, and you will do very well.
+
+110
+00:10:14,775 --> 00:10:16,545
+Thank you, and Allah Hafez.

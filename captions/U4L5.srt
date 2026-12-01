@@ -1,0 +1,431 @@
+1
+00:00:02,000 --> 00:00:06,009
+Assalamu alaikum, my dear students. Welcome to Lecture Five.
+
+2
+00:00:06,059 --> 00:00:09,392
+Today we learn the most elegant idea of this unit.
+
+3
+00:00:09,442 --> 00:00:15,007
+Nature is lazy: a hanging string, a loaded beam, a soap film, each settles into the
+
+4
+00:00:15,057 --> 00:00:20,419
+shape of minimum energy. The Rayleigh Ritz method turns a boundary value problem
+
+5
+00:00:20,469 --> 00:00:25,764
+into an energy minimisation problem. It is the foundation of the finite element
+
+6
+00:00:25,814 --> 00:00:28,876
+method, used everywhere in modern engineering.
+
+7
+00:00:31,514 --> 00:00:37,372
+By the end of this class you will be able to state the variational principle, derive
+
+8
+00:00:37,422 --> 00:00:43,139
+the Ritz system A c equals b, build the matrix for piecewise linear hat functions,
+
+9
+00:00:43,189 --> 00:00:46,022
+and solve an examination problem by hand.
+
+10
+00:00:50,213 --> 00:00:56,623
+We consider the boundary value problem in self adjoint form: minus the derivative of
+
+11
+00:00:56,673 --> 00:01:02,700
+p times y prime, plus q y, equals f, on zero to one, with zero boundary values.
+
+12
+00:01:02,750 --> 00:01:08,853
+Think of a taut string with tension p, resting on an elastic bed of stiffness q,
+
+13
+00:01:08,903 --> 00:01:10,007
+under a load f.
+
+14
+00:01:12,537 --> 00:01:17,510
+We assume p is at least some positive delta, and q is non negative.
+
+15
+00:01:17,560 --> 00:01:21,708
+Then the energy of any shape u is this integral, I of u.
+
+16
+00:01:21,758 --> 00:01:27,705
+The first term is the stretching energy, the second is the energy of the elastic
+
+17
+00:01:27,755 --> 00:01:31,228
+bed, and the last is the work done by the load.
+
+18
+00:01:35,575 --> 00:01:41,693
+Here is the theorem. y solves the boundary value problem if, and only if, y is the
+
+19
+00:01:41,743 --> 00:01:46,583
+unique function with zero end values that minimises the energy I.
+
+20
+00:01:46,633 --> 00:01:52,676
+Solving the differential equation, and minimising the energy, are the same thing.
+
+21
+00:01:55,126 --> 00:02:02,056
+Why? Perturb y by a small amount, epsilon times eta, where eta is zero at both ends.
+
+22
+00:02:02,106 --> 00:02:05,297
+Expand the energy in powers of epsilon.
+
+23
+00:02:07,680 --> 00:02:13,737
+Integrate the first term by parts. The boundary terms vanish because eta is zero at
+
+24
+00:02:13,787 --> 00:02:19,329
+the ends. So the first variation becomes the integral of the residual of the
+
+25
+00:02:19,379 --> 00:02:25,509
+differential equation times eta. It vanishes for every eta exactly when y solves the
+
+26
+00:02:25,559 --> 00:02:31,175
+equation. And the epsilon squared term is positive, so it is truly a minimum.
+
+27
+00:02:35,570 --> 00:02:41,774
+Now the numerical idea. Instead of searching among all functions, search only among
+
+28
+00:02:41,824 --> 00:02:47,727
+combinations of a few basis functions phi one to phi n, each zero at both ends.
+
+29
+00:02:47,777 --> 00:02:52,927
+Then the energy becomes a quadratic function of the coefficients c i.
+
+30
+00:02:55,377 --> 00:03:01,258
+To minimise, set every partial derivative with respect to c i equal to zero.
+
+31
+00:03:01,308 --> 00:03:07,658
+We get a linear system, A c equals b. A is symmetric and positive definite, so the
+
+32
+00:03:07,708 --> 00:03:10,467
+system always has a unique solution.
+
+33
+00:03:14,673 --> 00:03:17,613
+There is a second way to see the same system.
+
+34
+00:03:17,663 --> 00:03:23,127
+Multiply the differential equation by any test function v that is zero at the ends,
+
+35
+00:03:23,177 --> 00:03:27,378
+integrate, and integrate by parts. This is called the weak form.
+
+36
+00:03:27,428 --> 00:03:32,892
+If we use the basis functions themselves as test functions, we get exactly the same
+
+37
+00:03:32,942 --> 00:03:38,472
+equations A c equals b. This is the Galerkin method, and it works even when there is
+
+38
+00:03:38,522 --> 00:03:39,934
+no energy to minimise.
+
+39
+00:03:44,316 --> 00:03:49,575
+The simplest useful basis is the piecewise linear hat function.
+
+40
+00:03:49,625 --> 00:03:56,316
+phi i rises linearly from zero at x i minus one to one at x i, and falls back to
+
+41
+00:03:56,366 --> 00:04:00,444
+zero at x i plus one. It is zero everywhere else.
+
+42
+00:04:00,494 --> 00:04:05,837
+So c i is simply the value of the approximation at the node x i.
+
+43
+00:04:08,390 --> 00:04:14,276
+Since two hats overlap only when they are neighbours, A is tridiagonal, and once
+
+44
+00:04:14,326 --> 00:04:19,990
+again the Thomas algorithm solves it. For uniform h and constant p and q, the
+
+45
+00:04:20,040 --> 00:04:21,845
+integrals are elementary.
+
+46
+00:04:26,451 --> 00:04:32,340
+Let us derive these integrals ourselves, so that you never need to memorise them.
+
+47
+00:04:32,390 --> 00:04:37,253
+On the left half of its support, phi i rises with slope one over h.
+
+48
+00:04:37,303 --> 00:04:41,358
+On the right half, it falls with slope minus one over h.
+
+49
+00:04:41,408 --> 00:04:47,151
+So phi i prime squared equals one over h squared, over a total length of two h.
+
+50
+00:04:47,201 --> 00:04:48,764
+That gives two over h.
+
+51
+00:04:51,357 --> 00:04:57,891
+Neighbours overlap on one interval of length h, where one rises and the other falls.
+
+52
+00:04:57,941 --> 00:05:04,240
+The product of their slopes is minus one over h squared, so the integral is minus
+
+53
+00:05:04,290 --> 00:05:05,102
+one over h.
+
+54
+00:05:07,559 --> 00:05:13,677
+For the product phi i phi i plus one, substitute s equals x minus x i over h,
+
+55
+00:05:13,727 --> 00:05:19,284
+running from zero to one. One function is one minus s, the other is s.
+
+56
+00:05:19,334 --> 00:05:24,731
+The integral of s times one minus s, from zero to one, is one sixth.
+
+57
+00:05:24,781 --> 00:05:31,140
+Multiply by h, and we get h over six. In the same way, phi i squared gives two h
+
+58
+00:05:31,190 --> 00:05:32,021
+over three.
+
+59
+00:05:34,641 --> 00:05:41,409
+And one more useful trick. If f is linear on the support of a hat, the integral of f
+
+60
+00:05:41,459 --> 00:05:48,226
+times phi i is simply h times f at x i, because the hat is symmetric and has area h.
+
+61
+00:05:48,276 --> 00:05:52,690
+We will use this in the exam problem with f equal to x.
+
+62
+00:05:57,379 --> 00:06:04,506
+Now an examination problem. Minus y double prime plus y equals x, with zero boundary
+
+63
+00:06:04,556 --> 00:06:09,803
+values, using hat functions with h equals zero point two five.
+
+64
+00:06:09,853 --> 00:06:14,161
+The exact solution is x minus sinh x over sinh one.
+
+65
+00:06:16,632 --> 00:06:22,866
+Here p is one and q is one. The diagonal entry is two over zero point two five, plus
+
+66
+00:06:22,916 --> 00:06:28,851
+two times zero point two five over three: eight point one six six six six seven.
+
+67
+00:06:28,901 --> 00:06:35,061
+The off diagonal entry is minus four plus zero point two five over six: minus three
+
+68
+00:06:35,111 --> 00:06:38,053
+point nine five eight three three three.
+
+69
+00:06:40,578 --> 00:06:47,368
+For the right side, each hat has area h and is symmetric about x i, so the integral
+
+70
+00:06:47,418 --> 00:06:53,960
+of x times phi i is simply h times x i. That gives zero point zero six two five,
+
+71
+00:06:54,010 --> 00:06:58,987
+zero point one two five, and zero point one eight seven five.
+
+72
+00:07:03,480 --> 00:07:09,330
+The forward sweep. l one is eight point one six six seven, u one is minus zero point
+
+73
+00:07:09,380 --> 00:07:14,809
+four eight four seven, and z one is zero point zero zero seven six five three.
+
+74
+00:07:14,859 --> 00:07:20,429
+l two is six point two four eight one, u two is minus zero point six three three
+
+75
+00:07:20,479 --> 00:07:24,644
+five, and z two is zero point zero two four eight five five.
+
+76
+00:07:24,694 --> 00:07:30,404
+l three is five point six five nine zero, and z three is zero point zero five zero
+
+77
+00:07:30,454 --> 00:07:31,388
+five one nine.
+
+78
+00:07:34,039 --> 00:07:39,997
+Back substitution. c three is zero point zero five zero five one nine.
+
+79
+00:07:40,047 --> 00:07:46,777
+c two is zero point zero five six eight five nine, and c one is zero point zero
+
+80
+00:07:46,827 --> 00:07:48,751
+three five two one two.
+
+81
+00:07:52,993 --> 00:07:58,944
+Since c i is the value at the node, we compare directly with the exact solution.
+
+82
+00:07:58,994 --> 00:08:05,171
+The errors are about two times ten to the minus four, of order h squared, just like
+
+83
+00:08:05,221 --> 00:08:06,596
+finite differences.
+
+84
+00:08:09,046 --> 00:08:15,041
+One more example from the notes. Minus y double prime plus pi squared y equals two
+
+85
+00:08:15,091 --> 00:08:18,801
+pi squared sine pi x, with h equals zero point one.
+
+86
+00:08:18,851 --> 00:08:24,921
+The exact solution is sine pi x. The matrix entries are twenty point six five eight
+
+87
+00:08:24,971 --> 00:08:28,091
+and minus nine point eight three five five.
+
+88
+00:08:28,141 --> 00:08:33,768
+The largest error, at the centre, is about four times ten to the minus three.
+
+89
+00:08:38,654 --> 00:08:43,749
+Let me stress why the symmetric positive definite property is so valuable.
+
+90
+00:08:43,799 --> 00:08:47,225
+First, the system always has exactly one solution.
+
+91
+00:08:47,275 --> 00:08:52,162
+Second, no pivoting is ever needed, so the Thomas algorithm or Cholesky
+
+92
+00:08:52,212 --> 00:08:57,863
+factorisation is perfectly stable. And third, the energy of the Ritz approximation
+
+93
+00:08:57,913 --> 00:09:03,494
+is never below the true minimum energy, so refining the mesh can only improve the
+
+94
+00:09:03,544 --> 00:09:06,971
+answer. Finite differences give no such guarantee.
+
+95
+00:09:11,645 --> 00:09:17,927
+A question for you. Pause and think. Why is the Rayleigh Ritz matrix tridiagonal for
+
+96
+00:09:17,977 --> 00:09:18,983
+hat functions?
+
+97
+00:09:21,533 --> 00:09:27,363
+Because phi i and phi j overlap only when i and j are neighbours, so all other
+
+98
+00:09:27,413 --> 00:09:29,624
+integrals are zero. Very good.
+
+99
+00:09:32,075 --> 00:09:38,201
+To summarise. A self adjoint boundary value problem is equivalent to minimising an
+
+100
+00:09:38,251 --> 00:09:44,527
+energy. Restricting to a combination of basis functions gives the symmetric positive
+
+101
+00:09:44,577 --> 00:09:50,854
+definite system A c equals b. With hat functions, A is tridiagonal, c i is the nodal
+
+102
+00:09:50,904 --> 00:09:54,092
+value, and the error is of order h squared.
+
+103
+00:09:56,618 --> 00:10:02,069
+For homework, repeat the exam problem with h equals zero point two, and compare the
+
+104
+00:10:02,119 --> 00:10:06,575
+error at x equals zero point four with the finite difference method.
+
+105
+00:10:06,625 --> 00:10:11,876
+In the next and final lecture of this unit, we use smooth cubic splines to reach
+
+106
+00:10:11,926 --> 00:10:15,455
+fourth order accuracy, and we compare all the methods.
+
+107
+00:10:15,505 --> 00:10:18,768
+My dear students, I wish you strength and success.
+
+108
+00:10:18,818 --> 00:10:20,557
+Thank you, and Allah Hafez.

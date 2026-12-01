@@ -1,0 +1,435 @@
+1
+00:00:02,000 --> 00:00:06,360
+Assalamu alaikum, my dear students. Welcome to Lecture Six.
+
+2
+00:00:06,410 --> 00:00:12,563
+RK4 is excellent, but it throws away everything it learned at earlier steps, and it
+
+3
+00:00:12,613 --> 00:00:18,468
+needs four evaluations of f every step. Today we learn multistep methods, which
+
+4
+00:00:18,518 --> 00:00:22,952
+remember the past and need only one new evaluation per step.
+
+5
+00:00:24,977 --> 00:00:30,551
+By the end of this class you will be able to derive the Adams Bashforth formulas,
+
+6
+00:00:30,601 --> 00:00:36,036
+explain the difference between explicit and implicit methods, and carry out the
+
+7
+00:00:36,086 --> 00:00:39,785
+Adams fourth order predictor corrector method by hand.
+
+8
+00:00:43,474 --> 00:00:49,750
+An m step method uses the m most recent values, w i, w i minus one, and so on,
+
+9
+00:00:49,800 --> 00:00:56,481
+together with their slopes. If the coefficient b m is zero, the method is explicit,
+
+10
+00:00:56,531 --> 00:01:03,212
+or open. If b m is not zero, the new value appears on both sides, and the method is
+
+11
+00:01:03,262 --> 00:01:04,834
+implicit, or closed.
+
+12
+00:01:06,877 --> 00:01:10,862
+The big advantage: the old slopes are already computed.
+
+13
+00:01:10,912 --> 00:01:14,384
+So each step needs only one new evaluation of f.
+
+14
+00:01:14,434 --> 00:01:19,960
+For an expensive f, such as a large weather model, this saves a lot of time.
+
+15
+00:01:20,010 --> 00:01:24,215
+The disadvantage: a multistep method is not self starting.
+
+16
+00:01:24,265 --> 00:01:28,763
+We need the first few values from another method, usually RK4.
+
+17
+00:01:32,754 --> 00:01:38,449
+Here is the derivation. Integrate the equation from t i to t i plus one.
+
+18
+00:01:38,499 --> 00:01:44,832
+Now replace f by the polynomial P that interpolates the known slopes at t i, t i
+
+19
+00:01:44,882 --> 00:01:51,374
+minus one, back to t i plus one minus m. You remember Newton's backward difference
+
+20
+00:01:51,424 --> 00:01:54,246
+formula from Numerical Analysis One.
+
+21
+00:01:56,286 --> 00:02:02,481
+Substitute t equals t i plus s h. The integral becomes h times f i plus one half the
+
+22
+00:02:02,531 --> 00:02:08,578
+first backward difference, plus five twelfths of the second, plus three eighths of
+
+23
+00:02:08,628 --> 00:02:14,674
+the third, and so on. These numbers come from simple integrals of polynomials in s
+
+24
+00:02:14,724 --> 00:02:15,938
+from zero to one.
+
+25
+00:02:19,711 --> 00:02:25,270
+Keep two terms, and we get the two step Adams Bashforth method.
+
+26
+00:02:25,320 --> 00:02:30,345
+The first backward difference is f i minus f i minus one.
+
+27
+00:02:30,395 --> 00:02:37,467
+So w i plus one equals w i plus h over two, times three f i minus f i minus one.
+
+28
+00:02:39,445 --> 00:02:43,439
+Keep four terms and expand all the backward differences.
+
+29
+00:02:43,489 --> 00:02:49,434
+Collect the coefficient of each f. For f i: one plus a half plus five twelfths plus
+
+30
+00:02:49,484 --> 00:02:53,189
+three eighths, which is fifty five over twenty four.
+
+31
+00:02:53,239 --> 00:02:57,017
+For f i minus one: minus fifty nine over twenty four.
+
+32
+00:02:57,067 --> 00:03:01,784
+Then thirty seven, and minus nine. This is the famous AB4 formula.
+
+33
+00:03:03,872 --> 00:03:09,848
+A quick check you can always do in the examination: the coefficients must add up to
+
+34
+00:03:09,898 --> 00:03:15,657
+the denominator. Fifty five minus fifty nine plus thirty seven minus nine equals
+
+35
+00:03:15,707 --> 00:03:17,181
+twenty four. Correct.
+
+36
+00:03:20,893 --> 00:03:24,533
+Let us practise with three terms, which gives AB3.
+
+37
+00:03:24,583 --> 00:03:30,438
+Collect the coefficient of f i: one, plus one half, plus five twelfths, which is
+
+38
+00:03:30,488 --> 00:03:36,417
+twenty three over twelve. For f i minus one: minus one half, minus two times five
+
+39
+00:03:36,467 --> 00:03:39,738
+twelfths, which is minus sixteen over twelve.
+
+40
+00:03:39,788 --> 00:03:42,543
+For f i minus two: plus five twelfths.
+
+41
+00:03:44,638 --> 00:03:50,761
+And the check: twenty three minus sixteen plus five equals twelve, the denominator.
+
+42
+00:03:50,811 --> 00:03:55,521
+In the examination, this one line check can save you many marks.
+
+43
+00:03:59,541 --> 00:04:05,467
+If we also interpolate at the new point t i plus one, we get the implicit Adams
+
+44
+00:04:05,517 --> 00:04:08,796
+Moulton methods. The most useful one is AM3.
+
+45
+00:04:08,846 --> 00:04:12,729
+Notice the new slope f i plus one on the right side.
+
+46
+00:04:12,779 --> 00:04:18,251
+Implicit methods have smaller error constants, and much better stability.
+
+47
+00:04:20,278 --> 00:04:24,982
+Compare the error constants of the two fourth order methods.
+
+48
+00:04:25,032 --> 00:04:29,420
+AB4 has two hundred fifty one over seven hundred twenty.
+
+49
+00:04:29,470 --> 00:04:35,600
+AM3 has only nineteen over seven hundred twenty, about thirteen times smaller.
+
+50
+00:04:39,752 --> 00:04:45,300
+But how do we use an implicit formula, when the unknown is on both sides?
+
+51
+00:04:45,350 --> 00:04:51,282
+The practical answer is the predictor corrector idea, which you already met in
+
+52
+00:04:51,332 --> 00:04:54,810
+Modified Euler. Predict with the explicit AB4.
+
+53
+00:04:54,860 --> 00:05:00,101
+Then correct with AM3, using the predicted value inside f i plus one.
+
+54
+00:05:02,131 --> 00:05:06,412
+This costs two evaluations per step. And there is a free bonus.
+
+55
+00:05:06,462 --> 00:05:11,774
+Since both formulas are fourth order, the difference between the predicted and
+
+56
+00:05:11,824 --> 00:05:15,486
+corrected values gives an estimate of the local error.
+
+57
+00:05:15,536 --> 00:05:21,054
+This is Milne's device, and it can be used to adjust the step size automatically.
+
+58
+00:05:25,109 --> 00:05:30,136
+Let us apply this to our model problem with h equals zero point two.
+
+59
+00:05:30,186 --> 00:05:36,334
+First, the starting values from RK4, which we computed in Lecture Three: zero point
+
+60
+00:05:36,384 --> 00:05:42,382
+five, zero point eight two nine two nine three three, one point two one four zero
+
+61
+00:05:42,432 --> 00:05:46,638
+seven six two, and one point six four eight nine two two.
+
+62
+00:05:48,662 --> 00:05:52,890
+Now the slopes, f equals w minus t squared plus one.
+
+63
+00:05:52,940 --> 00:05:59,720
+f zero is one point five. f one is one point seven eight nine two nine three three.
+
+64
+00:05:59,770 --> 00:06:04,081
+f two is two point zero five four zero seven six two.
+
+65
+00:06:04,131 --> 00:06:08,525
+And f three is two point two eight eight nine two two.
+
+66
+00:06:12,529 --> 00:06:15,891
+Predict w four at t equals zero point eight.
+
+67
+00:06:15,941 --> 00:06:22,171
+Fifty five f three, minus fifty nine f two, plus thirty seven f one, minus nine f
+
+68
+00:06:22,221 --> 00:06:26,823
+zero, gives fifty seven point four zero four zero six seven.
+
+69
+00:06:26,873 --> 00:06:33,181
+Times zero point two over twenty four, plus w three, gives two point one two seven
+
+70
+00:06:33,231 --> 00:06:34,655
+two eight nine two.
+
+71
+00:06:36,765 --> 00:06:42,707
+Now correct. The new slope at the predicted value is two point four eight seven two
+
+72
+00:06:42,757 --> 00:06:48,699
+eight nine two. Then nine times that, plus nineteen f three, minus five f two, plus
+
+73
+00:06:48,749 --> 00:06:53,319
+f one, gives fifty seven point three nine four zero three three.
+
+74
+00:06:53,369 --> 00:06:58,301
+So the corrected w four is two point one two seven two zero five six.
+
+75
+00:07:00,317 --> 00:07:04,878
+The exact value is two point one two seven two two nine five.
+
+76
+00:07:04,928 --> 00:07:09,035
+The predictor error is six times ten to the minus five.
+
+77
+00:07:09,085 --> 00:07:14,402
+The corrector error is only two point four times ten to the minus five.
+
+78
+00:07:14,452 --> 00:07:17,577
+The correction more than halves the error.
+
+79
+00:07:21,416 --> 00:07:24,952
+Continuing to t equals two, look at this table.
+
+80
+00:07:25,002 --> 00:07:29,911
+AB4 alone ends with an error of two times ten to the minus three.
+
+81
+00:07:29,961 --> 00:07:34,947
+The predictor corrector ends with one times ten to the minus four.
+
+82
+00:07:34,997 --> 00:07:40,059
+Twenty times more accurate, for just one extra evaluation per step.
+
+83
+00:07:44,178 --> 00:07:47,440
+One more exam problem, to build your confidence.
+
+84
+00:07:47,490 --> 00:07:53,166
+y prime equals one plus, t minus y, squared, from two to three, with y of two equal
+
+85
+00:07:53,216 --> 00:07:58,891
+to one and h equals zero point two. The exact solution is t plus one over one minus
+
+86
+00:07:58,941 --> 00:08:04,617
+t, so we take the starting values from it: one, one point three six six six six six
+
+87
+00:08:04,667 --> 00:08:10,412
+seven, one point six eight five seven one four three, and one point nine seven five.
+
+88
+00:08:12,488 --> 00:08:18,935
+The slopes are two, one point six nine four four four four four, one point five one
+
+89
+00:08:18,985 --> 00:08:24,179
+zero two zero four one, and one point three nine zero six two five.
+
+90
+00:08:26,057 --> 00:08:29,488
+Now predict w four at t equals two point eight.
+
+91
+00:08:29,538 --> 00:08:34,599
+The bracket equals thirty two point zero seven six seven seven eight.
+
+92
+00:08:34,649 --> 00:08:40,524
+Times zero point two over twenty four, plus one point nine seven five, gives two
+
+93
+00:08:40,574 --> 00:08:46,079
+point two four two three zero six five. I leave the corrector step for your
+
+94
+00:08:46,129 --> 00:08:46,745
+homework.
+
+95
+00:08:50,868 --> 00:08:56,872
+A question for you. Pause and think. Why can we not start AB4 at t equals zero?
+
+96
+00:08:59,422 --> 00:09:05,655
+Because it needs four previous slopes, f zero to f three, and at the start we have
+
+97
+00:09:05,705 --> 00:09:09,487
+only one. So we use RK4 for the first three steps.
+
+98
+00:09:09,537 --> 00:09:10,253
+Very good.
+
+99
+00:09:12,206 --> 00:09:18,001
+To summarise. Multistep methods integrate an interpolating polynomial through old
+
+100
+00:09:18,051 --> 00:09:24,062
+slopes. Adams Bashforth methods are explicit; Adams Moulton methods are implicit and
+
+101
+00:09:24,112 --> 00:09:30,124
+more accurate. Together, as predictor and corrector, they give fourth order accuracy
+
+102
+00:09:30,174 --> 00:09:34,958
+with only two evaluations per step, and an error estimate for free.
+
+103
+00:09:36,975 --> 00:09:43,337
+For homework, use the AB4 AM3 predictor corrector with h equals zero point two on y
+
+104
+00:09:43,387 --> 00:09:49,827
+prime equals one plus, t minus y, squared, from two to three, with y of two equal to
+
+105
+00:09:49,877 --> 00:09:55,930
+one. Take starting values from the exact solution, t plus one over one minus t.
+
+106
+00:09:55,980 --> 00:10:02,419
+You should get w at two point eight equal to two point two four four seven zero four
+
+107
+00:10:02,469 --> 00:10:08,754
+one. In the next and final lecture of this unit, we study stability and stiffness.
+
+108
+00:10:08,804 --> 00:10:12,385
+My dear students, I wish you success and peace.
+
+109
+00:10:12,435 --> 00:10:14,471
+Thank you, and Allah Hafez.

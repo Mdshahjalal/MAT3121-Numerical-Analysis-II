@@ -1,0 +1,479 @@
+1
+00:00:02,000 --> 00:00:05,589
+Assalamu alaikum, my dear students. Welcome back.
+
+2
+00:00:05,639 --> 00:00:11,827
+This is Lecture Two of Unit One. Last time we learned that an iteration x equals T x
+
+3
+00:00:11,877 --> 00:00:17,174
+plus c converges exactly when the spectral radius of T is less than one.
+
+4
+00:00:17,224 --> 00:00:23,190
+Today we build our first real iterative method, the Jacobi method, and we solve a
+
+5
+00:00:23,240 --> 00:00:25,269
+four by four system by hand.
+
+6
+00:00:26,966 --> 00:00:32,739
+By the end of this class you will be able to derive the Jacobi method in two ways,
+
+7
+00:00:32,789 --> 00:00:36,786
+carry out its iterations neatly, and decide when to stop.
+
+8
+00:00:40,181 --> 00:00:47,747
+Take the i-th equation of the system. Assume the diagonal entry a i i is not zero.
+
+9
+00:00:49,147 --> 00:00:54,707
+Keep the diagonal term on the left, and move everything else to the right.
+
+10
+00:00:54,757 --> 00:01:00,242
+Then divide by a i i. We have solved equation i for its own unknown, x i.
+
+11
+00:01:01,718 --> 00:01:07,966
+Now the idea of Jacobi. On the right, use the old values from step k minus one.
+
+12
+00:01:08,016 --> 00:01:11,553
+On the left, compute the new value at step k.
+
+13
+00:01:11,603 --> 00:01:15,141
+Every new component uses only old components.
+
+14
+00:01:16,700 --> 00:01:22,616
+Since the new components do not depend on each other, all n of them can be computed
+
+15
+00:01:22,666 --> 00:01:25,995
+at the same time. Jacobi is perfectly parallel.
+
+16
+00:01:26,045 --> 00:01:31,098
+That makes it popular on modern multicore computers and graphics cards.
+
+17
+00:01:34,549 --> 00:01:40,363
+Now the same method in matrix language. Split A into three parts: the diagonal D,
+
+18
+00:01:40,413 --> 00:01:45,358
+minus the strictly lower part L, and minus the strictly upper part U.
+
+19
+00:01:45,408 --> 00:01:50,354
+Please note the minus signs. They are the convention of our textbook.
+
+20
+00:01:51,899 --> 00:01:57,379
+Then A x equals b becomes D minus L minus U times x equals b.
+
+21
+00:01:57,429 --> 00:02:01,550
+Keep D x on the left and move the rest across.
+
+22
+00:02:03,041 --> 00:02:07,085
+This is exactly the form x equals T x plus c.
+
+23
+00:02:07,135 --> 00:02:12,180
+The Jacobi iteration matrix is D inverse times L plus U.
+
+24
+00:02:13,671 --> 00:02:20,534
+Look at its entries. Off the diagonal, the entry i j is minus a i j over a i i.
+
+25
+00:02:20,584 --> 00:02:27,272
+On the diagonal, zero. Row i of this matrix is exactly the component formula.
+
+26
+00:02:30,830 --> 00:02:36,982
+Here is the algorithm. Inputs: the matrix, the right side, a starting vector X O, a
+
+27
+00:02:37,032 --> 00:02:40,418
+tolerance, and a maximum number of iterations.
+
+28
+00:02:40,468 --> 00:02:46,470
+In each sweep compute every component from the old vector, test, and copy the new
+
+29
+00:02:46,520 --> 00:02:48,263
+vector into the old one.
+
+30
+00:02:49,887 --> 00:02:54,097
+When do we stop? Three common tests. The absolute change.
+
+31
+00:02:54,147 --> 00:03:00,299
+The relative change, which is preferred, because it does not depend on the units of
+
+32
+00:03:00,349 --> 00:03:02,765
+x. And the residual, b minus A x.
+
+33
+00:03:04,314 --> 00:03:07,989
+And always set a maximum number of iterations.
+
+34
+00:03:08,039 --> 00:03:11,714
+A method that diverges should not run forever.
+
+35
+00:03:15,297 --> 00:03:21,433
+Now our worked example. Solve this system by the Jacobi method, starting from the
+
+36
+00:03:21,483 --> 00:03:27,543
+zero vector. The exact solution is one, two, minus one, one, so we can watch the
+
+37
+00:03:27,593 --> 00:03:28,001
+error.
+
+38
+00:03:29,554 --> 00:03:33,688
+First, a quick look at the diagonal. Ten against three.
+
+39
+00:03:33,738 --> 00:03:38,101
+Eleven against five. Ten against four. Eight against four.
+
+40
+00:03:38,151 --> 00:03:41,677
+Every diagonal entry beats the rest of its row.
+
+41
+00:03:41,727 --> 00:03:45,937
+The matrix is strictly diagonally dominant, a good sign.
+
+42
+00:03:49,451 --> 00:03:53,050
+Solve each equation for its diagonal unknown.
+
+43
+00:03:53,100 --> 00:03:57,915
+Equation one divided by ten. Equation two divided by eleven.
+
+44
+00:03:57,965 --> 00:04:04,483
+And so on. Watch the signs carefully: every term changes sign when it crosses the
+
+45
+00:04:04,533 --> 00:04:05,456
+equals sign.
+
+46
+00:04:07,100 --> 00:04:13,565
+The coefficients form the matrix T j. Its absolute row sums are zero point three,
+
+47
+00:04:13,615 --> 00:04:18,312
+zero point four five, zero point four, and zero point five.
+
+48
+00:04:18,362 --> 00:04:22,736
+So the infinity norm of T j is one half, less than one.
+
+49
+00:04:22,786 --> 00:04:27,160
+By last lecture's theorem, the iteration must converge.
+
+50
+00:04:30,912 --> 00:04:35,043
+Iteration one, from zero. Only the constants survive.
+
+51
+00:04:35,093 --> 00:04:41,196
+Three fifths, twenty five over eleven, minus eleven over ten, and fifteen over
+
+52
+00:04:41,246 --> 00:04:41,669
+eight.
+
+53
+00:04:43,227 --> 00:04:49,750
+Iteration two. Substitute the vector from iteration one into every right hand side.
+
+54
+00:04:49,800 --> 00:04:56,324
+For x one: one tenth of two point two seven two seven, minus one fifth of minus one
+
+55
+00:04:56,374 --> 00:05:02,026
+point one, plus zero point six. That is one point zero four seven three.
+
+56
+00:05:03,585 --> 00:05:09,890
+For x two: zero point six over eleven, plus minus one point one over eleven, minus
+
+57
+00:05:09,940 --> 00:05:16,244
+three elevenths of one point eight seven five, plus two point two seven two seven.
+
+58
+00:05:16,294 --> 00:05:18,569
+One point seven one five nine.
+
+59
+00:05:20,124 --> 00:05:26,111
+x three: minus zero point one two, plus zero point two two seven, plus zero point
+
+60
+00:05:26,161 --> 00:05:29,241
+one eight seven five, minus one point one.
+
+61
+00:05:29,291 --> 00:05:35,353
+Minus zero point eight zero five two. And x four: minus zero point eight five two,
+
+62
+00:05:35,403 --> 00:05:40,644
+minus zero point one three seven five, plus one point eight seven five.
+
+63
+00:05:40,694 --> 00:05:43,029
+Zero point eight eight five two.
+
+64
+00:05:46,628 --> 00:05:50,026
+Continuing in the same way, we obtain this table.
+
+65
+00:05:50,076 --> 00:05:54,601
+The second last column is the relative change, our stopping test.
+
+66
+00:05:54,651 --> 00:05:59,386
+The last column is the true error, which in practice we do not know.
+
+67
+00:06:00,927 --> 00:06:06,760
+Notice how the components swing above and below the exact values, like the cosine
+
+68
+00:06:06,810 --> 00:06:12,715
+iteration in our last lecture. With tolerance ten to the minus three, the relative
+
+69
+00:06:12,765 --> 00:06:18,744
+change first drops below the tolerance at k equals nine: eight point nine times ten
+
+70
+00:06:18,794 --> 00:06:20,051
+to the minus four.
+
+71
+00:06:21,669 --> 00:06:27,242
+In practice we never know the true error, so let us also check the residual of the
+
+72
+00:06:27,292 --> 00:06:31,014
+tenth iterate. Multiply A by x ten and subtract from b.
+
+73
+00:06:31,064 --> 00:06:36,226
+The largest component is only three point five times ten to the minus three,
+
+74
+00:06:36,276 --> 00:06:39,998
+compared with right hand sides as large as twenty five.
+
+75
+00:06:40,048 --> 00:06:45,622
+A small residual confirms that we have solved the system, not just stopped moving.
+
+76
+00:06:49,476 --> 00:06:53,494
+Can we predict the number of iterations before we start?
+
+77
+00:06:53,544 --> 00:06:57,271
+Yes. Last lecture's error equation gives this bound.
+
+78
+00:06:57,321 --> 00:07:03,300
+Here the norm of T is one half, and the first step had size two point two seven two
+
+79
+00:07:03,350 --> 00:07:03,736
+seven.
+
+80
+00:07:05,354 --> 00:07:11,789
+At k equals twelve the bound is one point one one times ten to the minus three, just
+
+81
+00:07:11,839 --> 00:07:17,888
+too big. At k equals thirteen it is five point five five times ten to the minus
+
+82
+00:07:17,938 --> 00:07:22,366
+four. So the bound promises success by iteration thirteen.
+
+83
+00:07:23,920 --> 00:07:29,717
+But the table shows the true error falls below ten to the minus three already at
+
+84
+00:07:29,767 --> 00:07:33,444
+iteration nine. The bound is safe, but pessimistic.
+
+85
+00:07:33,494 --> 00:07:39,436
+The true speed is governed by the spectral radius, zero point four two six, not by
+
+86
+00:07:39,486 --> 00:07:41,336
+the norm, zero point five.
+
+87
+00:07:44,923 --> 00:07:48,568
+Now a warning that every student meets once.
+
+88
+00:07:48,618 --> 00:07:55,453
+Solve x plus five y equals seven, and four x minus y equals two, by Jacobi, in the
+
+89
+00:07:55,503 --> 00:07:56,460
+order given.
+
+90
+00:07:58,028 --> 00:08:03,544
+In this order, x equals seven minus five y, and y equals four x minus two.
+
+91
+00:08:03,594 --> 00:08:09,788
+The iterates are seven and minus two, then seventeen and twenty six, then minus one
+
+92
+00:08:09,838 --> 00:08:13,172
+hundred twenty three and sixty six. Disaster.
+
+93
+00:08:13,222 --> 00:08:18,062
+The spectral radius is the root of twenty, four point four seven.
+
+94
+00:08:19,687 --> 00:08:25,014
+Now simply swap the equations, so that the big coefficients sit on the diagonal.
+
+95
+00:08:25,064 --> 00:08:29,583
+x equals two plus y over four, and y equals seven minus x over five.
+
+96
+00:08:29,633 --> 00:08:35,161
+The iterates are zero point five and one point four, then zero point eight five and
+
+97
+00:08:35,211 --> 00:08:39,000
+one point three, then zero point eight two five and one point two three.
+
+98
+00:08:40,050 --> 00:08:45,443
+They settle quickly. The spectral radius is now the root of zero point zero five,
+
+99
+00:08:45,493 --> 00:08:47,056
+zero point two two four.
+
+100
+00:08:48,792 --> 00:08:54,580
+So before you iterate, reorder the equations to make the matrix diagonally dominant
+
+101
+00:08:54,630 --> 00:08:55,776
+whenever you can.
+
+102
+00:08:57,246 --> 00:09:03,346
+Where is Jacobi used today? In weather and climate models, in image processing, and
+
+103
+00:09:03,396 --> 00:09:09,497
+as a smoother inside multigrid solvers. On a graphics card with thousands of cores,
+
+104
+00:09:09,547 --> 00:09:15,202
+every unknown can be updated at once, and that is exactly what Jacobi allows.
+
+105
+00:09:18,777 --> 00:09:24,856
+A question for you. Pause and think. In the Jacobi method, can we overwrite x one by
+
+106
+00:09:24,906 --> 00:09:27,556
+its new value before computing x two?
+
+107
+00:09:30,106 --> 00:09:35,163
+No. Jacobi must use only old values, so we need two vectors in memory.
+
+108
+00:09:35,213 --> 00:09:40,708
+If we overwrite, we get a different method, the subject of our next lecture.
+
+109
+00:09:42,254 --> 00:09:48,128
+To summarise. Jacobi solves each equation for its diagonal unknown, using old
+
+110
+00:09:48,178 --> 00:09:51,283
+values. Its matrix is D inverse L plus U.
+
+111
+00:09:51,333 --> 00:09:55,284
+Stop on the relative change, and cap the iterations.
+
+112
+00:09:55,334 --> 00:09:58,977
+The error bound predicts a safe number of steps.
+
+113
+00:09:59,027 --> 00:10:03,208
+And order your equations to make the diagonal dominant.
+
+114
+00:10:04,916 --> 00:10:09,023
+For homework, Practice Problem One, part c, Jacobi only.
+
+115
+00:10:09,073 --> 00:10:14,961
+Solve five x one minus x two plus x three equals ten, two x one plus eight x two
+
+116
+00:10:15,011 --> 00:10:20,900
+minus x three equals eleven, and minus x one plus x two plus four x three equals
+
+117
+00:10:20,950 --> 00:10:26,541
+three, from zero, until the relative change is below ten to the minus three.
+
+118
+00:10:26,591 --> 00:10:30,772
+You should need eight iterations and reach two, one, one.
+
+119
+00:10:30,822 --> 00:10:36,710
+Next time, the Gauss Seidel method. My dear students, I wish you good health and
+
+120
+00:10:36,760 --> 00:10:39,828
+every success. Thank you, and Allah Hafez.

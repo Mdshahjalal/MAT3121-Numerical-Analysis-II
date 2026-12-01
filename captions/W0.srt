@@ -1,0 +1,235 @@
+1
+00:00:02,000 --> 00:00:07,418
+Assalamu alaikum, my dear students. Welcome to MAT three one two one, Numerical
+
+2
+00:00:07,468 --> 00:00:11,640
+Analysis Two. I am very happy to begin this journey with you.
+
+3
+00:00:11,690 --> 00:00:17,038
+In the next five minutes I will show you what we will learn, how the course is
+
+4
+00:00:17,088 --> 00:00:19,876
+organised, and how you can succeed in it.
+
+5
+00:00:23,328 --> 00:00:26,333
+In school we solve equations with a formula.
+
+6
+00:00:26,383 --> 00:00:29,389
+But real problems do not come with formulas.
+
+7
+00:00:29,439 --> 00:00:35,153
+A weather model, the vibration of a bridge, the heat inside a computer chip, or the
+
+8
+00:00:35,203 --> 00:00:39,667
+current in a power grid: each one leads to millions of equations.
+
+9
+00:00:41,275 --> 00:00:46,980
+Some of these equations are linear, some are nonlinear, and many are differential
+
+10
+00:00:47,030 --> 00:00:52,380
+equations. Numerical analysis gives us reliable methods to approximate their
+
+11
+00:00:52,430 --> 00:00:57,851
+solutions, and, just as important, to know how accurate the approximation is.
+
+12
+00:00:59,393 --> 00:01:02,541
+In every lecture we will ask three questions.
+
+13
+00:01:02,591 --> 00:01:08,154
+Does the method converge? How fast? And is it stable when computers round every
+
+14
+00:01:08,204 --> 00:01:08,652
+number?
+
+15
+00:01:11,944 --> 00:01:18,274
+The course has five units. Unit One: iterative methods for large linear systems, and
+
+16
+00:01:18,324 --> 00:01:21,844
+the computation of eigenvalues. Seven lectures.
+
+17
+00:01:23,320 --> 00:01:29,588
+Unit Two: systems of nonlinear equations, with Newton's method and its relatives.
+
+18
+00:01:29,638 --> 00:01:30,680
+Five lectures.
+
+19
+00:01:32,158 --> 00:01:38,337
+Unit Three: initial value problems for ordinary differential equations, from Euler's
+
+20
+00:01:38,387 --> 00:01:41,600
+method to Runge Kutta and multistep methods.
+
+21
+00:01:41,650 --> 00:01:42,712
+Seven lectures.
+
+22
+00:01:44,260 --> 00:01:49,793
+Unit Four: boundary value problems, with shooting, finite differences and the
+
+23
+00:01:49,843 --> 00:01:52,330
+Rayleigh Ritz method. Six lectures.
+
+24
+00:01:53,802 --> 00:01:59,957
+And Unit Five: partial differential equations, Laplace, heat and wave equations, by
+
+25
+00:02:00,007 --> 00:02:02,424
+finite differences. Six lectures.
+
+26
+00:02:03,899 --> 00:02:09,493
+Together, thirty one lectures of about ten to twelve minutes, plus a review video at
+
+27
+00:02:09,543 --> 00:02:10,971
+the end of every unit.
+
+28
+00:02:14,188 --> 00:02:19,632
+Every video comes with written support. The unit notes follow the videos board by
+
+29
+00:02:19,682 --> 00:02:22,684
+board, with every number checked by computer.
+
+30
+00:02:22,734 --> 00:02:28,381
+Each lecture also has a short handout with the key results and the homework answers.
+
+31
+00:02:29,917 --> 00:02:35,668
+There are five computer labs in Python, with MATLAB versions of the main functions.
+
+32
+00:02:35,718 --> 00:02:41,189
+You will see the methods work, and also see them fail, which teaches even more.
+
+33
+00:02:42,659 --> 00:02:48,399
+And there are quizzes, assignments, a midterm and a final examination, each with a
+
+34
+00:02:48,449 --> 00:02:51,435
+marking scheme released after the deadline.
+
+35
+00:02:54,944 --> 00:02:58,165
+Here is my advice from many years of teaching.
+
+36
+00:02:58,215 --> 00:03:01,365
+First, watch each video once without writing.
+
+37
+00:03:01,415 --> 00:03:07,125
+Second, watch it again with the handout, and copy every board into your notebook.
+
+38
+00:03:08,667 --> 00:03:13,504
+Third, redo every worked example by hand with your calculator.
+
+39
+00:03:13,554 --> 00:03:18,075
+The examination questions follow exactly the same pattern.
+
+40
+00:03:19,553 --> 00:03:23,661
+Fourth, when I ask you to pause and think, really pause.
+
+41
+00:03:23,711 --> 00:03:25,665
+Answer before you continue.
+
+42
+00:03:28,215 --> 00:03:29,353
+Like this. Good.
+
+43
+00:03:30,827 --> 00:03:34,824
+Fifth, attempt the homework before you look at the answer.
+
+44
+00:03:34,874 --> 00:03:38,523
+And finally, run the lab code and change the numbers.
+
+45
+00:03:38,573 --> 00:03:40,686
+Curiosity is your best teacher.
+
+46
+00:03:44,065 --> 00:03:49,206
+Your grade comes from quizzes, assignments, labs, a midterm and the final
+
+47
+00:03:49,256 --> 00:03:54,753
+examination. The course guide gives the exact weights and the weekly schedule.
+
+48
+00:03:54,803 --> 00:03:56,246
+Please read it today.
+
+49
+00:03:57,789 --> 00:04:03,021
+You need Numerical Analysis One, linear algebra, and ordinary differential
+
+50
+00:04:03,071 --> 00:04:07,804
+equations. If any of these feels weak, revise it in the first week.
+
+51
+00:04:07,854 --> 00:04:13,587
+Ask your questions in the weekly consultation hour, or in the comments under each
+
+52
+00:04:13,637 --> 00:04:14,015
+video.
+
+53
+00:04:17,379 --> 00:04:23,571
+Our main textbook is Burden and Faires, Numerical Analysis, supported by Sastry, and
+
+54
+00:04:23,621 --> 00:04:29,441
+by Chapra and Canale for applications. But the notes and videos are complete in
+
+55
+00:04:29,491 --> 00:04:30,258
+themselves.
+
+56
+00:04:31,807 --> 00:04:37,207
+My dear students, numerical analysis is where mathematics meets the real world.
+
+57
+00:04:37,257 --> 00:04:41,139
+Work steadily, a little every day, and you will enjoy it.
+
+58
+00:04:41,189 --> 00:04:45,279
+Our first lecture asks a simple question: why do we iterate?
+
+59
+00:04:45,329 --> 00:04:48,659
+I will see you there. Thank you, and Allah Hafez.

@@ -1,0 +1,411 @@
+1
+00:00:02,000 --> 00:00:07,060
+Assalamu alaikum, my dear students. Welcome to the review of Unit Five, the
+
+2
+00:00:07,110 --> 00:00:12,442
+numerical solution of partial differential equations, and the last video of our
+
+3
+00:00:12,492 --> 00:00:17,824
+course. Today we organise the unit around the three types of equations, solve a
+
+4
+00:00:17,874 --> 00:00:22,524
+complete exam problem, and finish with a summary of the whole course.
+
+5
+00:00:26,229 --> 00:00:31,394
+By the end of this review you should be able to classify an equation, choose a
+
+6
+00:00:31,444 --> 00:00:34,069
+stable scheme, and carry it out by hand.
+
+7
+00:00:39,692 --> 00:00:45,994
+For the equation A u x x plus B u x y plus C u y y plus lower order terms, the
+
+8
+00:00:46,044 --> 00:00:50,473
+discriminant B squared minus four A C decides the type.
+
+9
+00:00:50,523 --> 00:00:55,440
+Negative: elliptic, like Laplace. Zero: parabolic, like heat.
+
+10
+00:00:55,490 --> 00:00:58,128
+Positive: hyperbolic, like waves.
+
+11
+00:01:01,872 --> 00:01:08,739
+Let us practise. u x x plus two u x y plus u y y: four minus four is zero,
+
+12
+00:01:08,789 --> 00:01:15,188
+parabolic. u x x minus u y y: zero plus four is positive, hyperbolic.
+
+13
+00:01:15,238 --> 00:01:21,731
+And u x x plus u x y plus u y y: one minus four is negative, elliptic.
+
+14
+00:01:25,418 --> 00:01:28,633
+The type tells us the physics and the method.
+
+15
+00:01:28,683 --> 00:01:33,639
+Elliptic problems are steady states, solved as one big linear system.
+
+16
+00:01:33,689 --> 00:01:39,153
+Parabolic and hyperbolic problems evolve in time, and we march step by step,
+
+17
+00:01:39,203 --> 00:01:40,532
+watching stability.
+
+18
+00:01:46,248 --> 00:01:52,410
+For Laplace's equation, each interior value is the average of its four neighbours.
+
+19
+00:01:52,460 --> 00:01:56,273
+With a source term, subtract h squared f over four.
+
+20
+00:01:56,323 --> 00:01:59,530
+The truncation error is of order h squared.
+
+21
+00:02:03,181 --> 00:02:08,959
+Exam problem, part a. A square plate of side three, with h equal one, so four
+
+22
+00:02:09,009 --> 00:02:15,090
+interior nodes. The right edge is held at sixty degrees, the other three edges at
+
+23
+00:02:15,140 --> 00:02:17,209
+zero. Find the temperatures.
+
+24
+00:02:20,860 --> 00:02:26,452
+By symmetry about the middle line, the two left nodes are equal, call them a, and
+
+25
+00:02:26,502 --> 00:02:29,446
+the two right nodes are equal, call them b.
+
+26
+00:02:29,496 --> 00:02:32,720
+A left node has neighbours zero, zero, a and b.
+
+27
+00:02:32,770 --> 00:02:36,132
+A right node has neighbours sixty, zero, b and a.
+
+28
+00:02:39,841 --> 00:02:46,605
+Substitute: nine a minus a equals sixty, so a equals seven point five and b equals
+
+29
+00:02:46,655 --> 00:02:48,433
+twenty two point five.
+
+30
+00:02:54,365 --> 00:02:59,974
+For the heat equation, the explicit scheme is simple but conditionally stable:
+
+31
+00:03:00,024 --> 00:03:05,343
+lambda, which is alpha squared k over h squared, must not exceed one half.
+
+32
+00:03:05,393 --> 00:03:11,219
+The backward difference scheme is unconditionally stable but first order in time.
+
+33
+00:03:11,269 --> 00:03:16,007
+Crank Nicolson is unconditionally stable and second order in both.
+
+34
+00:03:19,725 --> 00:03:23,421
+The von Neumann amplification factors explain this.
+
+35
+00:03:23,471 --> 00:03:29,591
+For the explicit scheme, one minus four lambda sine squared, which falls below minus
+
+36
+00:03:29,641 --> 00:03:35,320
+one when lambda exceeds one half. For Crank Nicolson, a fraction whose size is
+
+37
+00:03:35,370 --> 00:03:36,862
+always less than one.
+
+38
+00:03:42,939 --> 00:03:49,783
+Part b. Solve u t equals u x x with zero boundary values and initial temperature
+
+39
+00:03:49,833 --> 00:03:56,763
+four x times one minus x, using h equal one quarter and lambda equal one quarter.
+
+40
+00:03:56,813 --> 00:03:58,056
+Two time steps.
+
+41
+00:04:01,728 --> 00:04:07,658
+The initial values at the three interior points are zero point seven five, one, and
+
+42
+00:04:07,708 --> 00:04:13,566
+zero point seven five. With lambda one quarter, the scheme becomes one half of the
+
+43
+00:04:13,616 --> 00:04:16,809
+old value plus one quarter of each neighbour.
+
+44
+00:04:20,453 --> 00:04:26,962
+Step one. At x equal one quarter: zero point three seven five plus zero point two
+
+45
+00:04:27,012 --> 00:04:33,684
+five, zero point six two five. At the middle: zero point five plus zero point three
+
+46
+00:04:33,734 --> 00:04:36,923
+seven five, zero point eight seven five.
+
+47
+00:04:40,585 --> 00:04:46,578
+Step two: zero point five three one two five, zero point seven five, zero point five
+
+48
+00:04:46,628 --> 00:04:52,476
+three one two five. The exact values from the Fourier series at this time are zero
+
+49
+00:04:52,526 --> 00:04:57,224
+point five three seven seven and zero point seven five five eight.
+
+50
+00:04:57,274 --> 00:05:02,907
+The errors are about six thousandths, an order h squared error on a very coarse
+
+51
+00:05:02,957 --> 00:05:03,266
+grid.
+
+52
+00:05:09,042 --> 00:05:15,085
+For the wave equation, the explicit scheme uses two previous time levels, and needs
+
+53
+00:05:15,135 --> 00:05:19,490
+a special starting formula that uses the initial velocity g.
+
+54
+00:05:19,540 --> 00:05:25,144
+It is stable exactly when the Courant number, alpha k over h, is at most one.
+
+55
+00:05:28,790 --> 00:05:34,569
+The meaning is beautiful: information in the numerical scheme must travel at least
+
+56
+00:05:34,619 --> 00:05:40,468
+as fast as the true wave. And when lambda equals one exactly, the scheme reproduces
+
+57
+00:05:40,518 --> 00:05:43,382
+d'Alembert's solution at the grid points.
+
+58
+00:05:49,478 --> 00:05:54,215
+Part c is the kind of short question that appears in every paper.
+
+59
+00:05:54,265 --> 00:05:59,886
+First: for u t equals u x x with h equal to zero point zero five, what is the
+
+60
+00:05:59,936 --> 00:06:03,422
+largest stable time step of the explicit scheme?
+
+61
+00:06:03,472 --> 00:06:09,461
+Lambda must be at most one half, so k is at most h squared over two, which is zero
+
+62
+00:06:09,511 --> 00:06:11,597
+point zero zero one two five.
+
+63
+00:06:15,392 --> 00:06:22,205
+Second: for the wave equation u t t equals four u x x, with h equal to zero point
+
+64
+00:06:22,255 --> 00:06:29,068
+one, the wave speed alpha is two. The CFL condition, two k over zero point one at
+
+65
+00:06:29,118 --> 00:06:33,050
+most one, gives k at most zero point zero five.
+
+66
+00:06:36,719 --> 00:06:42,823
+Notice the difference. For heat, k must shrink like h squared; for waves, only like
+
+67
+00:06:42,873 --> 00:06:49,050
+h. That is why implicit methods are so valuable for diffusion problems, but explicit
+
+68
+00:06:49,100 --> 00:06:51,497
+methods remain popular for waves.
+
+69
+00:06:57,277 --> 00:07:02,970
+The last list of the course. In the heat equation, students forget the alpha squared
+
+70
+00:07:03,020 --> 00:07:08,576
+in lambda. In Crank Nicolson, they put the old values on the wrong side, or forget
+
+71
+00:07:08,626 --> 00:07:11,448
+the boundary values at the new time level.
+
+72
+00:07:15,085 --> 00:07:20,716
+In the wave equation they start with the simple first order formula instead of the
+
+73
+00:07:20,766 --> 00:07:26,466
+second order starting formula. And in Laplace problems they forget to use symmetry,
+
+74
+00:07:26,516 --> 00:07:28,891
+which saves time and gives a check.
+
+75
+00:07:34,337 --> 00:07:40,649
+We used two tools to analyse stability. The von Neumann method substitutes a single
+
+76
+00:07:40,699 --> 00:07:44,712
+Fourier mode and asks whether its amplitude can grow.
+
+77
+00:07:44,762 --> 00:07:50,384
+It is quick, but strictly it applies to constant coefficients and periodic
+
+78
+00:07:50,434 --> 00:07:56,823
+boundaries. The matrix method writes one time step as w new equals A times w old and
+
+79
+00:07:56,873 --> 00:08:00,886
+asks whether the spectral radius of A is at most one.
+
+80
+00:08:00,936 --> 00:08:07,095
+It is exact for the actual grid and boundary conditions, and it connects directly
+
+81
+00:08:07,145 --> 00:08:08,168
+with Unit One.
+
+82
+00:08:12,128 --> 00:08:18,148
+For the explicit heat scheme, the eigenvalues of A are one minus four lambda sine
+
+83
+00:08:18,198 --> 00:08:24,368
+squared of i pi over two m. They all lie in minus one to one exactly when lambda is
+
+84
+00:08:24,418 --> 00:08:29,315
+at most one half. Both tools give the same answer, as they should.
+
+85
+00:08:34,960 --> 00:08:37,653
+Now let us look back at the whole course.
+
+86
+00:08:37,703 --> 00:08:42,605
+Unit One: iterative methods and eigenvalues, ruled by the spectral radius.
+
+87
+00:08:42,655 --> 00:08:45,817
+Unit Two: Newton's method for nonlinear systems.
+
+88
+00:08:45,867 --> 00:08:50,701
+Unit Three: Runge Kutta and multistep methods for initial value problems.
+
+89
+00:08:50,751 --> 00:08:55,452
+Unit Four: shooting and finite differences for boundary value problems.
+
+90
+00:08:55,502 --> 00:09:00,069
+And Unit Five: finite differences for partial differential equations.
+
+91
+00:09:03,903 --> 00:09:09,754
+Notice how the units connect. The finite difference matrices of Units Four and Five
+
+92
+00:09:09,804 --> 00:09:13,166
+are solved by the iterative methods of Unit One.
+
+93
+00:09:13,216 --> 00:09:18,071
+Nonlinear boundary value problems need Newton's method from Unit Two.
+
+94
+00:09:18,121 --> 00:09:23,616
+And the method of lines turns the heat equation into a system of initial value
+
+95
+00:09:23,666 --> 00:09:25,393
+problems from Unit Three.
+
+96
+00:09:31,190 --> 00:09:37,038
+For the final examination, revise every unit with its formula sheet, its practice
+
+97
+00:09:37,088 --> 00:09:42,864
+problems and its review video. Then attempt a full paper under timed conditions.
+
+98
+00:09:46,437 --> 00:09:49,764
+My dear students, it has been a joy to teach you.
+
+99
+00:09:49,814 --> 00:09:55,139
+Numerical analysis is a living subject: every simulation you will meet in your
+
+100
+00:09:55,189 --> 00:09:57,964
+career rests on the ideas of this course.
+
+101
+00:09:58,014 --> 00:10:01,065
+Work hard, stay curious, and help each other.
+
+102
+00:10:01,115 --> 00:10:06,027
+I wish you good health and every success in the examination and in life.
+
+103
+00:10:06,077 --> 00:10:07,888
+Thank you, and Allah Hafez.

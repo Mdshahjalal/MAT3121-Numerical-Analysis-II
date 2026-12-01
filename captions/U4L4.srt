@@ -1,0 +1,431 @@
+1
+00:00:02,000 --> 00:00:06,247
+Assalamu alaikum, my dear students. Welcome to Lecture Four.
+
+2
+00:00:06,297 --> 00:00:10,974
+Last time, finite differences gave us a linear tridiagonal system.
+
+3
+00:00:11,024 --> 00:00:16,560
+Today the equation itself is nonlinear, so the finite difference equations are
+
+4
+00:00:16,610 --> 00:00:22,361
+nonlinear too. To solve them, we bring back an old friend from Unit Two: Newton's
+
+5
+00:00:22,411 --> 00:00:23,722
+method for systems.
+
+6
+00:00:25,409 --> 00:00:31,113
+By the end of this class you will be able to derive the nonlinear finite difference
+
+7
+00:00:31,163 --> 00:00:36,868
+system, compute its tridiagonal Jacobian, and carry out a complete Newton iteration
+
+8
+00:00:36,918 --> 00:00:37,423
+by hand.
+
+9
+00:00:40,716 --> 00:00:47,235
+Take the nonlinear problem y double prime equals f of x, y, and y prime, with y of a
+
+10
+00:00:47,285 --> 00:00:53,803
+equal to alpha and y of b equal to beta. Use the same centred differences as before,
+
+11
+00:00:53,853 --> 00:01:00,138
+for both y double prime and y prime. Multiply by h squared and move everything to
+
+12
+00:01:00,188 --> 00:01:06,159
+one side. For each interior point i we get one equation F i of w equals zero.
+
+13
+00:01:07,794 --> 00:01:10,991
+The theorem from Lecture One carries over.
+
+14
+00:01:11,041 --> 00:01:17,254
+If f y is at least some positive delta, and f y prime is bounded by L, then for h
+
+15
+00:01:17,304 --> 00:01:23,363
+less than two over L the system has a unique solution, with truncation error of
+
+16
+00:01:23,413 --> 00:01:24,600
+order h squared.
+
+17
+00:01:28,511 --> 00:01:34,541
+We solve F of w equals zero by Newton's method, exactly as in Unit Two.
+
+18
+00:01:34,591 --> 00:01:39,079
+Each step solves J v equals minus F, and adds v to w.
+
+19
+00:01:39,129 --> 00:01:45,758
+Here is the good news. F i involves only w i minus one, w i, and w i plus one.
+
+20
+00:01:45,808 --> 00:01:52,694
+So the Jacobian is tridiagonal, and each Newton step costs only one Thomas solve.
+
+21
+00:01:54,351 --> 00:02:01,190
+Differentiate F i. With respect to w i minus one, we get minus one, plus the chain
+
+22
+00:02:01,240 --> 00:02:07,406
+rule through the slope term, which contributes minus h over two f y prime.
+
+23
+00:02:07,456 --> 00:02:11,102
+With respect to w i, two plus h squared f y.
+
+24
+00:02:11,152 --> 00:02:16,983
+And with respect to w i plus one, minus one plus h over two f y prime.
+
+25
+00:02:18,635 --> 00:02:24,120
+And how do we start? A natural first guess is the straight line joining the two
+
+26
+00:02:24,170 --> 00:02:29,655
+boundary values. It satisfies both boundary conditions, and it is usually close
+
+27
+00:02:29,705 --> 00:02:31,757
+enough for Newton to converge.
+
+28
+00:02:35,067 --> 00:02:41,443
+Now a full examination problem. y double prime equals y cubed minus y y prime, on
+
+29
+00:02:41,493 --> 00:02:47,552
+one to two, with y of one equal to one half, and y of two equal to one third.
+
+30
+00:02:47,602 --> 00:02:53,740
+Use h equals zero point two five, and show the first Newton iteration in full.
+
+31
+00:02:53,790 --> 00:02:57,072
+The exact solution is one over x plus one.
+
+32
+00:02:58,710 --> 00:03:04,282
+First the partial derivatives. f y is three y squared minus y prime.
+
+33
+00:03:04,332 --> 00:03:11,228
+f y prime is minus y. There are three interior points: one point two five, one point
+
+34
+00:03:11,278 --> 00:03:13,791
+five, and one point seven five.
+
+35
+00:03:15,356 --> 00:03:21,092
+The straight line from one half to one third gives the starting vector: zero point
+
+36
+00:03:21,142 --> 00:03:26,737
+four five eight three, zero point four one six seven, and zero point three seven
+
+37
+00:03:26,787 --> 00:03:27,090
+five.
+
+38
+00:03:30,437 --> 00:03:37,613
+Row one, at x equals one point two five. The slope estimate is w two minus w zero,
+
+39
+00:03:37,663 --> 00:03:44,663
+over two h: zero point four one six seven minus zero point five, over zero point
+
+40
+00:03:44,713 --> 00:03:49,069
+five, which is minus zero point one six six seven.
+
+41
+00:03:50,646 --> 00:03:54,470
+Then f equals w one cubed minus w one times t.
+
+42
+00:03:54,520 --> 00:04:01,459
+That is zero point zero nine six two eight two plus zero point zero seven six three
+
+43
+00:04:01,509 --> 00:04:06,512
+eight nine, which is zero point one seven two six seven one.
+
+44
+00:04:08,081 --> 00:04:14,424
+So F one is minus zero point five, plus two times zero point four five eight three,
+
+45
+00:04:14,474 --> 00:04:20,510
+minus zero point four one six seven, plus zero point zero six two five times f.
+
+46
+00:04:20,560 --> 00:04:26,980
+The first three terms cancel exactly, because the starting guess is a straight line.
+
+47
+00:04:27,030 --> 00:04:30,754
+F one is zero point zero one zero seven nine two.
+
+48
+00:04:32,386 --> 00:04:39,217
+The Jacobian entries for row one: J one one is two plus zero point zero six two five
+
+49
+00:04:39,267 --> 00:04:45,278
+times three w squared minus t, which gives two point zero four nine eight.
+
+50
+00:04:45,328 --> 00:04:51,996
+J one two is minus one plus zero point one two five times minus w one, which gives
+
+51
+00:04:52,046 --> 00:04:55,108
+minus one point zero five seven three.
+
+52
+00:04:58,664 --> 00:05:03,030
+Rows two and three are computed in exactly the same way.
+
+53
+00:05:03,080 --> 00:05:09,574
+Here are F and J at the starting vector. Notice the tridiagonal pattern, and notice
+
+54
+00:05:09,624 --> 00:05:11,939
+that J is diagonally dominant.
+
+55
+00:05:13,497 --> 00:05:19,199
+Solving J v equals minus F by the Thomas algorithm gives the correction v.
+
+56
+00:05:19,249 --> 00:05:24,484
+Add it to the starting vector, and we have the first Newton iterate.
+
+57
+00:05:27,920 --> 00:05:34,326
+Let me show the Thomas solve of J v equals minus F, because examiners expect it.
+
+58
+00:05:34,376 --> 00:05:41,105
+The right side is minus F: minus zero point zero one zero seven nine two, minus zero
+
+59
+00:05:41,155 --> 00:05:47,722
+point zero zero eight eight six one, and minus zero point zero zero seven two zero
+
+60
+00:05:47,772 --> 00:05:48,044
+two.
+
+61
+00:05:49,686 --> 00:05:56,139
+Forward sweep. l one is the first diagonal entry, two point zero four nine eight.
+
+62
+00:05:56,189 --> 00:06:02,883
+u one is minus one point zero five seven three over l one, which is minus zero point
+
+63
+00:06:02,933 --> 00:06:09,626
+five one five eight. And z one is minus zero point zero one zero seven nine two over
+
+64
+00:06:09,676 --> 00:06:13,801
+l one, minus zero point zero zero five two six five.
+
+65
+00:06:15,442 --> 00:06:22,151
+Row two. l two is two point zero four three minus, minus zero point nine four seven
+
+66
+00:06:22,201 --> 00:06:28,828
+nine times minus zero point five one five eight, which is one point five five four
+
+67
+00:06:28,878 --> 00:06:35,505
+zero. Then u two is minus zero point six seven seven zero, and z two is minus zero
+
+68
+00:06:35,555 --> 00:06:42,020
+point zero zero eight nine one three. Row three gives l three equal to one point
+
+69
+00:06:42,070 --> 00:06:48,616
+three nine one five, and z three equal to minus zero point zero one one two eight
+
+70
+00:06:48,666 --> 00:06:48,941
+one.
+
+71
+00:06:50,748 --> 00:06:56,341
+Back substitution gives v three equals z three, then v two and v one.
+
+72
+00:06:56,391 --> 00:07:00,921
+These are exactly the corrections we added to get w one.
+
+73
+00:07:04,229 --> 00:07:10,065
+Look how fast Newton converges. The size of the correction falls from one point
+
+74
+00:07:10,115 --> 00:07:16,175
+seven times ten to the minus two, to three point five times ten to the minus five,
+
+75
+00:07:16,225 --> 00:07:19,528
+to one point five times ten to the minus ten.
+
+76
+00:07:19,578 --> 00:07:23,924
+That is quadratic convergence. Three iterations are enough.
+
+77
+00:07:25,547 --> 00:07:29,588
+Compare with the exact values, one over x plus one.
+
+78
+00:07:29,638 --> 00:07:36,165
+The errors are below one times ten to the minus four, even with h as large as zero
+
+79
+00:07:36,215 --> 00:07:37,369
+point two five.
+
+80
+00:07:40,679 --> 00:07:46,320
+Now the classic problem from Lecture Two, y double prime equals one eighth of thirty
+
+81
+00:07:46,370 --> 00:07:50,859
+two plus two x cubed minus y y prime, with h equals zero point one.
+
+82
+00:07:50,909 --> 00:07:55,804
+That gives nineteen unknowns. Starting from the straight line, the Newton
+
+83
+00:07:55,854 --> 00:08:01,359
+corrections are three point seven, then zero point two one, then four times ten to
+
+84
+00:08:01,409 --> 00:08:04,950
+the minus four, then one times ten to the minus nine.
+
+85
+00:08:04,000 --> 00:08:06,914
+Again, quadratic convergence.
+
+86
+00:08:08,653 --> 00:08:13,604
+The final errors are about two and a half times ten to the minus three.
+
+87
+00:08:13,654 --> 00:08:19,520
+Compare this with nonlinear shooting in Lecture Two, which gave six times ten to the
+
+88
+00:08:19,570 --> 00:08:22,689
+minus five. Shooting uses RK4, of order four.
+
+89
+00:08:22,739 --> 00:08:28,535
+Finite differences are only order two. But finite differences are much more stable,
+
+90
+00:08:28,585 --> 00:08:32,620
+and Richardson extrapolation can again raise the accuracy.
+
+91
+00:08:36,085 --> 00:08:41,052
+When do we stop? We stop when the size of the correction v falls below the
+
+92
+00:08:41,102 --> 00:08:44,238
+tolerance. And what does each Newton step cost?
+
+93
+00:08:44,288 --> 00:08:49,864
+We evaluate N values of f and three Jacobian entries per row, then one Thomas solve
+
+94
+00:08:49,914 --> 00:08:54,881
+of about eight N operations. So the total cost grows only linearly with N.
+
+95
+00:08:54,931 --> 00:08:59,423
+Even with ten thousand mesh points, each Newton step is very cheap.
+
+96
+00:09:03,120 --> 00:09:09,100
+A question for you. Pause and think. Why does the first F i, computed at the
+
+97
+00:09:09,150 --> 00:09:14,177
+straight line starting guess, contain only the h squared f term?
+
+98
+00:09:16,727 --> 00:09:23,262
+Because for points on a straight line, minus w i minus one, plus two w i, minus w i
+
+99
+00:09:23,312 --> 00:09:29,371
+plus one, is exactly zero. The second difference of a straight line vanishes.
+
+100
+00:09:29,421 --> 00:09:30,164
+Excellent.
+
+101
+00:09:31,802 --> 00:09:38,295
+To summarise. Nonlinear finite differences give a nonlinear system F of w equals
+
+102
+00:09:38,345 --> 00:09:44,428
+zero. Its Jacobian is tridiagonal, so each Newton step is one Thomas solve.
+
+103
+00:09:44,478 --> 00:09:49,744
+Start from the straight line, and Newton converges quadratically.
+
+104
+00:09:51,307 --> 00:09:56,749
+For homework, compute rows two and three of the first iteration of the exam problem
+
+105
+00:09:56,799 --> 00:09:59,595
+yourself, and check them against the board.
+
+106
+00:09:59,645 --> 00:10:04,955
+In the next lecture we meet the most elegant idea of this unit: the Rayleigh Ritz
+
+107
+00:10:05,005 --> 00:10:10,050
+method, based on minimum energy. My dear students, I wish you good health and
+
+108
+00:10:10,100 --> 00:10:12,432
+success. Thank you, and Allah Hafez.

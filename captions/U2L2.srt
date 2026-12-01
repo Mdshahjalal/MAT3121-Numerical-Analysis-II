@@ -1,0 +1,459 @@
+1
+00:00:02,000 --> 00:00:06,953
+Assalamu alaikum, my dear students. Welcome to Lecture Two of Unit Two.
+
+2
+00:00:07,003 --> 00:00:12,520
+Today we study our first method, fixed point iteration for systems of nonlinear
+
+3
+00:00:12,570 --> 00:00:18,299
+equations. We will learn the theorem that guarantees convergence, and then we will
+
+4
+00:00:18,349 --> 00:00:21,259
+solve two complete problems, step by step.
+
+5
+00:00:22,870 --> 00:00:28,501
+By the end of the class you will be able to rewrite a system in fixed point form,
+
+6
+00:00:28,551 --> 00:00:33,761
+check the conditions of the fixed point theorem on a box, and carry out the
+
+7
+00:00:33,811 --> 00:00:38,040
+iteration by hand, including the faster Gauss Seidel version.
+
+8
+00:00:41,330 --> 00:00:47,615
+The idea is simple. We rewrite F of x equals zero in the form x equals G of x,
+
+9
+00:00:47,665 --> 00:00:51,757
+usually by solving equation i for the variable x i.
+
+10
+00:00:51,807 --> 00:00:56,387
+A point p with G of p equal to p is called a fixed point.
+
+11
+00:00:56,437 --> 00:01:01,666
+Then we start from a guess x zero, and we simply keep applying G.
+
+12
+00:01:03,309 --> 00:01:09,785
+Remember the one variable case: x equals g of x converges when the absolute value of
+
+13
+00:01:09,835 --> 00:01:15,000
+g prime is less than one. In n variables, g prime is replaced by all the partial
+
+14
+00:01:16,050 --> 00:01:19,340
+derivatives of all the component functions.
+
+15
+00:01:19,390 --> 00:01:23,613
+We need them all to be small. Let us make this precise.
+
+16
+00:01:27,396 --> 00:01:33,902
+A function G satisfies a Lipschitz condition on D with constant K, if the distance
+
+17
+00:01:33,952 --> 00:01:39,819
+between G of x and G of y is at most K times the distance between x and y.
+
+18
+00:01:39,869 --> 00:01:44,137
+If K is less than one, G pulls points closer together.
+
+19
+00:01:44,187 --> 00:01:46,135
+We call it a contraction.
+
+20
+00:01:47,775 --> 00:01:52,223
+Think of a photocopier that reduces every page to eighty percent.
+
+21
+00:01:52,273 --> 00:01:57,137
+If you keep copying the copy, the whole page shrinks to a single point.
+
+22
+00:01:57,187 --> 00:02:01,496
+That point is the fixed point. This is the heart of the method.
+
+23
+00:02:04,929 --> 00:02:11,481
+Here is the theorem. Let D be a box, where each x i lies between a i and b i.
+
+24
+00:02:11,531 --> 00:02:15,511
+Suppose G is continuous and maps D into itself.
+
+25
+00:02:15,561 --> 00:02:18,084
+Then G has a fixed point in D.
+
+26
+00:02:19,655 --> 00:02:25,705
+Moreover, if every partial derivative of every component satisfies, absolute value
+
+27
+00:02:25,755 --> 00:02:31,432
+less than or equal to K over n, with K less than one, then the fixed point is
+
+28
+00:02:31,482 --> 00:02:36,416
+unique, and the iteration converges from every starting point in D.
+
+29
+00:02:37,965 --> 00:02:44,594
+We also get an error bound. The error after k steps is at most K to the power k over
+
+30
+00:02:44,644 --> 00:02:48,648
+one minus K, times the size of the very first step.
+
+31
+00:02:48,698 --> 00:02:53,180
+This tells us in advance how many iterations we may need.
+
+32
+00:02:56,775 --> 00:03:01,816
+Why is it true? Existence comes from Brouwer's fixed point theorem.
+
+33
+00:03:01,866 --> 00:03:08,200
+For the contraction, apply the mean value theorem to each g i along the segment from
+
+34
+00:03:08,250 --> 00:03:14,432
+y to x. Each partial derivative is at most K over n, and there are n terms, so the
+
+35
+00:03:14,482 --> 00:03:19,067
+difference is at most K times the infinity norm of x minus y.
+
+36
+00:03:20,695 --> 00:03:27,346
+Uniqueness is then immediate. If p and q are both fixed points, the distance between
+
+37
+00:03:27,396 --> 00:03:34,046
+them is at most K times itself. Since K is less than one, the distance must be zero.
+
+38
+00:03:34,096 --> 00:03:35,163
+So p equals q.
+
+39
+00:03:38,747 --> 00:03:41,870
+Now let us solve a full examination problem.
+
+40
+00:03:41,920 --> 00:03:47,711
+Show that G of x one, x two, equal to x one squared plus x two squared plus eight
+
+41
+00:03:47,761 --> 00:03:53,768
+over ten, and x one x two squared plus x one plus eight over ten, has a unique fixed
+
+42
+00:03:53,818 --> 00:03:59,465
+point in the box zero to one point five. Then iterate from the origin until the
+
+43
+00:03:59,515 --> 00:04:02,494
+change is less than ten to the minus five.
+
+44
+00:04:04,182 --> 00:04:09,932
+Step one: the self map condition. On the box, g one is smallest at the origin,
+
+45
+00:04:09,982 --> 00:04:15,955
+giving zero point eight, and largest at the corner, giving twelve point five over
+
+46
+00:04:16,005 --> 00:04:22,052
+ten, that is one point two five. Similarly g two lies between zero point eight and
+
+47
+00:04:22,102 --> 00:04:27,852
+one point two eight seven five. Both ranges lie inside zero to one point five.
+
+48
+00:04:27,902 --> 00:04:29,264
+So G maps D into D.
+
+49
+00:04:30,962 --> 00:04:36,749
+Step two: the derivative condition. The four partial derivatives are x one over
+
+50
+00:04:36,799 --> 00:04:42,807
+five, x two over five, x two squared plus one over ten, and x one x two over five.
+
+51
+00:04:42,857 --> 00:04:48,866
+Their largest values on the box are zero point three, zero point three, zero point
+
+52
+00:04:48,916 --> 00:04:51,895
+three two five, and zero point four five.
+
+53
+00:04:53,517 --> 00:04:59,834
+Here n equals two. All derivatives are at most zero point four five, which equals K
+
+54
+00:04:59,884 --> 00:05:02,979
+over two with K equal to zero point nine.
+
+55
+00:05:03,029 --> 00:05:06,507
+Since K is less than one, the theorem applies.
+
+56
+00:05:06,557 --> 00:05:10,880
+A unique fixed point exists, and the iteration converges.
+
+57
+00:05:14,350 --> 00:05:19,951
+Step three: iterate. From the origin, both components give eight over ten, so x one
+
+58
+00:05:20,001 --> 00:05:22,810
+equals zero point eight, zero point eight.
+
+59
+00:05:22,860 --> 00:05:28,257
+Next, g one equals zero point six four plus zero point six four plus eight, over
+
+60
+00:05:28,307 --> 00:05:33,703
+ten, which is zero point nine two eight. And g two equals zero point eight times
+
+61
+00:05:33,753 --> 00:05:39,354
+zero point six four plus zero point eight plus eight, over ten, which is zero point
+
+62
+00:05:39,404 --> 00:05:40,647
+nine three one two.
+
+63
+00:05:42,388 --> 00:05:45,532
+Continuing in the same way, we get the table.
+
+64
+00:05:45,582 --> 00:05:51,423
+Look at the last column: the change shrinks by a factor of about zero point four in
+
+65
+00:05:51,473 --> 00:05:57,030
+every step. That is linear convergence. After thirteen iterations the change is
+
+66
+00:05:57,080 --> 00:06:01,218
+about four times ten to the minus six, below our tolerance.
+
+67
+00:06:02,831 --> 00:06:09,257
+Always verify your answer. At the point one, one, g one equals one plus one plus
+
+68
+00:06:09,307 --> 00:06:13,790
+eight over ten, which is one. And g two also equals one.
+
+69
+00:06:13,840 --> 00:06:17,190
+So the fixed point is one, one. Excellent.
+
+70
+00:06:20,726 --> 00:06:23,909
+Now let us test the error bound on this problem.
+
+71
+00:06:23,959 --> 00:06:29,027
+Here K equals zero point nine, and the first step has size zero point eight.
+
+72
+00:06:29,077 --> 00:06:34,481
+We want K to the k over one minus K times zero point eight to be less than ten to
+
+73
+00:06:34,531 --> 00:06:39,869
+the minus five. So zero point nine to the k must be less than one point two five
+
+74
+00:06:39,919 --> 00:06:45,323
+times ten to the minus six. Taking logarithms, k must be greater than one hundred
+
+75
+00:06:45,373 --> 00:06:46,132
+twenty nine.
+
+76
+00:06:47,868 --> 00:06:50,995
+But we needed only thirteen iterations. Why?
+
+77
+00:06:51,045 --> 00:06:56,483
+Because K equal to zero point nine is a worst case bound over the whole box.
+
+78
+00:06:56,533 --> 00:07:01,754
+Near the root, the true contraction factor is only about zero point four.
+
+79
+00:07:01,804 --> 00:07:05,147
+So the theorem is a guarantee, not an estimate.
+
+80
+00:07:05,197 --> 00:07:10,996
+It is safe, but often pessimistic. Remember this point; examiners like to ask it.
+
+81
+00:07:14,798 --> 00:07:19,819
+Now a harder problem, the three by three system from Lecture One.
+
+82
+00:07:19,869 --> 00:07:26,139
+We solve equation one for x one, equation two for x two, and equation three for x
+
+83
+00:07:26,189 --> 00:07:30,742
+three. This gives three functions g one, g two and g three.
+
+84
+00:07:32,298 --> 00:07:38,433
+On the box minus one to one, one can check that every partial derivative is at most
+
+85
+00:07:38,483 --> 00:07:44,693
+zero point two eight one, which is less than K over three with K equal to zero point
+
+86
+00:07:44,743 --> 00:07:48,867
+eight four three. So the theorem guarantees convergence.
+
+87
+00:07:50,416 --> 00:07:56,946
+Let us do the first iteration from zero point one, zero point one, minus zero point
+
+88
+00:07:56,996 --> 00:08:01,227
+one. x two times x three is minus zero point zero one.
+
+89
+00:08:01,277 --> 00:08:07,807
+Then x one equals one third of cosine of minus zero point zero one, plus one sixth,
+
+90
+00:08:07,857 --> 00:08:11,454
+which is zero point four nine nine nine eight.
+
+91
+00:08:11,504 --> 00:08:18,113
+For x two, the square root of zero point nine seven zero one six seven is zero point
+
+92
+00:08:18,163 --> 00:08:24,614
+nine eight four nine seven, divide by nine and subtract zero point one: zero point
+
+93
+00:08:24,664 --> 00:08:31,036
+zero zero nine four four. And x three equals minus zero point five two three one.
+
+94
+00:08:35,329 --> 00:08:41,557
+Continuing, we reach ten to the minus seven accuracy in five iterations.
+
+95
+00:08:41,607 --> 00:08:47,224
+The exact answer is zero point five, zero, and minus pi over six.
+
+96
+00:08:48,711 --> 00:08:53,122
+Now, an improvement, exactly like Gauss Seidel in Unit One.
+
+97
+00:08:53,172 --> 00:08:56,827
+Use each new component as soon as it is computed.
+
+98
+00:08:56,877 --> 00:09:03,178
+So when computing x two, we use the new x one, zero point four nine nine nine eight.
+
+99
+00:09:03,228 --> 00:09:09,303
+This accelerated version reaches the same accuracy one iteration earlier, in four
+
+100
+00:09:09,353 --> 00:09:09,756
+steps.
+
+101
+00:09:13,639 --> 00:09:18,908
+A warning. A poor rearrangement can diverge, even very close to the root.
+
+102
+00:09:18,958 --> 00:09:23,936
+So always check the derivative bound on a box that contains the root.
+
+103
+00:09:23,986 --> 00:09:29,620
+Now a question for you. Pause and think. Can we use the theorem if one partial
+
+104
+00:09:29,670 --> 00:09:33,337
+derivative equals zero point six, and n equals two?
+
+105
+00:09:35,887 --> 00:09:41,958
+No. We need every derivative at most K over two, which is less than zero point five.
+
+106
+00:09:42,008 --> 00:09:46,112
+So the test fails, and we must try another rearrangement.
+
+107
+00:09:49,584 --> 00:09:53,562
+To summarise. Rewrite the system as x equals G of x.
+
+108
+00:09:53,612 --> 00:09:59,991
+Check that G maps the box into itself, and that all partial derivatives are at most
+
+109
+00:10:00,041 --> 00:10:03,400
+K over n with K less than one. Then iterate.
+
+110
+00:10:03,450 --> 00:10:08,667
+Convergence is linear, with error bound K to the k over one minus K.
+
+111
+00:10:08,717 --> 00:10:12,307
+And the Gauss Seidel version is usually faster.
+
+112
+00:10:14,017 --> 00:10:19,519
+For homework, repeat the error bound calculation for Problem one, but with K equal
+
+113
+00:10:19,569 --> 00:10:22,904
+to zero point four, the true factor near the root.
+
+114
+00:10:22,954 --> 00:10:28,321
+You will get a surprise. In the next lecture we meet the most powerful method of
+
+115
+00:10:28,371 --> 00:10:32,857
+this unit, Newton's method for systems. Thank you, and Allah Hafez.
