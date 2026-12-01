@@ -1,6 +1,6 @@
 # MAT 3121 Numerical Analysis II — Open Course
 
-Free, complete university course by **[MathEdges](https://www.youtube.com/@MathEdges)** (Department of Mathematics, JSTU): 31 chalkboard video lectures with notes, handouts and Python/MATLAB labs.
+Free, complete university course by **[MathEdges](https://www.youtube.com/@MathEdges)** (Department of Mathematics, Jamalpur Science & Technology University): 31 chalkboard video lectures with notes, handouts and Python/MATLAB labs.
 
 **Course website:** https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/ · **Course guide:** [PDF](docs/guide/MAT3121-Course-Guide.pdf)
 
