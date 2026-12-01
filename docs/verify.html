@@ -6,7 +6,7 @@
 <title>Verify a certificate · MAT 3121 Numerical Analysis II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=5">
+<link rel="stylesheet" href="cert.css?v=6">
 <style>
 :root{--g:#1e3a2c;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:#fafaf7}
@@ -30,17 +30,14 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
 <form class="f" id="f">
   <label for="u">Unit</label><select id="u"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
   <label for="n">Name exactly as on the certificate</label><input id="n" maxlength="60" required>
-  <label for="sid">Student ID (leave empty if none is shown)</label><input id="sid" maxlength="30">
-  <label for="dep">Department as shown</label><input id="dep" maxlength="60" required>
-  <label for="uni">University / institution as shown</label><input id="uni" maxlength="80" required>
   <label for="s">Assessment score (the number before "/ 8")</label><input id="s" inputmode="numeric" maxlength="1" required>
   <label for="d">Date of completion</label><input id="d" type="date" required>
   <label for="id">Certificate ID</label><input id="id" maxlength="30" placeholder="M3121-U1-XXXX-XXXX-XXXX" required>
   <button class="btn" type="submit">Verify</button>
 </form>
-<p class="small">How it works: the certificate ID is a fingerprint of the unit, name, student ID, department, university, score and date. If any of these is changed, the ID no longer matches. This confirms the details were not edited after the certificate was created. It does not prove who took the quiz.</p>
+<p class="small">How it works: the certificate ID is a fingerprint of the unit, name, score and date. If any of these is changed, the ID no longer matches. This confirms the details were not edited after the certificate was created. It does not prove who took the quiz.</p>
 </main>
-<script src="cert-common.js?v=5"></script>
+<script src="cert-common.js?v=6"></script>
 <script>
 const $ = id => document.getElementById(id);
 async function check(d, id, render) {
@@ -61,11 +58,11 @@ function fit() { const st = $('stage'), c = st.querySelector('.cert'); if (!c) r
 window.addEventListener('resize', fit);
 const q = new URLSearchParams(location.search);
 if (q.get('id')) {
-  const d = { u: +q.get('u'), n: q.get('n') || '', sid: q.get('sid') || '', uni: q.get('uni') || '', dep: q.get('dep') || '', s: +q.get('s'), d: q.get('d') || '' };
-  ['u', 'n', 'sid', 'dep', 'uni', 's', 'd', 'id'].forEach(k => { if (q.get(k) && $(k)) $(k).value = q.get(k); });
+  const d = { u: +q.get('u'), n: q.get('n') || '', s: +q.get('s'), d: q.get('d') || '' };
+  ['u', 'n', 's', 'd', 'id'].forEach(k => { if (q.get(k) && $(k)) $(k).value = q.get(k); });
   check(d, q.get('id'), true);
 }
-$('f').addEventListener('submit', e => { e.preventDefault(); check({ u: +$('u').value, n: $('n').value, sid: $('sid').value, uni: $('uni').value, dep: $('dep').value, s: +$('s').value, d: $('d').value }, $('id').value, false); });
+$('f').addEventListener('submit', e => { e.preventDefault(); check({ u: +$('u').value, n: $('n').value, s: +$('s').value, d: $('d').value }, $('id').value, false); });
 </script>
 </body>
 </html>

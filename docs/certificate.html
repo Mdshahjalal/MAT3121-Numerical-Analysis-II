@@ -6,7 +6,7 @@
 <title>Unit certificates · MAT 3121 Numerical Analysis II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=5">
+<link rel="stylesheet" href="cert.css?v=6">
 <style>
 :root{--g:#1e3a2c;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:#fafaf7}
@@ -36,7 +36,7 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
 </head>
 <body>
 <header><div class="w"><a href="index.html">← MAT 3121 Numerical Analysis II</a><h1>Unit completion certificates</h1>
-<p>Pass a unit's self-check quiz (at least 6 of 8), then generate your own certificate for that unit.</p></div></header>
+<p>Pass a unit's self-check quiz (at least 6 of 8), then generate your own open-course certificate for that unit.</p></div></header>
 <main>
 <section id="hub">
   <h2>Your units</h2>
@@ -49,12 +49,6 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
   <form class="f" id="f" novalidate>
     <label for="n">Full name <span class="hint">(as it should appear on the certificate)</span></label>
     <input type="text" id="n" maxlength="60" autocomplete="name" required>
-    <label for="sid">Student ID <span class="hint">(optional)</span></label>
-    <input type="text" id="sid" maxlength="30">
-    <label for="dep">Department</label>
-    <input type="text" id="dep" maxlength="60" value="Department of Mathematics" required>
-    <label for="uni">University / institution</label>
-    <input type="text" id="uni" maxlength="80" value="Jamalpur Science & Technology University" required>
     <label class="chk"><input type="checkbox" id="c1" required> I watched all the video lectures and the review video of this unit.</label>
     <label class="chk"><input type="checkbox" id="c2" required> I worked through the unit notes, handouts and lab myself.</label>
     <p class="err" id="ferr" role="alert"></p>
@@ -72,7 +66,7 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
   <div id="stage"></div>
 </section>
 </main>
-<script src="cert-common.js?v=5"></script>
+<script src="cert-common.js?v=6"></script>
 <script>
 const qs = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -118,16 +112,15 @@ if (u && CERT.units[u]) {
   } else {
     $('hub').hidden = true; $('formsec').hidden = false;
     $('ftitle').textContent = 'Unit ' + u + ': ' + CERT.units[u].title + ' (quiz passed ' + p.score + '/' + p.total + ' on ' + fmtDate(p.date) + ')';
-    try { const saved = JSON.parse(localStorage.getItem('mat3121_student') || '{}'); ['n', 'sid', 'dep', 'uni'].forEach(k => { if (saved[k]) $(k).value = saved[k]; }); } catch (e) {}
+    try { const saved = JSON.parse(localStorage.getItem('mat3121_student') || '{}'); ['n'].forEach(k => { if (saved[k]) $(k).value = saved[k]; }); } catch (e) {}
     $('f').addEventListener('submit', e => {
       e.preventDefault();
       const v = k => norm($(k).value);
       if (v('n').length < 3) return $('ferr').textContent = 'Please enter your full name.';
-      if (!v('dep') || !v('uni')) return $('ferr').textContent = 'Please enter your department and university.';
       if (!$('c1').checked || !$('c2').checked) return $('ferr').textContent = 'Please confirm both statements.';
       $('ferr').textContent = '';
-      const d = { u: +u, n: v('n'), sid: v('sid'), dep: v('dep'), uni: v('uni'), s: p.score, d: p.date };
-      try { localStorage.setItem('mat3121_student', JSON.stringify({ n: d.n, sid: d.sid, dep: d.dep, uni: d.uni })); } catch (e) {}
+      const d = { u: +u, n: v('n'), s: p.score, d: p.date };
+      try { localStorage.setItem('mat3121_student', JSON.stringify({ n: d.n })); } catch (e) {}
       show(d);
     });
   }
