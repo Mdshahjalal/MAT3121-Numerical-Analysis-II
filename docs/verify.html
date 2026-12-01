@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a certificate · MAT 3121 Numerical Analysis II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cert.css">
+<style>
+:root{--g:#1e3a2c;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:#fafaf7}
+header{background:var(--g);color:#f2f0e6;padding:28px 20px}header .w,main{max-width:960px;margin:auto}header a{color:#f2f0e6}
+h1{font-size:1.8rem;margin:.2em 0}main{padding:20px 20px 60px}a{color:#0b6e4f}
+.res{padding:12px 16px;border-radius:10px;font-weight:600}.ok{background:#e7f5ec;color:#1a7f37}.bad{background:#fdecea;color:#b42318}
+form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px;max-width:640px}
+.f label{display:block;font-weight:600;margin-top:10px}.f input,.f select{width:100%;font:inherit;padding:9px 10px;border:1px solid #b9c1c9;border-radius:8px;margin-top:4px}
+.btn{display:inline-block;font:inherit;padding:10px 18px;border-radius:8px;border:0;background:var(--g);color:#fff;cursor:pointer;margin-top:14px}
+#stage{margin-top:18px;overflow:hidden;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.18)}#stage .cert{transform-origin:0 0}
+.small{color:var(--m);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html">← MAT 3121 Numerical Analysis II</a><h1>Verify a unit certificate</h1>
+<p>Check that the details on a MAT 3121 unit certificate match its certificate ID.</p></div></header>
+<main>
+<div id="result"></div>
+<div id="stage" hidden></div>
+<h2>Check a certificate by hand</h2>
+<form class="f" id="f">
+  <label for="u">Unit</label><select id="u"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <label for="n">Name exactly as on the certificate</label><input id="n" maxlength="60" required>
+  <label for="sid">Student ID (leave empty if none is shown)</label><input id="sid" maxlength="30">
+  <label for="dep">Department as shown</label><input id="dep" maxlength="60" required>
+  <label for="uni">University / institution as shown</label><input id="uni" maxlength="80" required>
+  <label for="s">Assessment score (the number before "/ 8")</label><input id="s" inputmode="numeric" maxlength="1" required>
+  <label for="d">Date of completion</label><input id="d" type="date" required>
+  <label for="id">Certificate ID</label><input id="id" maxlength="30" placeholder="M3121-U1-XXXX-XXXX-XXXX" required>
+  <button class="btn" type="submit">Verify</button>
+</form>
+<p class="small">How it works: the certificate ID is a fingerprint of the unit, name, student ID, department, university, score and date. If any of these is changed, the ID no longer matches. This confirms the details were not edited after the certificate was created. It does not prove who took the quiz.</p>
+</main>
+<script src="cert-common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+async function check(d, id, render) {
+  const r = $('result'); r.innerHTML = '';
+  if (!CERT.units[d.u] || !(d.s >= CERT.pass && d.s <= CERT.total) || !/^\d{4}-\d{2}-\d{2}$/.test(d.d)) {
+    r.appendChild(el('p', 'res bad', 'Not valid: the unit, score or date is not possible for a MAT 3121 certificate.')); return;
+  }
+  const exp = await certId(d);
+  if (exp === norm(id).toUpperCase()) {
+    r.appendChild(el('p', 'res ok', '✓ Valid. Certificate ' + exp + ': ' + norm(d.n) + ' completed Unit ' + d.u + ' (' + CERT.units[d.u].title + ') with ' + d.s + '/' + CERT.total + ' on ' + fmtDate(d.d) + '.'));
+    if (render) { $('stage').hidden = false; await (document.fonts ? document.fonts.ready : 0); renderCertificate($('stage'), d, exp); fit(); }
+  } else {
+    r.appendChild(el('p', 'res bad', '✗ Does not match. The details shown do not correspond to this certificate ID; the certificate may have been altered or mistyped.'));
+    $('stage').hidden = true;
+  }
+}
+function fit() { const st = $('stage'), c = st.querySelector('.cert'); if (!c) return; const s = Math.min(1, st.parentElement.clientWidth / 1123); c.style.transform = 'scale(' + s + ')'; st.style.width = 1123 * s + 'px'; st.style.height = 794 * s + 'px'; }
+window.addEventListener('resize', fit);
+const q = new URLSearchParams(location.search);
+if (q.get('id')) {
+  const d = { u: +q.get('u'), n: q.get('n') || '', sid: q.get('sid') || '', uni: q.get('uni') || '', dep: q.get('dep') || '', s: +q.get('s'), d: q.get('d') || '' };
+  ['u', 'n', 'sid', 'dep', 'uni', 's', 'd', 'id'].forEach(k => { if (q.get(k) && $(k)) $(k).value = q.get(k); });
+  check(d, q.get('id'), true);
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); check({ u: +$('u').value, n: $('n').value, sid: $('sid').value, uni: $('uni').value, dep: $('dep').value, s: +$('s').value, d: $('d').value }, $('id').value, false); });
+</script>
+</body>
+</html>

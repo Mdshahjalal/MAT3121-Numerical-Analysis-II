@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit certificates · MAT 3121 Numerical Analysis II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cert.css">
+<style>
+:root{--g:#1e3a2c;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:#fafaf7}
+header{background:var(--g);color:#f2f0e6;padding:28px 20px}header .w,main{max-width:960px;margin:auto}header a{color:#f2f0e6}
+h1{font-size:1.8rem;margin:.2em 0}h2{margin-top:1.6em}main{padding:20px 20px 60px}a{color:#0b6e4f}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.unit{background:#fff;border:1px solid var(--b);border-radius:10px;padding:14px}.unit b{display:block}.unit small{color:var(--m)}
+.unit .st{display:inline-block;margin-top:8px;font-size:.85rem;padding:2px 8px;border-radius:99px;background:#eef1ef;color:var(--m)}
+.unit .st.ok{background:#e7f5ec;color:#1a7f37}
+.btn{display:inline-block;font:inherit;padding:10px 18px;border-radius:8px;border:0;background:var(--g);color:#fff;cursor:pointer;text-decoration:none;margin:4px 8px 4px 0}
+.btn.s{background:#e9ecef;color:var(--t)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px;max-width:640px}
+.f label{display:block;font-weight:600;margin-top:12px}.f input[type=text]{width:100%;font:inherit;padding:9px 10px;border:1px solid #b9c1c9;border-radius:8px;margin-top:4px}
+.f .hint{font-weight:400;color:var(--m);font-size:.9rem}.f .chk{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.note{background:#fff;border-left:4px solid var(--y);padding:10px 14px;border-radius:6px}
+.err{color:#b42318;font-weight:600}
+#stage{margin-top:18px;overflow:hidden;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.18)}
+#stage .cert{transform-origin:0 0}
+:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff}header,main>*:not(#out),#out>*:not(#stage){display:none!important}
+  main{padding:0;max-width:none}#stage{box-shadow:none;border-radius:0;margin:0;width:297mm!important;height:210mm!important}
+  #stage .cert{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html">← MAT 3121 Numerical Analysis II</a><h1>Unit completion certificates</h1>
+<p>Pass a unit's self-check quiz (at least 6 of 8), then generate your own certificate for that unit.</p></div></header>
+<main>
+<section id="hub">
+  <h2>Your units</h2>
+  <div class="units" id="units"></div>
+  <p class="note" style="margin-top:16px">Your quiz results are kept only in this browser on this device, so take the quiz and create the certificate in the same browser. Nothing is sent to any server.</p>
+</section>
+
+<section id="formsec" hidden>
+  <h2 id="ftitle"></h2>
+  <form class="f" id="f" novalidate>
+    <label for="n">Full name <span class="hint">(as it should appear on the certificate)</span></label>
+    <input type="text" id="n" maxlength="60" autocomplete="name" required>
+    <label for="sid">Student ID <span class="hint">(optional)</span></label>
+    <input type="text" id="sid" maxlength="30">
+    <label for="dep">Department</label>
+    <input type="text" id="dep" maxlength="60" value="Department of Mathematics" required>
+    <label for="uni">University / institution</label>
+    <input type="text" id="uni" maxlength="80" value="Jamalpur Science & Technology University" required>
+    <label class="chk"><input type="checkbox" id="c1" required> I watched all the video lectures and the review video of this unit.</label>
+    <label class="chk"><input type="checkbox" id="c2" required> I worked through the unit notes, handouts and lab myself.</label>
+    <p class="err" id="ferr" role="alert"></p>
+    <button class="btn" type="submit">Create my certificate</button>
+    <a class="btn s" href="certificate.html">Back</a>
+  </form>
+</section>
+
+<section id="out" hidden>
+  <h2>Your certificate</h2>
+  <p>To save it as a PDF, press <b>Download PDF</b> and choose <b>Save as PDF</b> as the printer, with layout <b>Landscape</b> and margins <b>None</b>.</p>
+  <button class="btn" id="pdf" type="button">Download PDF / Print</button>
+  <a class="btn s" id="vlink" href="#">Verification link</a>
+  <a class="btn s" href="certificate.html">All units</a>
+  <div id="stage"></div>
+</section>
+</main>
+<script src="cert-common.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+function fit() {
+  const st = $('stage'), c = st.querySelector('.cert'); if (!c) return;
+  const s = Math.min(1, st.parentElement.clientWidth / 1123);
+  c.style.transform = 'scale(' + s + ')'; st.style.width = 1123 * s + 'px'; st.style.height = 794 * s + 'px';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('beforeprint', () => { const c = $('stage').querySelector('.cert'); if (c) c.style.transform = 'none'; });
+window.addEventListener('afterprint', fit);
+
+function hub() {
+  const box = $('units');
+  for (const u of Object.keys(CERT.units)) {
+    const p = getPass(u), d = el('div', 'unit');
+    d.appendChild(el('b', null, 'Unit ' + u)); d.appendChild(el('small', null, CERT.units[u].title));
+    d.appendChild(document.createElement('br'));
+    const st = el('span', 'st' + (p ? ' ok' : ''), p ? 'Passed ' + p.score + '/' + p.total : 'Not yet passed'); d.appendChild(st);
+    d.appendChild(document.createElement('br'));
+    const a = el('a', 'btn' + (p ? '' : ' s'), p ? 'Get certificate' : 'Take the quiz');
+    a.href = p ? 'certificate.html?u=' + u : 'quiz-unit' + u + '.html'; d.appendChild(a);
+    box.appendChild(d);
+  }
+}
+
+async function show(d) {
+  const id = await certId(d);
+  $('hub').hidden = true; $('formsec').hidden = true; $('out').hidden = false;
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  renderCertificate($('stage'), d, id); fit();
+  $('vlink').href = verifyUrl(d, id);
+  document.title = 'Certificate · Unit ' + d.u + ' · ' + norm(d.n);
+}
+
+const u = qs.get('u');
+if (u && CERT.units[u]) {
+  const p = getPass(u);
+  if (!p) {
+    hub();
+    const m = el('p', 'err', 'You have not passed the Unit ' + u + ' quiz in this browser yet. Score at least ' + CERT.pass + ' of ' + CERT.total + ' to unlock this certificate.');
+    $('hub').prepend(m);
+  } else {
+    $('hub').hidden = true; $('formsec').hidden = false;
+    $('ftitle').textContent = 'Unit ' + u + ': ' + CERT.units[u].title + ' (quiz passed ' + p.score + '/' + p.total + ' on ' + fmtDate(p.date) + ')';
+    try { const saved = JSON.parse(localStorage.getItem('mat3121_student') || '{}'); ['n', 'sid', 'dep', 'uni'].forEach(k => { if (saved[k]) $(k).value = saved[k]; }); } catch (e) {}
+    $('f').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = k => norm($(k).value);
+      if (v('n').length < 3) return $('ferr').textContent = 'Please enter your full name.';
+      if (!v('dep') || !v('uni')) return $('ferr').textContent = 'Please enter your department and university.';
+      if (!$('c1').checked || !$('c2').checked) return $('ferr').textContent = 'Please confirm both statements.';
+      $('ferr').textContent = '';
+      const d = { u: +u, n: v('n'), sid: v('sid'), dep: v('dep'), uni: v('uni'), s: p.score, d: p.date };
+      try { localStorage.setItem('mat3121_student', JSON.stringify({ n: d.n, sid: d.sid, dep: d.dep, uni: d.uni })); } catch (e) {}
+      show(d);
+    });
+  }
+} else { hub(); }
+
+$('pdf').addEventListener('click', async () => { if (document.fonts) await document.fonts.ready; window.print(); });
+</script>
+</body>
+</html>
