@@ -1,0 +1,567 @@
+1
+00:00:00,100 --> 00:00:02,919
+Hello again, and welcome to Assignment Two!
+
+2
+00:00:02,919 --> 00:00:05,869
+This time the equations are no longer linear.
+
+3
+00:00:05,869 --> 00:00:13,539
+We'll learn how to solve systems of nonlinear equations, step by step, exactly as you should write them in your exam.
+
+4
+00:00:13,989 --> 00:00:15,456
+What's the difference?
+
+5
+00:00:15,456 --> 00:00:18,254
+A linear equation is like a straight line.
+
+6
+00:00:18,254 --> 00:00:23,986
+A nonlinear one has squares, products, or exponentials, like x squared, or e to the x.
+
+7
+00:00:23,986 --> 00:00:27,451
+We usually can't solve these exactly, so we iterate.
+
+8
+00:00:27,901 --> 00:00:29,247
+Here's our roadmap.
+
+9
+00:00:29,247 --> 00:00:31,798
+Question One: fixed-point iteration.
+
+10
+00:00:31,798 --> 00:00:33,924
+Question Two: Newton's method.
+
+11
+00:00:33,924 --> 00:00:38,247
+Question Three: Broyden's method, a cheaper cousin of Newton.
+
+12
+00:00:38,247 --> 00:00:42,216
+And Question Four: steepest descent, plus a coding task.
+
+13
+00:00:42,666 --> 00:00:46,439
+And there's an important professor's note in this assignment.
+
+14
+00:00:46,439 --> 00:00:53,059
+When I checked the official key, Question Two hides a surprise, and the coding comment needed a correction.
+
+15
+00:00:53,059 --> 00:00:55,039
+Watch out for the red tip cards.
+
+16
+00:00:55,489 --> 00:00:56,534
+Let's begin.
+
+17
+00:00:57,584 --> 00:00:58,439
+Question One.
+
+18
+00:00:58,439 --> 00:01:03,237
+We have a function G that takes a point x, y, and gives back a new point.
+
+19
+00:01:03,688 --> 00:01:04,957
+What's a fixed point?
+
+20
+00:01:04,957 --> 00:01:07,798
+It's a point that G leaves exactly where it is.
+
+21
+00:01:07,798 --> 00:01:10,578
+If you put it in, you get the same point back.
+
+22
+00:01:11,028 --> 00:01:15,504
+To be sure there is exactly one fixed point, we use this theorem.
+
+23
+00:01:15,504 --> 00:01:16,536
+Two conditions.
+
+24
+00:01:16,536 --> 00:01:19,359
+First, G must map the square into itself.
+
+25
+00:01:19,359 --> 00:01:25,556
+Second, all the partial derivatives must be small: at most K over n, with K less than one.
+
+26
+00:01:26,006 --> 00:01:27,057
+Condition one.
+
+27
+00:01:27,057 --> 00:01:32,237
+If y is between zero and one, then y squared is between zero and one.
+
+28
+00:01:32,237 --> 00:01:38,692
+Add three, divide by five, and g one lies between zero point six and zero point eight.
+
+29
+00:01:38,692 --> 00:01:40,044
+Inside the square!
+
+30
+00:01:40,493 --> 00:01:45,597
+In the same way, g two lies between zero point four and zero point six.
+
+31
+00:01:45,597 --> 00:01:49,837
+So G maps the square into itself, and a fixed point exists.
+
+32
+00:01:50,287 --> 00:01:51,278
+Condition two.
+
+33
+00:01:51,278 --> 00:01:56,798
+The only non-zero partial derivatives are two y over five and two x over five.
+
+34
+00:01:56,798 --> 00:02:00,549
+Their biggest value on the square is zero point four.
+
+35
+00:02:00,999 --> 00:02:05,674
+With n equal to two, we need zero point four to equal K over two.
+
+36
+00:02:05,674 --> 00:02:09,198
+So K is zero point eight, which is less than one.
+
+37
+00:02:09,198 --> 00:02:11,068
+The fixed point is unique.
+
+38
+00:02:11,518 --> 00:02:12,174
+Part (b).
+
+39
+00:02:12,174 --> 00:02:14,435
+Now we iterate from zero, zero.
+
+40
+00:02:14,435 --> 00:02:18,153
+New x comes from old y, and new y comes from old x.
+
+41
+00:02:18,603 --> 00:02:24,725
+Iteration one: three over five is zero point six, and two over five is zero point four.
+
+42
+00:02:25,175 --> 00:02:32,916
+Iteration two: zero point four squared is zero point one six, so x is three point one six over five,
+
+43
+00:02:32,916 --> 00:02:34,851
+zero point six three two.
+
+44
+00:02:34,851 --> 00:02:39,959
+And y is two point three six over five, zero point four seven two.
+
+45
+00:02:40,409 --> 00:02:41,170
+Your turn.
+
+46
+00:02:41,170 --> 00:02:43,830
+Pause, and compute iteration three.
+
+47
+00:02:43,830 --> 00:02:48,239
+Remember, new x uses the old y, zero point four seven two.
+
+48
+00:02:48,689 --> 00:02:53,864
+Here it is: zero point six four four six, and zero point four seven nine nine.
+
+49
+00:02:53,864 --> 00:02:56,518
+And the iterations keep going like this.
+
+50
+00:02:56,968 --> 00:03:01,287
+At step seven, the change is still bigger than ten to the minus five.
+
+51
+00:03:01,287 --> 00:03:02,977
+At step eight it's smaller.
+
+52
+00:03:02,977 --> 00:03:04,541
+So we stop at step eight.
+
+53
+00:03:05,591 --> 00:03:06,483
+Question Two.
+
+54
+00:03:06,483 --> 00:03:09,499
+Three nonlinear equations in three unknowns.
+
+55
+00:03:09,499 --> 00:03:15,533
+We'll use Newton's method from the point zero point one, one point two, one point seven.
+
+56
+00:03:15,983 --> 00:03:19,152
+How does Newton's method work in many dimensions?
+
+57
+00:03:19,152 --> 00:03:25,168
+At each step, we replace the curved functions by their best flat approximation, the Jacobian,
+
+58
+00:03:25,168 --> 00:03:28,079
+and solve a linear system for the correction.
+
+59
+00:03:28,529 --> 00:03:33,819
+First, write F, with everything moved to one side, and its Jacobian, row by row.
+
+60
+00:03:34,269 --> 00:03:36,280
+Now evaluate at the start.
+
+61
+00:03:36,280 --> 00:03:37,363
+f one is zero.
+
+62
+00:03:37,363 --> 00:03:42,623
+f two is four point three four minus five, minus zero point six six.
+
+63
+00:03:42,623 --> 00:03:50,589
+And f three is e to the zero point one, plus zero point one two, minus zero point one seven, minus one.
+
+64
+00:03:51,039 --> 00:03:53,642
+The Jacobian at this point has these entries.
+
+65
+00:03:54,092 --> 00:03:54,894
+Step three.
+
+66
+00:03:54,894 --> 00:03:56,715
+Solve for the correction.
+
+67
+00:03:56,715 --> 00:04:04,147
+Equation one says the three corrections add up to zero, so delta z equals minus delta x minus delta y.
+
+68
+00:04:04,147 --> 00:04:07,425
+Substitute that into the other two equations.
+
+69
+00:04:07,875 --> 00:04:09,495
+Then eliminate delta y.
+
+70
+00:04:09,495 --> 00:04:13,157
+Look at that small number: zero point zero six five.
+
+71
+00:04:13,157 --> 00:04:17,945
+It means the Jacobian is nearly singular, and the step will be huge.
+
+72
+00:04:18,395 --> 00:04:23,794
+Continuing, the iterates do come back and converge to the root zero, one, two.
+
+73
+00:04:23,794 --> 00:04:31,685
+Let's check that root: zero plus one plus two is three, zero plus one plus four is five, and e to the zero is one.
+
+74
+00:04:32,135 --> 00:04:33,974
+But look at the last column.
+
+75
+00:04:33,974 --> 00:04:36,797
+Each step is exactly half the previous one.
+
+76
+00:04:36,797 --> 00:04:39,489
+That's linear convergence, not quadratic!
+
+77
+00:04:39,489 --> 00:04:39,752
+Why?
+
+78
+00:04:40,201 --> 00:04:46,544
+So in exact arithmetic, the step falls below ten to the minus ten only at iteration thirty six.
+
+79
+00:04:46,544 --> 00:04:52,151
+The official key stopped at thirty one, but that was rounding noise in the computer.
+
+80
+00:04:52,151 --> 00:04:55,689
+Writing this in your answer shows real understanding.
+
+81
+00:04:56,740 --> 00:04:57,756
+Question Three.
+
+82
+00:04:57,756 --> 00:04:59,925
+A smaller system, two equations.
+
+83
+00:04:59,925 --> 00:05:02,094
+And now we use Broyden's method.
+
+84
+00:05:02,544 --> 00:05:03,350
+Why Broyden?
+
+85
+00:05:03,350 --> 00:05:10,265
+Newton needs a fresh Jacobian and a new linear solve at every step, which is expensive for big systems.
+
+86
+00:05:10,265 --> 00:05:16,709
+Broyden computes the Jacobian only once, and then just updates its inverse with a cheap formula.
+
+87
+00:05:17,159 --> 00:05:18,196
+Iteration one.
+
+88
+00:05:18,196 --> 00:05:23,751
+At one point five, one point five, F is minus a quarter and plus a quarter.
+
+89
+00:05:23,751 --> 00:05:27,527
+The Jacobian is three, minus one, one, minus three.
+
+90
+00:05:27,978 --> 00:05:35,551
+Invert it using the two by two rule: swap the diagonal, change the sign of the others, and divide by the determinant.
+
+91
+00:05:36,001 --> 00:05:43,111
+Then the step is minus A inverse times F, which gives zero point one two five in both components.
+
+92
+00:05:43,111 --> 00:05:47,435
+So x one is one point six two five, one point six two five.
+
+93
+00:05:47,885 --> 00:05:48,910
+Iteration two.
+
+94
+00:05:48,910 --> 00:05:51,690
+Here's the new ingredient, the update.
+
+95
+00:05:51,690 --> 00:05:56,739
+Compute y, then A inverse times y, then s transposed times A inverse.
+
+96
+00:05:57,189 --> 00:05:58,986
+Put these into the formula.
+
+97
+00:05:58,986 --> 00:06:05,842
+The correction entries are plus or minus one over sixty eight, which is zero point zero one four seven.
+
+98
+00:06:05,842 --> 00:06:07,706
+Add them to the old inverse.
+
+99
+00:06:08,156 --> 00:06:13,885
+And the new step gives x two equals one point six one seven six, in both components.
+
+100
+00:06:13,885 --> 00:06:16,817
+That's exactly fifty five over thirty four.
+
+101
+00:06:17,267 --> 00:06:19,603
+How do Broyden and Newton compare?
+
+102
+00:06:19,603 --> 00:06:22,487
+Newton needs five iterations, Broyden six.
+
+103
+00:06:22,487 --> 00:06:25,303
+Newton is quadratic, Broyden superlinear.
+
+104
+00:06:25,303 --> 00:06:27,913
+But each Broyden step is much cheaper.
+
+105
+00:06:28,363 --> 00:06:29,739
+Finally, the root.
+
+106
+00:06:29,739 --> 00:06:35,471
+Both equations are symmetric, and the iterates stay on the line x equals y.
+
+107
+00:06:35,471 --> 00:06:40,669
+Put x equals y, and you get x squared minus x minus one equals zero.
+
+108
+00:06:40,669 --> 00:06:43,573
+The positive root is the golden ratio!
+
+109
+00:06:44,624 --> 00:06:45,631
+Question Four.
+
+110
+00:06:45,631 --> 00:06:46,854
+Steepest descent.
+
+111
+00:06:46,854 --> 00:06:53,903
+Instead of solving F equals zero directly, we minimise g, the sum of the squares of the equations.
+
+112
+00:06:54,353 --> 00:06:56,397
+Think of g as a hilly landscape.
+
+113
+00:06:56,397 --> 00:06:58,824
+The root is at the bottom of a valley.
+
+114
+00:06:58,824 --> 00:07:04,636
+Steepest descent always walks straight downhill, in the direction opposite to the gradient.
+
+115
+00:07:05,086 --> 00:07:09,653
+At one, one, f one is minus one and f two is plus one, so g is two.
+
+116
+00:07:09,653 --> 00:07:13,812
+The gradient is minus two, minus two, with length root eight.
+
+117
+00:07:14,262 --> 00:07:16,446
+Here's a neat simplification.
+
+118
+00:07:16,446 --> 00:07:23,755
+Along this direction, x equals y, so f two is just minus f one, and g is two times f one squared.
+
+119
+00:07:24,205 --> 00:07:26,132
+Now try alpha equals one.
+
+120
+00:07:26,132 --> 00:07:33,608
+t is one point seven zero seven, and g three is zero point zero eight six, much smaller than two.
+
+121
+00:07:33,608 --> 00:07:39,543
+Then alpha two is a half, which gives g two equals zero point five four four.
+
+122
+00:07:39,994 --> 00:07:45,540
+Fit a parabola through these three points using divided differences, and find its lowest point.
+
+123
+00:07:45,990 --> 00:07:51,257
+At alpha nought, g is only zero point zero five nine, smaller than g three.
+
+124
+00:07:51,257 --> 00:07:52,731
+So we take this step.
+
+125
+00:07:53,182 --> 00:07:56,608
+One step reduced g from two to zero point zero six.
+
+126
+00:07:56,608 --> 00:08:03,528
+Steepest descent is great for getting close, and then we switch to Newton or Broyden to finish quickly.
+
+127
+00:08:03,978 --> 00:08:05,255
+Now the coding task.
+
+128
+00:08:05,255 --> 00:08:10,427
+We run Newton and Broyden on the system of Question Two and print the step sizes.
+
+129
+00:08:10,427 --> 00:08:12,917
+The results are a lesson in themselves.
+
+130
+00:08:13,367 --> 00:08:18,399
+On Question Two, Newton's step ratio settles at zero point five: linear.
+
+131
+00:08:18,399 --> 00:08:22,523
+And Broyden, from the given start, doesn't converge at all.
+
+132
+00:08:22,523 --> 00:08:25,179
+It wanders for two hundred iterations.
+
+133
+00:08:25,179 --> 00:08:28,044
+The singular Jacobian ruins both methods.
+
+134
+00:08:28,494 --> 00:08:34,900
+But on Question Three, where the Jacobian is fine, we see the textbook behaviour: Newton quadratic,
+
+135
+00:08:34,900 --> 00:08:36,452
+and Broyden superlinear.
+
+136
+00:08:36,452 --> 00:08:42,275
+The lesson: these speeds are guaranteed only when the Jacobian at the root is nonsingular.
+
+137
+00:08:42,725 --> 00:08:44,326
+That completes Assignment Two.
+
+138
+00:08:45,375 --> 00:08:46,194
+Let's wrap up.
+
+139
+00:08:46,194 --> 00:08:48,533
+Here's the whole assignment on one page.
+
+140
+00:08:50,455 --> 00:08:55,383
+Your homework: redo Question Three's two Broyden iterations on a blank sheet.
+
+141
+00:08:55,383 --> 00:08:58,647
+It's the most popular exam question from this unit.
+
+142
+00:08:59,097 --> 00:09:01,999
+Thanks for watching, and see you in Assignment Three!

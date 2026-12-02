@@ -1,0 +1,399 @@
+1
+00:00:00,100 --> 00:00:01,807
+Welcome to Assignment Four!
+
+2
+00:00:01,807 --> 00:00:05,349
+In the last assignment, we knew everything at the start.
+
+3
+00:00:05,349 --> 00:00:10,536
+Now we have a new kind of problem: we know the value at the start, AND at the end.
+
+4
+00:00:10,536 --> 00:00:12,686
+These are boundary-value problems.
+
+5
+00:00:13,136 --> 00:00:15,374
+Here's the difference in one picture.
+
+6
+00:00:15,374 --> 00:00:20,575
+An initial-value problem is like throwing a ball when you know the position and speed.
+
+7
+00:00:20,575 --> 00:00:26,320
+A boundary-value problem is like aiming: you know where the ball starts and where it must land.
+
+8
+00:00:26,770 --> 00:00:27,584
+Our roadmap.
+
+9
+00:00:27,584 --> 00:00:29,889
+Question One: the shooting method.
+
+10
+00:00:29,889 --> 00:00:33,550
+Question Two: finite differences for a linear problem.
+
+11
+00:00:33,550 --> 00:00:38,024
+Question Three: finite differences when the equation is nonlinear.
+
+12
+00:00:38,024 --> 00:00:42,770
+And Question Four: the Rayleigh-Ritz method, plus a coding comparison.
+
+13
+00:00:43,220 --> 00:00:46,756
+When I checked the official key, all the values were correct.
+
+14
+00:00:46,756 --> 00:00:51,220
+I've only made two statements more precise, and I'll point them out as we go.
+
+15
+00:00:51,670 --> 00:00:52,716
+Let's start.
+
+16
+00:00:53,766 --> 00:00:54,768
+Question One.
+
+17
+00:00:54,768 --> 00:01:01,171
+Solve y double prime equals y, with y of zero equals zero, and y of one equals one,
+
+18
+00:01:01,171 --> 00:01:05,414
+by linear shooting with R K four and h equals one half.
+
+19
+00:01:05,864 --> 00:01:07,273
+How does shooting work?
+
+20
+00:01:07,273 --> 00:01:13,586
+We solve two initial-value problems instead, and combine them so that the end condition is hit exactly.
+
+21
+00:01:14,036 --> 00:01:20,058
+Here, problem one has zero for everything: zero start, zero slope, and no forcing term.
+
+22
+00:01:20,058 --> 00:01:22,204
+So its solution is simply zero.
+
+23
+00:01:22,204 --> 00:01:23,935
+We only need problem two.
+
+24
+00:01:24,385 --> 00:01:31,340
+Problem two, as a system: u one prime is u two, and u two prime is u one, starting from zero, one.
+
+25
+00:01:31,789 --> 00:01:32,651
+First step.
+
+26
+00:01:32,651 --> 00:01:36,956
+k one is a half times one, zero: zero point five, zero.
+
+27
+00:01:36,956 --> 00:01:41,262
+Then k two, k three and k four follow the same pattern.
+
+28
+00:01:41,711 --> 00:01:45,251
+Combine with weights one, two, two, one over six.
+
+29
+00:01:45,251 --> 00:01:49,946
+y two at zero point five is zero point five two zero eight three.
+
+30
+00:01:50,396 --> 00:01:56,882
+The second step works the same way and gives y two of one equals one point one seven four five eight eight.
+
+31
+00:01:57,331 --> 00:01:58,792
+Step three: combine.
+
+32
+00:01:58,792 --> 00:02:05,362
+c is one over one point one seven four five nine, which is zero point eight five one four.
+
+33
+00:02:05,362 --> 00:02:09,961
+Multiply, and we get zero point four four three four one eight.
+
+34
+00:02:10,411 --> 00:02:15,723
+Even with a huge step of one half, the error is less than one hundred-thousandth.
+
+35
+00:02:15,723 --> 00:02:21,035
+The errors in y two cancel, because they are nearly proportional to y two itself.
+
+36
+00:02:22,085 --> 00:02:23,001
+Question Two.
+
+37
+00:02:23,001 --> 00:02:30,820
+A linear equation with variable coefficients, on one to two, with y of one equals one, and y of two equals two.
+
+38
+00:02:30,820 --> 00:02:31,877
+h is a quarter.
+
+39
+00:02:32,327 --> 00:02:38,075
+The finite-difference idea: replace each derivative by a difference of nearby values.
+
+40
+00:02:38,075 --> 00:02:41,863
+Then the differential equation becomes ordinary algebra.
+
+41
+00:02:42,313 --> 00:02:49,566
+For y double prime equals p y prime plus q y plus r, this gives the standard equation at each node.
+
+42
+00:02:50,016 --> 00:02:53,185
+At the first node, x is one point two five.
+
+43
+00:02:53,185 --> 00:02:58,492
+p is minus one point six, so h over two times p is minus zero point two.
+
+44
+00:02:58,492 --> 00:03:07,189
+The lower coefficient is minus zero point eight, the diagonal two point zero eight, and the upper minus one point two.
+
+45
+00:03:07,639 --> 00:03:10,135
+The other two nodes are done the same way.
+
+46
+00:03:10,135 --> 00:03:14,295
+Moving the boundary values to the right-hand side, we get this system.
+
+47
+00:03:14,745 --> 00:03:18,411
+Solve it by Gaussian elimination, the Thomas algorithm.
+
+48
+00:03:18,411 --> 00:03:21,743
+Eliminate downwards, then substitute back upwards.
+
+49
+00:03:22,193 --> 00:03:27,272
+Compare with the exact solution: the errors are just two or three ten-thousandths,
+
+50
+00:03:27,272 --> 00:03:31,793
+which is what we expect from an order two method with h equals a quarter.
+
+51
+00:03:32,843 --> 00:03:33,963
+Question Three.
+
+52
+00:03:33,963 --> 00:03:38,368
+Now the equation is nonlinear: it contains y times y prime.
+
+53
+00:03:38,818 --> 00:03:42,735
+The differences give a nonlinear system F of w equals zero.
+
+54
+00:03:42,735 --> 00:03:47,714
+And we already know how to solve that: Newton's method from Assignment Two!
+
+55
+00:03:48,164 --> 00:03:53,259
+The straight line from seventeen to forty three thirds has slope minus four thirds.
+
+56
+00:03:53,259 --> 00:03:55,162
+That gives our starting values.
+
+57
+00:03:55,612 --> 00:04:02,807
+At the first node, F one is a quarter times the value of f: thirty two plus six point seven five plus twenty
+
+58
+00:04:02,807 --> 00:04:05,072
+one point seven eight, over eight.
+
+59
+00:04:05,072 --> 00:04:07,537
+That's one point eight nine one five.
+
+60
+00:04:07,987 --> 00:04:10,161
+The Jacobian is tridiagonal.
+
+61
+00:04:10,161 --> 00:04:18,312
+Using f y equals minus y prime over eight, and f y prime equals minus y over eight, we get these entries.
+
+62
+00:04:18,762 --> 00:04:23,711
+Solve J v equals minus F, again with the Thomas algorithm, and update.
+
+63
+00:04:24,161 --> 00:04:25,178
+Keep iterating.
+
+64
+00:04:25,178 --> 00:04:31,958
+Newton converges very fast: the correction drops from zero point one eight, to five ten-thousandths,
+
+65
+00:04:31,958 --> 00:04:33,313
+to three billionths.
+
+66
+00:04:33,764 --> 00:04:39,319
+A small clarification of the key: the number of iterations depends on the tolerance.
+
+67
+00:04:39,319 --> 00:04:44,345
+Below ten to the minus eight we need four; below ten to the minus ten, five.
+
+68
+00:04:44,795 --> 00:04:49,333
+And compared with the exact solution, the error is about six hundredths.
+
+69
+00:04:49,333 --> 00:04:50,972
+That's not Newton's fault.
+
+70
+00:04:50,972 --> 00:04:57,339
+Newton solved the discrete equations exactly; the error comes from the coarse step h equals one half.
+
+71
+00:04:58,389 --> 00:04:59,355
+Question Four.
+
+72
+00:04:59,355 --> 00:05:06,530
+The Rayleigh-Ritz method, on the simple problem minus y double prime equals two, with zero at both ends,
+
+73
+00:05:06,530 --> 00:05:08,117
+and h equals a quarter.
+
+74
+00:05:08,567 --> 00:05:13,943
+Rayleigh-Ritz builds the answer from simple tent-shaped pieces called hat functions.
+
+75
+00:05:13,943 --> 00:05:17,399
+Each one peaks at a single node and is zero elsewhere.
+
+76
+00:05:17,849 --> 00:05:21,200
+The slope of a hat is plus or minus one over h.
+
+77
+00:05:21,200 --> 00:05:25,122
+So the diagonal entries are two over h, which is eight.
+
+78
+00:05:25,122 --> 00:05:28,616
+The neighbours give minus one over h, minus four.
+
+79
+00:05:28,616 --> 00:05:33,465
+And each b is two times the area of a hat, which is zero point five.
+
+80
+00:05:33,915 --> 00:05:36,377
+By symmetry, c one equals c three.
+
+81
+00:05:36,377 --> 00:05:42,896
+Solve the two equations: c two is a quarter, and c one is zero point one eight seven five.
+
+82
+00:05:43,346 --> 00:05:46,818
+And the exact solution is x times one minus x.
+
+83
+00:05:46,818 --> 00:05:55,498
+At the nodes, that's exactly zero point one eight seven five, zero point two five, zero point one eight seven five.
+
+84
+00:05:55,498 --> 00:05:56,932
+Exact at the nodes!
+
+85
+00:05:56,932 --> 00:05:57,234
+Why?
+
+86
+00:05:57,684 --> 00:05:59,523
+Here's the beautiful reason.
+
+87
+00:05:59,523 --> 00:06:03,398
+The nodal errors satisfy a second difference equal to zero.
+
+88
+00:06:03,398 --> 00:06:05,434
+So they lie on a straight line.
+
+89
+00:06:05,434 --> 00:06:09,375
+And that line is zero at both ends, so it's zero everywhere.
+
+90
+00:06:09,825 --> 00:06:11,595
+Finally, the coding task.
+
+91
+00:06:11,595 --> 00:06:18,465
+We compare finite differences and shooting on y double prime equals y, for smaller and smaller h.
+
+92
+00:06:18,915 --> 00:06:22,571
+Finite differences: the ratio is four, so order two.
+
+93
+00:06:22,571 --> 00:06:26,649
+Shooting: the ratios climb towards sixteen, so order four.
+
+94
+00:06:26,649 --> 00:06:32,977
+The key said about sixteen, but for the requested steps they are only eleven and fourteen.
+
+95
+00:06:32,977 --> 00:06:35,789
+That's why I added two extra step sizes.
+
+96
+00:06:36,240 --> 00:06:37,882
+That completes Assignment Four.
+
+97
+00:06:38,932 --> 00:06:41,748
+Let's wrap up with the whole assignment on one page.
+
+98
+00:06:43,850 --> 00:06:47,502
+Your homework: redo Question Four part (a) on a blank sheet.
+
+99
+00:06:47,502 --> 00:06:50,058
+It's short, and it's a favourite in exams.
+
+100
+00:06:50,508 --> 00:06:53,473
+Thanks for watching, and see you in Assignment Five!

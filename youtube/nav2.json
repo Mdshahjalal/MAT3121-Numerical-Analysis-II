@@ -1,0 +1,259 @@
+{
+ "order": [
+  "W0",
+  "U1L1",
+  "U1L2",
+  "U1L3",
+  "U1L4",
+  "U1L5",
+  "U1L6",
+  "U1L7",
+  "R1",
+  "T1",
+  "U2L1",
+  "U2L2",
+  "U2L3",
+  "U2L4",
+  "U2L5",
+  "R2",
+  "T2",
+  "U3L1",
+  "U3L2",
+  "U3L3",
+  "U3L4",
+  "U3L5",
+  "U3L6",
+  "U3L7",
+  "R3",
+  "T3",
+  "U4L1",
+  "U4L2",
+  "U4L3",
+  "U4L4",
+  "U4L5",
+  "U4L6",
+  "R4",
+  "T4",
+  "U5L1",
+  "U5L2",
+  "U5L3",
+  "U5L4",
+  "U5L5",
+  "U5L6",
+  "R5",
+  "T5"
+ ],
+ "nav": {
+  "W0": {
+   "id": "3dOIK2_OvAk",
+   "nav": "— Course navigation —\n▶ Next: U1 L1 | Why Iterate? Norms and Spectral Radius https://youtu.be/8J3tAAGl1v0\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L1": {
+   "id": "8J3tAAGl1v0",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L1-Handout.pdf\n◀ Previous: Numerical Analysis II | Course Welcome https://youtu.be/3dOIK2_OvAk\n▶ Next: U1 L2 | The Jacobi Method https://youtu.be/yXSofiahZu8\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L2": {
+   "id": "yXSofiahZu8",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L2-Handout.pdf\n◀ Previous: U1 L1 | Why Iterate? Norms and Spectral Radius https://youtu.be/8J3tAAGl1v0\n▶ Next: U1 L3 | Gauss–Seidel and Convergence Theory https://youtu.be/FbH4qm2-7H0\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L3": {
+   "id": "FbH4qm2-7H0",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L3-Handout.pdf\n◀ Previous: U1 L2 | The Jacobi Method https://youtu.be/yXSofiahZu8\n▶ Next: U1 L4 | Successive Over-Relaxation (SOR) https://youtu.be/AAcCG-USVxI\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L4": {
+   "id": "AAcCG-USVxI",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L4-Handout.pdf\n◀ Previous: U1 L3 | Gauss–Seidel and Convergence Theory https://youtu.be/FbH4qm2-7H0\n▶ Next: U1 L5 | Eigenvalues: Gerschgorin and the Power Method https://youtu.be/QqQgs631p04\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L5": {
+   "id": "QqQgs631p04",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L5-Handout.pdf\n◀ Previous: U1 L4 | Successive Over-Relaxation (SOR) https://youtu.be/AAcCG-USVxI\n▶ Next: U1 L6 | Householder's Method https://youtu.be/1fSViZnpdw0\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L6": {
+   "id": "1fSViZnpdw0",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L6-Handout.pdf\n◀ Previous: U1 L5 | Eigenvalues: Gerschgorin and the Power Method https://youtu.be/QqQgs631p04\n▶ Next: U1 L7 | The QR Method https://youtu.be/mcIMNigxUt4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U1L7": {
+   "id": "mcIMNigxUt4",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U1-L7-Handout.pdf\n◀ Previous: U1 L6 | Householder's Method https://youtu.be/1fSViZnpdw0\n▶ Next: Unit 1 Review | Iterative Techniques in Matrix Algebra https://youtu.be/Hn60nY5G-lw\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "R1": {
+   "id": "Hn60nY5G-lw",
+   "nav": "— Course navigation —\nUnit 1 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit1.html\n◀ Previous: U1 L7 | The QR Method https://youtu.be/mcIMNigxUt4\n▶ Next: U1 Assignment Solved | Jacobi, Gauss–Seidel, SOR, Householder, Power Method https://youtu.be/8fH9I-N9FaM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "T1": {
+   "id": "8fH9I-N9FaM",
+   "nav": "— Course navigation —\nAssignment 1 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment1.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment1-Worked-Answers.pdf\nUnit 1 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit1.html\n◀ Previous: Unit 1 Review | Iterative Techniques in Matrix Algebra https://youtu.be/Hn60nY5G-lw\n▶ Next: U2 L1 | Introduction and Mathematical Preliminaries https://youtu.be/GOt-B6SX_Vs\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U2L1": {
+   "id": "GOt-B6SX_Vs",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U2-L1-Handout.pdf\n◀ Previous: U1 Assignment Solved | Jacobi, Gauss–Seidel, SOR, Householder, Power Method https://youtu.be/8fH9I-N9FaM\n▶ Next: U2 L2 | Fixed-Point Iteration for Systems https://youtu.be/cazk9PVZ58o\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U2L2": {
+   "id": "cazk9PVZ58o",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U2-L2-Handout.pdf\n◀ Previous: U2 L1 | Introduction and Mathematical Preliminaries https://youtu.be/GOt-B6SX_Vs\n▶ Next: U2 L3 | Newton's Method for Systems https://youtu.be/RRZffP_U5us\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U2L3": {
+   "id": "RRZffP_U5us",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U2-L3-Handout.pdf\n◀ Previous: U2 L2 | Fixed-Point Iteration for Systems https://youtu.be/cazk9PVZ58o\n▶ Next: U2 L4 | Broyden's Quasi-Newton Method https://youtu.be/bETLJq9OSfY\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U2L4": {
+   "id": "bETLJq9OSfY",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U2-L4-Handout.pdf\n◀ Previous: U2 L3 | Newton's Method for Systems https://youtu.be/RRZffP_U5us\n▶ Next: U2 L5 | Steepest Descent and Choosing the Right Method https://youtu.be/Q4LhLlvM5f8\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U2L5": {
+   "id": "Q4LhLlvM5f8",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U2-L5-Handout.pdf\n◀ Previous: U2 L4 | Broyden's Quasi-Newton Method https://youtu.be/bETLJq9OSfY\n▶ Next: Unit 2 Review | Nonlinear Systems of Equations https://youtu.be/63zIJ1UsycU\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "R2": {
+   "id": "63zIJ1UsycU",
+   "nav": "— Course navigation —\nUnit 2 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit2.html\n◀ Previous: U2 L5 | Steepest Descent and Choosing the Right Method https://youtu.be/Q4LhLlvM5f8\n▶ Next: U2 Assignment Solved | Fixed Point, Newton, Broyden, Steepest Descent https://youtu.be/TCXY__vHBZ4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "T2": {
+   "id": "TCXY__vHBZ4",
+   "nav": "— Course navigation —\nAssignment 2 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment2.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment2-Worked-Answers.pdf\nUnit 2 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit2.html\n◀ Previous: Unit 2 Review | Nonlinear Systems of Equations https://youtu.be/63zIJ1UsycU\n▶ Next: U3 L1 | Foundations of IVPs and Euler's Method https://youtu.be/m_z9OY8SPew\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L1": {
+   "id": "m_z9OY8SPew",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L1-Handout.pdf\n◀ Previous: U2 Assignment Solved | Fixed Point, Newton, Broyden, Steepest Descent https://youtu.be/TCXY__vHBZ4\n▶ Next: U3 L2 | Modified Euler, Midpoint and Taylor Methods https://youtu.be/2C59MifhGjA\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L2": {
+   "id": "2C59MifhGjA",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L2-Handout.pdf\n◀ Previous: U3 L1 | Foundations of IVPs and Euler's Method https://youtu.be/m_z9OY8SPew\n▶ Next: U3 L3 | Runge-Kutta Methods https://youtu.be/vxD9MFQdwDM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L3": {
+   "id": "vxD9MFQdwDM",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L3-Handout.pdf\n◀ Previous: U3 L2 | Modified Euler, Midpoint and Taylor Methods https://youtu.be/2C59MifhGjA\n▶ Next: U3 L4 | Extrapolation Methods https://youtu.be/ghkx2qQvBJQ\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L4": {
+   "id": "ghkx2qQvBJQ",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L4-Handout.pdf\n◀ Previous: U3 L3 | Runge-Kutta Methods https://youtu.be/vxD9MFQdwDM\n▶ Next: U3 L5 | Systems and Higher-Order Equations https://youtu.be/4ua7yfZEARE\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L5": {
+   "id": "4ua7yfZEARE",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L5-Handout.pdf\n◀ Previous: U3 L4 | Extrapolation Methods https://youtu.be/ghkx2qQvBJQ\n▶ Next: U3 L6 | Multistep and Predictor-Corrector Methods https://youtu.be/L8H-Xj9fOYI\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L6": {
+   "id": "L8H-Xj9fOYI",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L6-Handout.pdf\n◀ Previous: U3 L5 | Systems and Higher-Order Equations https://youtu.be/4ua7yfZEARE\n▶ Next: U3 L7 | Error, Stability, Stiffness and Method Choice https://youtu.be/cY6HX89ZLc4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U3L7": {
+   "id": "cY6HX89ZLc4",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U3-L7-Handout.pdf\n◀ Previous: U3 L6 | Multistep and Predictor-Corrector Methods https://youtu.be/L8H-Xj9fOYI\n▶ Next: Unit 3 Review | Initial-Value Problems for ODEs https://youtu.be/KkhzYsnL1vs\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "R3": {
+   "id": "KkhzYsnL1vs",
+   "nav": "— Course navigation —\nUnit 3 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit3.html\n◀ Previous: U3 L7 | Error, Stability, Stiffness and Method Choice https://youtu.be/cY6HX89ZLc4\n▶ Next: U3 Assignment Solved | Euler, Taylor, Runge–Kutta, Systems, Stability https://youtu.be/_ek1sZkle-4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "T3": {
+   "id": "_ek1sZkle-4",
+   "nav": "— Course navigation —\nAssignment 3 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment3.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment3-Worked-Answers.pdf\nUnit 3 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit3.html\n◀ Previous: Unit 3 Review | Initial-Value Problems for ODEs https://youtu.be/KkhzYsnL1vs\n▶ Next: U4 L1 | BVP Foundations and Linear Shooting https://youtu.be/3XjL_GRt9F4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L1": {
+   "id": "3XjL_GRt9F4",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L1-Handout.pdf\n◀ Previous: U3 Assignment Solved | Euler, Taylor, Runge–Kutta, Systems, Stability https://youtu.be/_ek1sZkle-4\n▶ Next: U4 L2 | Nonlinear Shooting https://youtu.be/SJVVVyyxNDY\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L2": {
+   "id": "SJVVVyyxNDY",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L2-Handout.pdf\n◀ Previous: U4 L1 | BVP Foundations and Linear Shooting https://youtu.be/3XjL_GRt9F4\n▶ Next: U4 L3 | Finite Differences for Linear BVPs https://youtu.be/bdawctoLy4I\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L3": {
+   "id": "bdawctoLy4I",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L3-Handout.pdf\n◀ Previous: U4 L2 | Nonlinear Shooting https://youtu.be/SJVVVyyxNDY\n▶ Next: U4 L4 | Finite Differences for Nonlinear BVPs https://youtu.be/SOat1npJmWc\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L4": {
+   "id": "SOat1npJmWc",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L4-Handout.pdf\n◀ Previous: U4 L3 | Finite Differences for Linear BVPs https://youtu.be/bdawctoLy4I\n▶ Next: U4 L5 | The Rayleigh-Ritz Method https://youtu.be/sEVwTQ2UCz0\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L5": {
+   "id": "sEVwTQ2UCz0",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L5-Handout.pdf\n◀ Previous: U4 L4 | Finite Differences for Nonlinear BVPs https://youtu.be/SOat1npJmWc\n▶ Next: U4 L6 | Cubic Splines and Choosing a Method https://youtu.be/N6nhEWoSd8w\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U4L6": {
+   "id": "N6nhEWoSd8w",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U4-L6-Handout.pdf\n◀ Previous: U4 L5 | The Rayleigh-Ritz Method https://youtu.be/sEVwTQ2UCz0\n▶ Next: Unit 4 Review | Boundary-Value Problems for ODEs https://youtu.be/PqSO6C-dbhM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "R4": {
+   "id": "PqSO6C-dbhM",
+   "nav": "— Course navigation —\nUnit 4 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit4.html\n◀ Previous: U4 L6 | Cubic Splines and Choosing a Method https://youtu.be/N6nhEWoSd8w\n▶ Next: U4 Assignment Solved | Shooting, Finite Differences, Rayleigh–Ritz https://youtu.be/-iVLObl4rEw\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "T4": {
+   "id": "-iVLObl4rEw",
+   "nav": "— Course navigation —\nAssignment 4 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment4.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment4-Worked-Answers.pdf\nUnit 4 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit4.html\n◀ Previous: Unit 4 Review | Boundary-Value Problems for ODEs https://youtu.be/PqSO6C-dbhM\n▶ Next: U5 L1 | PDE Foundations and the Five-Point Formula https://youtu.be/Wu3bQEQtDeI\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L1": {
+   "id": "Wu3bQEQtDeI",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L1-Handout.pdf\n◀ Previous: U4 Assignment Solved | Shooting, Finite Differences, Rayleigh–Ritz https://youtu.be/-iVLObl4rEw\n▶ Next: U5 L2 | Laplace and Poisson Problems: Systems, Liebmann and SOR https://youtu.be/V__yGCGtrAA\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L2": {
+   "id": "V__yGCGtrAA",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L2-Handout.pdf\n◀ Previous: U5 L1 | PDE Foundations and the Five-Point Formula https://youtu.be/Wu3bQEQtDeI\n▶ Next: U5 L3 | The Heat Equation: Explicit Methods and Stability https://youtu.be/dYGiIGjtkmE\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L3": {
+   "id": "dYGiIGjtkmE",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L3-Handout.pdf\n◀ Previous: U5 L2 | Laplace and Poisson Problems: Systems, Liebmann and SOR https://youtu.be/V__yGCGtrAA\n▶ Next: U5 L4 | Implicit Methods: Backward Difference and Crank-Nicolson https://youtu.be/CN6NWkwBBMA\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L4": {
+   "id": "CN6NWkwBBMA",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L4-Handout.pdf\n◀ Previous: U5 L3 | The Heat Equation: Explicit Methods and Stability https://youtu.be/dYGiIGjtkmE\n▶ Next: U5 L5 | The Wave Equation https://youtu.be/o6jnq3UB-7g\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L5": {
+   "id": "o6jnq3UB-7g",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L5-Handout.pdf\n◀ Previous: U5 L4 | Implicit Methods: Backward Difference and Crank-Nicolson https://youtu.be/CN6NWkwBBMA\n▶ Next: U5 L6 | Stability, Pitfalls and Choosing a Method https://youtu.be/xDwVg0NPpdI\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "U5L6": {
+   "id": "xDwVg0NPpdI",
+   "nav": "— Course navigation —\nHandout (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/handouts/MAT3121-U5-L6-Handout.pdf\n◀ Previous: U5 L5 | The Wave Equation https://youtu.be/o6jnq3UB-7g\n▶ Next: Unit 5 Review | Numerical Solution of PDEs https://youtu.be/eqSMssGDrHM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "R5": {
+   "id": "eqSMssGDrHM",
+   "nav": "— Course navigation —\nUnit 5 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit5.html\n◀ Previous: U5 L6 | Stability, Pitfalls and Choosing a Method https://youtu.be/xDwVg0NPpdI\n▶ Next: U5 Assignment Solved | Poisson, Heat and Wave Equations, Stability https://youtu.be/dJIn4Avizog\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  },
+  "T5": {
+   "id": "dJIn4Avizog",
+   "nav": "— Course navigation —\nAssignment 5 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment5.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment5-Worked-Answers.pdf\nUnit 5 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit5.html\n◀ Previous: Unit 5 Review | Numerical Solution of PDEs https://youtu.be/eqSMssGDrHM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw"
+  }
+ },
+ "tut": {
+  "T1": {
+   "id": "8fH9I-N9FaM",
+   "title": "MAT3121 U1 Assignment Solved | Jacobi, Gauss–Seidel, SOR, Householder, Power Method",
+   "desc": "Unit 1 assignment of MAT 3121 Numerical Analysis II (Iterative Techniques in Matrix Algebra), solved step by step and line by line, the way a full-marks answer should be written in an exam script. Try each question yourself first, pause, then compare your working.\n\nChapters:\n0:00 Introduction and the four questions\n1:22 Question 1: Jacobi and Gauss–Seidel\n6:57 Question 2: SOR and the optimal omega\n9:59 Question 3: Householder's method\n11:55 Question 4: Power and inverse power methods\n13:59 Coding task\n14:47 Homework and wrap-up\n\n— Course navigation —\nAssignment 1 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment1.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment1-Worked-Answers.pdf\nUnit 1 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit1.html\n◀ Previous: Unit 1 Review | Iterative Techniques in Matrix Algebra https://youtu.be/Hn60nY5G-lw\n▶ Next: U2 L1 | Introduction and Mathematical Preliminaries https://youtu.be/GOt-B6SX_Vs\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw\n\nCourse website (notes, handouts, labs, quizzes): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/\n\n#NumericalAnalysis #Mathematics #MAT3121",
+   "tags": "numerical analysis, MAT3121, JSTU, Jacobi method, Gauss-Seidel, SOR, power method, Householder, QR algorithm, eigenvalues, numerical methods, university mathematics, assignment solution, worked solutions, solved step by step, exam preparation"
+  },
+  "T2": {
+   "id": "TCXY__vHBZ4",
+   "title": "MAT3121 U2 Assignment Solved | Fixed Point, Newton, Broyden, Steepest Descent",
+   "desc": "Unit 2 assignment of MAT 3121 Numerical Analysis II (Nonlinear Systems of Equations), solved step by step and line by line, the way a full-marks answer should be written in an exam script. Try each question yourself first, pause, then compare your working.\n\nChapters:\n0:00 Introduction and the four questions\n0:57 Question 1: Fixed-point iteration\n3:05 Question 2: Newton's method\n4:56 Question 3: Broyden's method\n6:44 Question 4: Steepest descent\n8:03 Coding task\n8:50 Homework and wrap-up\n\n— Course navigation —\nAssignment 2 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment2.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment2-Worked-Answers.pdf\nUnit 2 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit2.html\n◀ Previous: Unit 2 Review | Nonlinear Systems of Equations https://youtu.be/63zIJ1UsycU\n▶ Next: U3 L1 | Foundations of IVPs and Euler's Method https://youtu.be/m_z9OY8SPew\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw\n\nCourse website (notes, handouts, labs, quizzes): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/\n\n#NumericalAnalysis #Mathematics #MAT3121",
+   "tags": "numerical analysis, MAT3121, JSTU, Newton method systems, Broyden method, steepest descent, nonlinear equations, numerical methods, university mathematics, assignment solution, worked solutions, solved step by step, exam preparation"
+  },
+  "T3": {
+   "id": "_ek1sZkle-4",
+   "title": "MAT3121 U3 Assignment Solved | Euler, Taylor, Runge–Kutta, Systems, Stability",
+   "desc": "Unit 3 assignment of MAT 3121 Numerical Analysis II (Initial-Value Problems for ODEs), solved step by step and line by line, the way a full-marks answer should be written in an exam script. Try each question yourself first, pause, then compare your working.\n\nChapters:\n0:00 Introduction and the four questions\n0:51 Question 1: Euler's and Taylor's methods, error bound\n3:19 Question 2: Runge–Kutta of order four\n4:34 Question 3: A second-order equation as a system\n6:06 Question 4: Stability\n7:18 Coding task: orders of accuracy\n8:05 Homework and wrap-up\n\n— Course navigation —\nAssignment 3 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment3.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment3-Worked-Answers.pdf\nUnit 3 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit3.html\n◀ Previous: Unit 3 Review | Initial-Value Problems for ODEs https://youtu.be/KkhzYsnL1vs\n▶ Next: U4 L1 | BVP Foundations and Linear Shooting https://youtu.be/3XjL_GRt9F4\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw\n\nCourse website (notes, handouts, labs, quizzes): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/\n\n#NumericalAnalysis #Mathematics #MAT3121",
+   "tags": "numerical analysis, MAT3121, JSTU, Euler method, Runge-Kutta, RK4, Adams predictor corrector, stiff ODE, numerical methods, university mathematics, assignment solution, worked solutions, solved step by step, exam preparation"
+  },
+  "T4": {
+   "id": "-iVLObl4rEw",
+   "title": "MAT3121 U4 Assignment Solved | Shooting, Finite Differences, Rayleigh–Ritz",
+   "desc": "Unit 4 assignment of MAT 3121 Numerical Analysis II (Boundary-Value Problems for ODEs), solved step by step and line by line, the way a full-marks answer should be written in an exam script. Try each question yourself first, pause, then compare your working.\n\nChapters:\n0:00 Introduction and the four questions\n0:53 Question 1: Linear shooting\n2:22 Question 2: Finite differences, linear problem\n3:32 Question 3: Nonlinear finite differences\n4:58 Question 4: Rayleigh–Ritz method\n6:09 Coding task: finite differences vs shooting\n6:43 Homework and wrap-up\n\n— Course navigation —\nAssignment 4 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment4.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment4-Worked-Answers.pdf\nUnit 4 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit4.html\n◀ Previous: Unit 4 Review | Boundary-Value Problems for ODEs https://youtu.be/PqSO6C-dbhM\n▶ Next: U5 L1 | PDE Foundations and the Five-Point Formula https://youtu.be/Wu3bQEQtDeI\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw\n\nCourse website (notes, handouts, labs, quizzes): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/\n\n#NumericalAnalysis #Mathematics #MAT3121",
+   "tags": "numerical analysis, MAT3121, JSTU, shooting method, finite difference method, boundary value problem, Rayleigh-Ritz, numerical methods, university mathematics, assignment solution, worked solutions, solved step by step, exam preparation"
+  },
+  "T5": {
+   "id": "dJIn4Avizog",
+   "title": "MAT3121 U5 Assignment Solved | Poisson, Heat and Wave Equations, Stability",
+   "desc": "Unit 5 assignment of MAT 3121 Numerical Analysis II (Numerical Solution of PDEs), solved step by step and line by line, the way a full-marks answer should be written in an exam script. Try each question yourself first, pause, then compare your working.\n\nChapters:\n0:00 Introduction and the four questions\n0:57 Question 1: Poisson's equation, five-point formula\n2:00 Question 2: Heat equation, explicit and Crank–Nicolson\n3:45 Question 3: Wave equation\n5:26 Question 4: Classification and stability\n6:23 Coding task: stability experiment\n7:35 Homework and wrap-up\n\n— Course navigation —\nAssignment 5 questions (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment5.pdf\nDetailed worked answers (PDF): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/assignments/MAT3121-Assignment5-Worked-Answers.pdf\nUnit 5 self-check quiz and certificate: https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/quiz-unit5.html\n◀ Previous: Unit 5 Review | Numerical Solution of PDEs https://youtu.be/eqSMssGDrHM\nFull course playlist: https://www.youtube.com/playlist?list=PLTWNntjvVLQw\n\nCourse website (notes, handouts, labs, quizzes): https://mdshahjalal.github.io/MAT3121-Numerical-Analysis-II/\n\n#NumericalAnalysis #Mathematics #MAT3121",
+   "tags": "numerical analysis, MAT3121, JSTU, Laplace equation, heat equation, Crank-Nicolson, wave equation, CFL condition, numerical methods, university mathematics, assignment solution, worked solutions, solved step by step, exam preparation"
+  }
+ },
+ "changed": [
+  "R1",
+  "U2L1",
+  "R2",
+  "U3L1",
+  "R3",
+  "U4L1",
+  "R4",
+  "U5L1",
+  "R5"
+ ]
+}

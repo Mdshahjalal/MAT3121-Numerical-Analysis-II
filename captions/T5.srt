@@ -1,0 +1,479 @@
+1
+00:00:00,100 --> 00:00:02,891
+Welcome to Assignment Five, the final one!
+
+2
+00:00:02,891 --> 00:00:07,743
+Now the unknown depends on two variables at once, like position and time.
+
+3
+00:00:07,743 --> 00:00:13,924
+These are partial differential equations, and they describe heat, waves, and electric fields.
+
+4
+00:00:14,373 --> 00:00:18,506
+There are three famous types, and each one gets its own method.
+
+5
+00:00:18,506 --> 00:00:22,180
+The Laplace or Poisson equation describes steady states.
+
+6
+00:00:22,180 --> 00:00:24,673
+The heat equation describes spreading.
+
+7
+00:00:24,673 --> 00:00:27,493
+And the wave equation describes vibrations.
+
+8
+00:00:27,943 --> 00:00:28,779
+Our roadmap.
+
+9
+00:00:28,779 --> 00:00:31,914
+Question One: Poisson's equation on a square.
+
+10
+00:00:31,914 --> 00:00:35,397
+Question Two: the heat equation, with two methods.
+
+11
+00:00:35,397 --> 00:00:37,766
+Question Three: the wave equation.
+
+12
+00:00:37,766 --> 00:00:42,642
+And Question Four: classification, stability, and a coding experiment.
+
+13
+00:00:43,092 --> 00:00:44,525
+And a professor's note.
+
+14
+00:00:44,525 --> 00:00:49,881
+When I checked the official key, the coding table turned out to be for the wrong time,
+
+15
+00:00:49,881 --> 00:00:52,434
+and Question Two part (c) was incomplete.
+
+16
+00:00:52,434 --> 00:00:54,676
+I'll show you the corrected answers.
+
+17
+00:00:55,126 --> 00:00:56,171
+Let's begin.
+
+18
+00:00:57,222 --> 00:00:58,171
+Question One.
+
+19
+00:00:58,171 --> 00:01:05,187
+Solve Laplacian of u equals minus two, on the unit square, with u equal to zero on the boundary,
+
+20
+00:01:05,187 --> 00:01:07,013
+using h equals one third.
+
+21
+00:01:07,463 --> 00:01:09,844
+The tool is the five-point formula.
+
+22
+00:01:09,844 --> 00:01:13,042
+Replace both second derivatives by differences.
+
+23
+00:01:13,042 --> 00:01:18,280
+Then each node is linked to its four neighbours: east, west, north and south.
+
+24
+00:01:18,730 --> 00:01:22,792
+With h equals one third, the grid has four interior nodes.
+
+25
+00:01:22,792 --> 00:01:27,626
+And h squared times f is one ninth times minus two: minus two ninths.
+
+26
+00:01:28,075 --> 00:01:30,638
+By symmetry, all four values are equal.
+
+27
+00:01:30,638 --> 00:01:31,426
+Call them u.
+
+28
+00:01:31,426 --> 00:01:37,995
+Each node has two interior neighbours, each equal to u, and two boundary neighbours, which are zero.
+
+29
+00:01:38,445 --> 00:01:41,407
+So two u minus four u is minus two ninths.
+
+30
+00:01:41,407 --> 00:01:45,848
+That's minus two u equals minus two ninths, and u is one ninth.
+
+31
+00:01:46,298 --> 00:01:51,107
+Compare with the series value, zero point one two zero six nine two.
+
+32
+00:01:51,107 --> 00:01:54,572
+The error is about zero point zero zero nine six.
+
+33
+00:01:54,572 --> 00:01:59,098
+That's expected for such a coarse grid, with only four unknowns.
+
+34
+00:02:00,148 --> 00:02:01,023
+Question Two.
+
+35
+00:02:01,023 --> 00:02:03,782
+The heat equation on a rod of length one.
+
+36
+00:02:03,782 --> 00:02:08,425
+The ends are kept at zero, and the starting temperature is sine pi x.
+
+37
+00:02:08,876 --> 00:02:13,704
+The key number for the heat equation is lambda equals k over h squared.
+
+38
+00:02:13,704 --> 00:02:16,833
+It decides both the formula and the stability.
+
+39
+00:02:17,283 --> 00:02:17,864
+Part (a).
+
+40
+00:02:17,864 --> 00:02:21,864
+With k equals one over thirty two, lambda is exactly one half.
+
+41
+00:02:21,864 --> 00:02:27,800
+Then the middle term vanishes, and each new value is just the average of its two neighbours.
+
+42
+00:02:28,250 --> 00:02:31,607
+Step one: a half of zero plus one is a half.
+
+43
+00:02:31,607 --> 00:02:39,390
+A half of zero point seven zero seven plus zero point seven zero seven is zero point seven zero seven.
+
+44
+00:02:39,390 --> 00:02:40,687
+And a half again.
+
+45
+00:02:41,138 --> 00:02:42,588
+Step two, the same way.
+
+46
+00:02:43,038 --> 00:02:43,675
+Part (b).
+
+47
+00:02:43,675 --> 00:02:44,737
+Crank-Nicolson.
+
+48
+00:02:44,737 --> 00:02:50,965
+It averages the explicit and implicit formulas, so it's both accurate and always stable.
+
+49
+00:02:50,965 --> 00:02:54,009
+With k equals one sixteenth, lambda is one,
+
+50
+00:02:54,009 --> 00:02:59,742
+and the equation becomes four w i minus the neighbours equals the old neighbours.
+
+51
+00:03:00,192 --> 00:03:03,005
+By symmetry w three equals w one.
+
+52
+00:03:03,005 --> 00:03:07,692
+From the first equation, w two is four w one minus one.
+
+53
+00:03:07,692 --> 00:03:13,573
+Substitute: fourteen w one minus four equals one point four one four.
+
+54
+00:03:13,573 --> 00:03:17,408
+So w one is zero point three eight six seven.
+
+55
+00:03:17,858 --> 00:03:18,484
+Part (c).
+
+56
+00:03:18,484 --> 00:03:21,057
+Compare both with the exact solution.
+
+57
+00:03:21,057 --> 00:03:25,647
+The explicit method is off by about four hundredths in the middle.
+
+58
+00:03:25,647 --> 00:03:28,498
+Crank-Nicolson only by seven thousandths.
+
+59
+00:03:28,498 --> 00:03:30,168
+About five times better!
+
+60
+00:03:30,617 --> 00:03:32,650
+Here's a neat way to see it.
+
+61
+00:03:32,650 --> 00:03:35,772
+Sine pi x is simply multiplied by a factor.
+
+62
+00:03:35,772 --> 00:03:40,491
+Explicit gives a half, Crank-Nicolson zero point five four seven,
+
+63
+00:03:40,491 --> 00:03:44,484
+and the exact factor is zero point five three nine six.
+
+64
+00:03:45,534 --> 00:03:46,721
+Question Three.
+
+65
+00:03:46,721 --> 00:03:50,122
+The wave equation, u t t equals four u x x.
+
+66
+00:03:50,122 --> 00:03:54,473
+A vibrating string, starting at sine pi x, and at rest.
+
+67
+00:03:54,923 --> 00:03:59,390
+For waves, the important number is lambda equals alpha k over h.
+
+68
+00:03:59,390 --> 00:04:02,740
+The C F L condition says it must not exceed one.
+
+69
+00:04:02,740 --> 00:04:10,069
+Physically: in one time step, the numerical scheme must be able to 'see' as far as the real wave travels.
+
+70
+00:04:10,519 --> 00:04:17,349
+Here alpha is two, so lambda is two times zero point one over zero point two five: zero point eight.
+
+71
+00:04:17,349 --> 00:04:20,354
+That's at most one, so the scheme is stable.
+
+72
+00:04:20,804 --> 00:04:26,258
+The scheme needs two time levels, so the first step uses a special starting formula.
+
+73
+00:04:26,258 --> 00:04:29,764
+After that, each new level uses the two previous ones.
+
+74
+00:04:30,214 --> 00:04:30,938
+Level one.
+
+75
+00:04:30,938 --> 00:04:38,248
+At the first node: zero point three six times zero point seven zero seven, plus zero point three two.
+
+76
+00:04:38,248 --> 00:04:40,999
+That's zero point five seven four six.
+
+77
+00:04:40,999 --> 00:04:47,658
+In the middle: zero point three six plus zero point three two times one point four one four,
+
+78
+00:04:47,658 --> 00:04:50,481
+which is zero point eight one two five.
+
+79
+00:04:50,931 --> 00:04:53,561
+Level two uses levels one and zero.
+
+80
+00:04:53,561 --> 00:05:00,097
+Try the middle node yourself: zero point seven two times zero point eight one two five,
+
+81
+00:05:00,097 --> 00:05:06,333
+plus zero point six four times two times zero point five seven four six, minus one.
+
+82
+00:05:06,783 --> 00:05:09,938
+The answer is zero point three two zero five.
+
+83
+00:05:09,938 --> 00:05:14,144
+Here's the full table, compared with the exact cos two pi t.
+
+84
+00:05:14,593 --> 00:05:18,449
+The scheme follows the oscillation, even the change of sign.
+
+85
+00:05:18,449 --> 00:05:25,004
+The small, growing error is a phase lag: the numerical wave travels slightly slower than the real one.
+
+86
+00:05:26,054 --> 00:05:27,635
+Question Four, part (a).
+
+87
+00:05:27,635 --> 00:05:29,281
+Classify three equations.
+
+88
+00:05:29,281 --> 00:05:34,353
+We only look at the second-order terms, and compute B squared minus four A C.
+
+89
+00:05:34,803 --> 00:05:37,185
+First: one, minus four, four.
+
+90
+00:05:37,185 --> 00:05:40,554
+Sixteen minus sixteen is zero: parabolic.
+
+91
+00:05:40,554 --> 00:05:44,333
+Second: zero minus four is negative: elliptic.
+
+92
+00:05:44,333 --> 00:05:50,824
+Third, the heat-type equation in x and t: B and C are zero, so zero: parabolic.
+
+93
+00:05:51,274 --> 00:05:51,878
+Part (b).
+
+94
+00:05:51,878 --> 00:05:53,286
+Von Neumann analysis.
+
+95
+00:05:53,286 --> 00:05:59,253
+The idea: put in a single wave, and see whether one time step makes it bigger or smaller.
+
+96
+00:05:59,703 --> 00:06:08,025
+For the backward-difference scheme, substituting gives xi minus one equals minus four lambda xi sine squared.
+
+97
+00:06:08,025 --> 00:06:12,759
+Solve for xi: it's one over one plus four lambda sine squared.
+
+98
+00:06:13,209 --> 00:06:17,562
+The denominator is always at least one, for every lambda.
+
+99
+00:06:17,562 --> 00:06:20,388
+So xi is always between zero and one.
+
+100
+00:06:20,388 --> 00:06:23,214
+The scheme is unconditionally stable!
+
+101
+00:06:23,664 --> 00:06:26,614
+Now the coding task, and the correction.
+
+102
+00:06:26,614 --> 00:06:33,105
+We run the explicit scheme with h equals zero point one, up to t equals zero point four,
+
+103
+00:06:33,105 --> 00:06:38,341
+for lambda equals zero point four, zero point five, and zero point six.
+
+104
+00:06:38,791 --> 00:06:44,291
+At t equals zero point four, the errors are about one thousandth for all three.
+
+105
+00:06:44,291 --> 00:06:48,050
+Even lambda equals zero point six hasn't blown up yet!
+
+106
+00:06:48,500 --> 00:06:52,721
+The official key's numbers are actually the ones at t equals one.
+
+107
+00:06:52,721 --> 00:06:56,878
+So why does lambda zero point six wait so long before exploding?
+
+108
+00:06:56,878 --> 00:06:59,995
+Because sine pi x contains only the smooth mode.
+
+109
+00:06:59,995 --> 00:07:05,320
+The unstable modes start as tiny rounding errors, around ten to the minus sixteen,
+
+110
+00:07:05,320 --> 00:07:08,048
+and grow by one point three four per step.
+
+111
+00:07:08,048 --> 00:07:11,165
+After sixty seven steps they're still invisible.
+
+112
+00:07:11,165 --> 00:07:13,503
+By t equals one, they've taken over.
+
+113
+00:07:13,953 --> 00:07:18,483
+The lesson: instability is a property of the scheme, not of the data.
+
+114
+00:07:18,483 --> 00:07:24,918
+Any perturbation, even rounding, will eventually be amplified when lambda is bigger than one half.
+
+115
+00:07:25,968 --> 00:07:28,720
+Let's wrap up the final assignment on one page.
+
+116
+00:07:30,802 --> 00:07:35,951
+And with that, you've completed all five assignments of Numerical Analysis Two.
+
+117
+00:07:35,951 --> 00:07:41,490
+Your homework: redo Question Two part (b), the Crank-Nicolson step, on a blank sheet.
+
+118
+00:07:41,940 --> 00:07:44,700
+Thank you so much for watching this whole series.
+
+119
+00:07:44,700 --> 00:07:46,052
+Good luck in your exams.
+
+120
+00:07:46,052 --> 00:07:46,953
+You've got this!

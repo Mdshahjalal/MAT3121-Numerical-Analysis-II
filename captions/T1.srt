@@ -1,0 +1,1071 @@
+1
+00:00:00,100 --> 00:00:01,814
+Hi everyone, and welcome!
+
+2
+00:00:01,814 --> 00:00:07,096
+Today we're going to solve Assignment One of Numerical Analysis Two together.
+
+3
+00:00:07,096 --> 00:00:11,897
+Line by line, exactly the way you should write it in your exam script.
+
+4
+00:00:12,347 --> 00:00:16,197
+And please don't worry if you feel like you're starting from zero.
+
+5
+00:00:16,197 --> 00:00:22,672
+Whenever we need an idea from an earlier course, I'll stop and explain it on a yellow note, just like this one.
+
+6
+00:00:23,122 --> 00:00:23,435
+Okay.
+
+7
+00:00:23,435 --> 00:00:26,001
+So, what is this assignment really about?
+
+8
+00:00:26,001 --> 00:00:27,816
+There are just two big ideas.
+
+9
+00:00:28,266 --> 00:00:28,895
+Idea one.
+
+10
+00:00:28,895 --> 00:00:36,520
+We solve a system, A x equals b, not in one go, but by making a guess and then improving it, again and again.
+
+11
+00:00:36,520 --> 00:00:38,548
+That's Questions One and Two.
+
+12
+00:00:38,998 --> 00:00:39,597
+Idea two.
+
+13
+00:00:39,597 --> 00:00:41,993
+We find the eigenvalues of a matrix.
+
+14
+00:00:41,993 --> 00:00:46,917
+These are the special numbers that tell us how a matrix stretches vectors.
+
+15
+00:00:46,917 --> 00:00:49,046
+That's Questions Three and Four.
+
+16
+00:00:49,496 --> 00:00:51,558
+Here's our roadmap for today.
+
+17
+00:00:51,558 --> 00:00:55,112
+Question One: the Jacobi and Gauss-Seidel methods.
+
+18
+00:00:55,112 --> 00:00:58,168
+Question Two: a faster method called S O R.
+
+19
+00:00:58,168 --> 00:01:00,798
+Question Three: Householder's method.
+
+20
+00:01:00,798 --> 00:01:06,627
+And Question Four: the power method, its inverse version, and a short coding task.
+
+21
+00:01:07,077 --> 00:01:10,757
+Before we start, one golden rule for the whole assignment.
+
+22
+00:01:10,757 --> 00:01:12,280
+Write the formula first.
+
+23
+00:01:12,280 --> 00:01:13,802
+Then put in the numbers.
+
+24
+00:01:13,802 --> 00:01:18,434
+Then do one operation per line, and finally box your answer and check it.
+
+25
+00:01:18,434 --> 00:01:21,797
+Examiners love this, and it's how you get full marks.
+
+26
+00:01:22,247 --> 00:01:22,741
+Alright.
+
+27
+00:01:22,741 --> 00:01:24,593
+Let's begin with Question One.
+
+28
+00:01:25,643 --> 00:01:29,121
+Question One gives us three equations in three unknowns.
+
+29
+00:01:29,571 --> 00:01:31,646
+We're asked to do three things.
+
+30
+00:01:31,646 --> 00:01:34,658
+Check that the matrix is diagonally dominant.
+
+31
+00:01:34,658 --> 00:01:37,068
+Run three iterations of two methods.
+
+32
+00:01:37,068 --> 00:01:40,282
+And count how many iterations each method needs.
+
+33
+00:01:40,282 --> 00:01:41,219
+Let's plan it.
+
+34
+00:01:41,669 --> 00:01:42,325
+Part (a).
+
+35
+00:01:42,325 --> 00:01:44,293
+First, the background idea.
+
+36
+00:01:44,934 --> 00:01:48,268
+Think of the diagonal number as the boss of its row.
+
+37
+00:01:48,268 --> 00:01:55,963
+If every row has a strong boss, then Jacobi and Gauss-Seidel are guaranteed to converge, whatever starting guess we use.
+
+38
+00:01:56,413 --> 00:01:57,475
+Now, on the page.
+
+39
+00:01:57,475 --> 00:01:59,912
+Write the matrix A, and check each row.
+
+40
+00:02:00,362 --> 00:02:00,917
+Row one.
+
+41
+00:02:00,917 --> 00:02:02,304
+The diagonal is ten.
+
+42
+00:02:02,304 --> 00:02:06,883
+The others are two and minus one, and their sizes add up to three.
+
+43
+00:02:06,883 --> 00:02:08,618
+Ten is bigger than three.
+
+44
+00:02:09,068 --> 00:02:09,564
+Row two.
+
+45
+00:02:09,564 --> 00:02:12,359
+Eight, against one plus three, which is four.
+
+46
+00:02:12,359 --> 00:02:13,974
+Eight is bigger than four.
+
+47
+00:02:14,424 --> 00:02:15,109
+Row three.
+
+48
+00:02:15,109 --> 00:02:17,983
+Ten, against two plus one, which is three.
+
+49
+00:02:17,983 --> 00:02:19,352
+Ten is bigger again.
+
+50
+00:02:19,802 --> 00:02:20,914
+Every row passes.
+
+51
+00:02:20,914 --> 00:02:25,426
+So A is strictly diagonally dominant, and both methods will converge.
+
+52
+00:02:25,426 --> 00:02:26,800
+That's part (a) done.
+
+53
+00:02:27,250 --> 00:02:27,806
+Part (b).
+
+54
+00:02:27,806 --> 00:02:29,536
+What is an iterative method?
+
+55
+00:02:29,536 --> 00:02:31,452
+Here's the idea in one picture.
+
+56
+00:02:31,902 --> 00:02:36,369
+And the difference between our two methods is only in the bookkeeping.
+
+57
+00:02:36,369 --> 00:02:39,878
+Jacobi uses only the old values from the previous step.
+
+58
+00:02:39,878 --> 00:02:45,876
+Gauss-Seidel is a bit impatient: it uses each new value immediately, as soon as it's computed.
+
+59
+00:02:46,326 --> 00:02:49,889
+Step one, always: solve equation number i for x i.
+
+60
+00:02:49,889 --> 00:02:56,160
+From the first equation we get x one, from the second x two, and from the third x three.
+
+61
+00:02:56,610 --> 00:02:57,406
+Now Jacobi.
+
+62
+00:02:57,406 --> 00:03:01,602
+We start from the zero vector, so every old value is zero.
+
+63
+00:03:02,052 --> 00:03:03,126
+Iteration one.
+
+64
+00:03:03,126 --> 00:03:09,720
+Put zeros into the first formula: seven minus two times zero, plus zero, all over ten.
+
+65
+00:03:09,720 --> 00:03:13,018
+That's seven over ten, or zero point seven.
+
+66
+00:03:13,468 --> 00:03:18,758
+Then x two: minus four, minus zero, minus three times zero, over eight.
+
+67
+00:03:18,758 --> 00:03:20,919
+That's minus zero point five.
+
+68
+00:03:20,919 --> 00:03:24,198
+And x three: nine over ten, zero point nine.
+
+69
+00:03:24,648 --> 00:03:25,586
+Iteration two.
+
+70
+00:03:25,586 --> 00:03:29,404
+Now we use these three values, but only these old values.
+
+71
+00:03:29,404 --> 00:03:31,347
+Watch the brackets carefully.
+
+72
+00:03:31,797 --> 00:03:37,638
+For x two, minus four, minus zero point seven, minus three times zero point nine.
+
+73
+00:03:37,638 --> 00:03:43,552
+That's minus seven point four over eight, which is minus zero point nine two five.
+
+74
+00:03:44,002 --> 00:03:49,700
+And x three: nine plus two times zero point seven, plus minus zero point five.
+
+75
+00:03:49,700 --> 00:03:53,644
+That's nine point nine over ten, zero point nine nine.
+
+76
+00:03:54,094 --> 00:03:57,097
+Iteration three works in exactly the same way.
+
+77
+00:03:57,097 --> 00:03:58,338
+Here are the lines.
+
+78
+00:03:58,338 --> 00:04:02,777
+Notice how the numbers are creeping towards one, minus one, and one.
+
+79
+00:04:03,227 --> 00:04:04,345
+Now Gauss-Seidel.
+
+80
+00:04:04,345 --> 00:04:05,266
+Same formulas.
+
+81
+00:04:05,266 --> 00:04:11,184
+The only change: as soon as we have a new x one, we use it straight away to compute x two.
+
+82
+00:04:11,634 --> 00:04:13,204
+Here's the key moment.
+
+83
+00:04:13,204 --> 00:04:18,483
+For x two, we use the brand new x one, zero point seven, not the old zero.
+
+84
+00:04:18,483 --> 00:04:25,117
+So we get minus four point seven over eight, which is minus zero point five eight seven five.
+
+85
+00:04:25,567 --> 00:04:32,716
+And for x three, we use both new values: zero point seven and minus zero point five eight seven five.
+
+86
+00:04:32,716 --> 00:04:36,255
+That gives nine point eight one two five over ten.
+
+87
+00:04:36,705 --> 00:04:37,357
+Your turn!
+
+88
+00:04:37,357 --> 00:04:41,268
+Pause the video and try Gauss-Seidel iteration two yourself.
+
+89
+00:04:41,268 --> 00:04:46,092
+Start from these three values, and remember to use each new value at once.
+
+90
+00:04:46,542 --> 00:04:47,497
+Welcome back.
+
+91
+00:04:47,497 --> 00:04:49,039
+Here's iteration two.
+
+92
+00:04:49,039 --> 00:04:56,312
+x one is nine point one five six two five over ten, which is zero point nine one five six two five.
+
+93
+00:04:56,762 --> 00:04:59,077
+Then x two uses that new x one.
+
+94
+00:04:59,077 --> 00:05:01,989
+And x three uses the two newest values.
+
+95
+00:05:02,439 --> 00:05:04,799
+And iteration three, the same way.
+
+96
+00:05:04,799 --> 00:05:10,976
+Look at that: zero point nine nine five, minus zero point nine nine four, and nearly one.
+
+97
+00:05:10,976 --> 00:05:12,295
+Very close already.
+
+98
+00:05:12,745 --> 00:05:15,293
+Let's put both methods side by side.
+
+99
+00:05:15,293 --> 00:05:21,876
+After three steps, Gauss-Seidel is clearly closer to the exact solution, one, minus one, one.
+
+100
+00:05:22,326 --> 00:05:24,879
+And always check the exact answer.
+
+101
+00:05:24,879 --> 00:05:27,356
+Ten minus two minus one is seven.
+
+102
+00:05:27,356 --> 00:05:30,435
+One minus eight plus three is minus four.
+
+103
+00:05:30,435 --> 00:05:33,138
+Minus two plus one plus ten is nine.
+
+104
+00:05:33,138 --> 00:05:33,739
+Perfect.
+
+105
+00:05:34,189 --> 00:05:34,716
+Part (c).
+
+106
+00:05:34,716 --> 00:05:36,473
+How do we decide when to stop?
+
+107
+00:05:36,473 --> 00:05:40,162
+We look at how much the answer changed, compared with its size.
+
+108
+00:05:40,612 --> 00:05:47,896
+Doing this for every step, Jacobi's relative change at step six is zero point zero zero one four.
+
+109
+00:05:47,896 --> 00:05:48,948
+Still too big.
+
+110
+00:05:48,948 --> 00:05:53,153
+At step seven it drops to zero point zero zero zero two.
+
+111
+00:05:53,153 --> 00:05:55,631
+So Jacobi needs seven iterations.
+
+112
+00:05:56,081 --> 00:05:58,807
+Gauss-Seidel gets there one step sooner.
+
+113
+00:05:58,807 --> 00:06:02,556
+At step six its change is less than one ten thousandth.
+
+114
+00:06:02,556 --> 00:06:03,782
+So six iterations.
+
+115
+00:06:04,232 --> 00:06:04,741
+But why?
+
+116
+00:06:04,741 --> 00:06:10,782
+To explain it, we need one of the most important ideas in this whole unit: the spectral radius.
+
+117
+00:06:11,232 --> 00:06:14,715
+So, if rho is a half, the error halves at every step.
+
+118
+00:06:14,715 --> 00:06:18,921
+If rho is a tenth, you gain a whole correct digit at every step.
+
+119
+00:06:18,921 --> 00:06:21,024
+Let's find rho for both methods.
+
+120
+00:06:21,474 --> 00:06:26,069
+Expanding the determinant gives a cubic, and it factorises nicely.
+
+121
+00:06:26,069 --> 00:06:28,296
+One root is zero point two five.
+
+122
+00:06:28,296 --> 00:06:33,100
+The other two are complex, with size about zero point two three five.
+
+123
+00:06:33,550 --> 00:06:37,155
+For Gauss-Seidel, the same idea gives this quadratic.
+
+124
+00:06:37,155 --> 00:06:40,420
+Its biggest root is zero point one two five six.
+
+125
+00:06:40,870 --> 00:06:42,988
+So here's the full explanation.
+
+126
+00:06:42,988 --> 00:06:48,590
+Gauss-Seidel shrinks the error by a factor of about zero point one three per step.
+
+127
+00:06:48,590 --> 00:06:51,392
+Jacobi only by about zero point two five.
+
+128
+00:06:51,392 --> 00:06:56,038
+That's why Gauss-Seidel reaches the tolerance one iteration earlier.
+
+129
+00:06:57,088 --> 00:06:58,029
+Question Two.
+
+130
+00:06:58,029 --> 00:07:02,374
+A new matrix: two on the diagonal, and minus one next to it.
+
+131
+00:07:02,374 --> 00:07:04,981
+The exact solution is one, one, one.
+
+132
+00:07:05,431 --> 00:07:10,180
+Our plan: find two spectral radii and the best relaxation factor.
+
+133
+00:07:10,180 --> 00:07:11,934
+Do two S O R iterations.
+
+134
+00:07:11,934 --> 00:07:14,199
+Then compare the three methods.
+
+135
+00:07:14,649 --> 00:07:16,408
+But first, what is S O R?
+
+136
+00:07:16,408 --> 00:07:18,871
+Imagine pushing a child on a swing.
+
+137
+00:07:18,871 --> 00:07:21,966
+Gauss-Seidel gives a push of a certain size.
+
+138
+00:07:21,966 --> 00:07:25,977
+S O R says: push a little bit further, by a factor omega.
+
+139
+00:07:26,427 --> 00:07:27,069
+Part (a).
+
+140
+00:07:27,069 --> 00:07:30,350
+The Jacobi matrix is D inverse times L plus U.
+
+141
+00:07:30,350 --> 00:07:35,771
+Here D is two times the identity, so we just halve the off-diagonal entries.
+
+142
+00:07:36,221 --> 00:07:40,018
+Expand the determinant along the first row, one line at a time.
+
+143
+00:07:40,468 --> 00:07:45,154
+So the eigenvalues are zero, and plus or minus one over root two.
+
+144
+00:07:45,154 --> 00:07:48,831
+The spectral radius is zero point seven zero seven.
+
+145
+00:07:49,281 --> 00:07:53,334
+Here's a lovely shortcut for tridiagonal matrices like this one.
+
+146
+00:07:53,784 --> 00:08:00,483
+So Gauss-Seidel's spectral radius is simply zero point seven zero seven squared, which is one half.
+
+147
+00:08:00,933 --> 00:08:06,409
+And the optimal omega: two, over one plus the square root of one minus a half.
+
+148
+00:08:06,409 --> 00:08:13,008
+That's two over one point seven zero seven, which is one point one seven one five seven three.
+
+149
+00:08:13,458 --> 00:08:14,128
+Part (b).
+
+150
+00:08:14,128 --> 00:08:16,733
+The S O R formulas for this matrix.
+
+151
+00:08:16,733 --> 00:08:24,402
+Each one is: one minus omega, times the old value, plus omega over two, times the Gauss-Seidel bracket.
+
+152
+00:08:24,852 --> 00:08:28,654
+Compute the two constants once, so the rest is easy.
+
+153
+00:08:28,654 --> 00:08:33,115
+One minus omega is minus zero point one seven one five seven,
+
+154
+00:08:33,115 --> 00:08:37,502
+and omega over two is zero point five eight five seven nine.
+
+155
+00:08:37,952 --> 00:08:39,714
+Iteration one, from zero.
+
+156
+00:08:39,714 --> 00:08:45,142
+The first term is always zero this time, because the old values are all zero.
+
+157
+00:08:45,592 --> 00:08:46,600
+Iteration two.
+
+158
+00:08:46,600 --> 00:08:49,482
+Now the first term is not zero any more.
+
+159
+00:08:49,482 --> 00:08:55,678
+For x one: minus zero point one zero zero five, plus zero point seven eight six eight,
+
+160
+00:08:55,678 --> 00:08:58,776
+which gives zero point six eight six three.
+
+161
+00:08:59,226 --> 00:09:01,466
+And the same for x two and x three.
+
+162
+00:09:04,325 --> 00:09:05,968
+Let's box both iterates.
+
+163
+00:09:06,418 --> 00:09:07,008
+Part (c).
+
+164
+00:09:07,008 --> 00:09:10,944
+Here's a neat trick for predicting the number of iterations.
+
+165
+00:09:10,944 --> 00:09:17,240
+If each step multiplies the error by rho, then to shrink it by a factor of ten to the minus six,
+
+166
+00:09:17,240 --> 00:09:21,372
+we need about log of ten to the minus six, over log rho, steps.
+
+167
+00:09:21,822 --> 00:09:24,456
+For Jacobi that predicts about forty.
+
+168
+00:09:24,456 --> 00:09:26,591
+For Gauss-Seidel about twenty.
+
+169
+00:09:26,591 --> 00:09:29,438
+And for optimal S O R, only about eight.
+
+170
+00:09:29,888 --> 00:09:34,261
+And when we actually run them: thirty nine, twenty one, and eleven.
+
+171
+00:09:34,261 --> 00:09:38,699
+Gauss-Seidel needs half of Jacobi's work, and S O R about a quarter.
+
+172
+00:09:39,149 --> 00:09:40,925
+Why eleven and not eight?
+
+173
+00:09:40,925 --> 00:09:45,541
+At the optimal omega, the iteration matrix is not diagonalisable,
+
+174
+00:09:45,541 --> 00:09:52,430
+so the error shrinks like k times rho to the k, and that little extra factor k costs a few steps.
+
+175
+00:09:52,430 --> 00:09:56,194
+Mentioning this in the exam shows real understanding.
+
+176
+00:09:56,644 --> 00:09:58,159
+That's Question Two done.
+
+177
+00:09:59,209 --> 00:10:00,185
+Question Three.
+
+178
+00:10:00,185 --> 00:10:05,908
+We want to reduce this symmetric matrix to tridiagonal form, using Householder's method.
+
+179
+00:10:06,358 --> 00:10:08,192
+What is a Householder matrix?
+
+180
+00:10:08,192 --> 00:10:09,078
+It's a mirror.
+
+181
+00:10:09,078 --> 00:10:11,292
+It reflects vectors across a plane.
+
+182
+00:10:11,292 --> 00:10:13,696
+And two things make it perfect for us.
+
+183
+00:10:14,146 --> 00:10:17,777
+For a three by three matrix, we need only one mirror.
+
+184
+00:10:17,777 --> 00:10:22,573
+Here's the plan: alpha, then r, then the vector w, then P, then P A P.
+
+185
+00:10:23,023 --> 00:10:24,129
+Step one: alpha.
+
+186
+00:10:24,129 --> 00:10:27,724
+Add up the squares below the diagonal in column one.
+
+187
+00:10:27,724 --> 00:10:29,452
+That's one plus one, two.
+
+188
+00:10:29,452 --> 00:10:33,668
+Alpha is minus root two, with the sign opposite to a two one.
+
+189
+00:10:34,118 --> 00:10:35,023
+Step two: r.
+
+190
+00:10:35,023 --> 00:10:39,771
+Two r squared equals alpha squared minus alpha times a two one.
+
+191
+00:10:39,771 --> 00:10:41,655
+That's two plus root two.
+
+192
+00:10:41,655 --> 00:10:44,444
+So r is one point three zero six six.
+
+193
+00:10:44,894 --> 00:10:46,803
+Step three: the vector w.
+
+194
+00:10:46,803 --> 00:10:48,635
+Its first entry is zero.
+
+195
+00:10:48,635 --> 00:10:52,300
+The second is a two one minus alpha, over two r.
+
+196
+00:10:52,300 --> 00:10:55,048
+The third is a three one over two r.
+
+197
+00:10:55,498 --> 00:10:56,893
+Step four: build P.
+
+198
+00:10:56,893 --> 00:11:02,837
+Using the exact values, every entry comes out as plus or minus one over root two.
+
+199
+00:11:02,837 --> 00:11:04,672
+Let's call that number c.
+
+200
+00:11:05,122 --> 00:11:06,662
+Step five: multiply.
+
+201
+00:11:06,662 --> 00:11:08,819
+First P times A, row by row.
+
+202
+00:11:08,819 --> 00:11:10,744
+Then multiply by P again.
+
+203
+00:11:10,744 --> 00:11:15,596
+Because c squared is a half, everything simplifies beautifully.
+
+204
+00:11:16,046 --> 00:11:17,516
+And here's the result.
+
+205
+00:11:17,516 --> 00:11:20,121
+It's tridiagonal, exactly as we wanted.
+
+206
+00:11:20,571 --> 00:11:21,233
+Step six.
+
+207
+00:11:21,233 --> 00:11:22,925
+Always check the trace.
+
+208
+00:11:22,925 --> 00:11:25,499
+Four plus four plus four is twelve.
+
+209
+00:11:25,499 --> 00:11:28,514
+Four plus five plus three is also twelve.
+
+210
+00:11:28,514 --> 00:11:28,955
+Great.
+
+211
+00:11:29,405 --> 00:11:30,752
+Now the eigenvalues.
+
+212
+00:11:30,752 --> 00:11:37,349
+Since the two three entry is zero, the matrix splits into a two by two block and the number three.
+
+213
+00:11:37,349 --> 00:11:42,802
+The block gives lambda squared minus nine lambda plus eighteen, which factorises.
+
+214
+00:11:43,252 --> 00:11:48,092
+And a final double check: six plus three plus three is twelve, the trace.
+
+215
+00:11:48,092 --> 00:11:52,932
+Six times three times three is fifty four, which is the determinant of A.
+
+216
+00:11:52,932 --> 00:11:54,324
+Question Three, done!
+
+217
+00:11:55,374 --> 00:11:56,240
+Question Four.
+
+218
+00:11:56,240 --> 00:11:57,352
+Here's our matrix.
+
+219
+00:11:57,352 --> 00:12:03,780
+We'll find its largest eigenvalue with the power method, and its smallest with the inverse power method.
+
+220
+00:12:04,230 --> 00:12:06,984
+The idea of the power method is simple.
+
+221
+00:12:06,984 --> 00:12:09,809
+Multiply a vector by A, again and again.
+
+222
+00:12:09,809 --> 00:12:16,518
+It's like a choir: the loudest voice, the biggest eigenvalue, slowly drowns out all the others.
+
+223
+00:12:16,968 --> 00:12:20,765
+For our matrix, y equals A x means these three formulas.
+
+224
+00:12:21,215 --> 00:12:22,238
+Iteration one.
+
+225
+00:12:22,238 --> 00:12:25,378
+A times one, one, one is three, five, five.
+
+226
+00:12:25,378 --> 00:12:28,227
+Our estimate is the first entry, three.
+
+227
+00:12:28,227 --> 00:12:31,732
+The biggest entry is five, so we divide by five.
+
+228
+00:12:32,182 --> 00:12:33,219
+Iteration two.
+
+229
+00:12:33,219 --> 00:12:36,993
+Two times zero point six plus one is two point two.
+
+230
+00:12:36,993 --> 00:12:39,213
+Then four point six, and five.
+
+231
+00:12:39,213 --> 00:12:41,804
+The estimate is now four point six.
+
+232
+00:12:42,254 --> 00:12:44,949
+Iteration three gives four point nine two.
+
+233
+00:12:44,949 --> 00:12:50,339
+Keep going, and the estimates settle down slowly towards four point seven three two.
+
+234
+00:12:50,789 --> 00:12:52,801
+Now the inverse power method.
+
+235
+00:12:52,801 --> 00:12:53,980
+Here's the trick.
+
+236
+00:12:53,980 --> 00:13:00,432
+If we shift by q, the eigenvalue closest to q becomes the biggest one for the inverse matrix.
+
+237
+00:13:00,882 --> 00:13:04,695
+With q equal to one, we solve this system at every step.
+
+238
+00:13:04,695 --> 00:13:10,823
+Solve it once in general: subtract equations, and you get y three, then y two, then y one.
+
+239
+00:13:11,273 --> 00:13:13,947
+Iteration one, from one, one, one.
+
+240
+00:13:13,947 --> 00:13:15,363
+y three is a half.
+
+241
+00:13:15,363 --> 00:13:17,093
+y two is minus a half.
+
+242
+00:13:17,093 --> 00:13:18,980
+y one is one point five.
+
+243
+00:13:18,980 --> 00:13:24,564
+So lambda is one plus one over one point five: one point six six seven.
+
+244
+00:13:25,014 --> 00:13:32,715
+Iteration two gives one point three one six, and then the estimates drop very quickly to one point two six eight six.
+
+245
+00:13:33,165 --> 00:13:34,884
+Part (c), the comparison.
+
+246
+00:13:34,884 --> 00:13:40,109
+The power method improves by a factor of only zero point six three per step.
+
+247
+00:13:40,109 --> 00:13:44,715
+The inverse power method improves by zero point one three per step,
+
+248
+00:13:44,715 --> 00:13:48,909
+because the shift q equals one sits very close to the answer.
+
+249
+00:13:49,359 --> 00:13:55,104
+After four or five steps, the power method is still off by zero point zero seven seven.
+
+250
+00:13:55,104 --> 00:13:59,066
+The inverse power method is off by less than one thousandth.
+
+251
+00:13:59,516 --> 00:14:01,288
+Finally, the coding task.
+
+252
+00:14:01,288 --> 00:14:04,691
+We apply S O R to a big twenty by twenty system.
+
+253
+00:14:04,691 --> 00:14:10,929
+Here's the heart of the code: one sweep through the unknowns, each one relaxed by omega.
+
+254
+00:14:11,379 --> 00:14:13,439
+And the results are dramatic.
+
+255
+00:14:13,439 --> 00:14:16,564
+Jacobi needs over twelve hundred iterations.
+
+256
+00:14:16,564 --> 00:14:19,476
+Gauss-Seidel about six hundred and sixty.
+
+257
+00:14:19,476 --> 00:14:25,228
+But S O R with the optimal omega, one point seven four, needs only seventy three.
+
+258
+00:14:25,228 --> 00:14:28,211
+That's seventeen times faster than Jacobi!
+
+259
+00:14:29,261 --> 00:14:30,080
+Let's wrap up.
+
+260
+00:14:30,080 --> 00:14:32,418
+Here's the whole assignment on one page.
+
+261
+00:14:34,046 --> 00:14:36,926
+And if you remember only one idea from today,
+
+262
+00:14:36,926 --> 00:14:42,366
+let it be this one: the spectral radius controls the speed of every iterative method.
+
+263
+00:14:42,816 --> 00:14:45,717
+Before you write your own script, run through this checklist.
+
+264
+00:14:46,167 --> 00:14:47,441
+Here's your homework.
+
+265
+00:14:47,441 --> 00:14:52,776
+Close this video, take a blank sheet of paper, and solve Question One again on your own.
+
+266
+00:14:52,776 --> 00:14:56,535
+If you get stuck, come back to that exact moment in the video.
+
+267
+00:14:56,985 --> 00:14:58,991
+Thanks for watching, and good luck.
+
+268
+00:14:58,991 --> 00:14:59,908
+You've got this!

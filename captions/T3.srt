@@ -1,0 +1,495 @@
+1
+00:00:00,100 --> 00:00:01,870
+Welcome to Assignment Three!
+
+2
+00:00:01,870 --> 00:00:08,953
+This one is all about differential equations, and how a computer can follow a solution one small step at a time.
+
+3
+00:00:09,403 --> 00:00:16,309
+An initial-value problem tells us two things: how y changes, through y prime equals f of t and y,
+
+4
+00:00:16,309 --> 00:00:18,729
+and where we start, y at t nought.
+
+5
+00:00:18,729 --> 00:00:21,648
+From that, we want to predict y later on.
+
+6
+00:00:22,098 --> 00:00:23,397
+Here's the roadmap.
+
+7
+00:00:23,397 --> 00:00:27,907
+Question One: Euler's method, Taylor's method, and an error bound.
+
+8
+00:00:27,907 --> 00:00:31,871
+Question Two: the famous Runge-Kutta method of order four.
+
+9
+00:00:31,871 --> 00:00:36,040
+Question Three: a second-order equation turned into a system.
+
+10
+00:00:36,040 --> 00:00:41,234
+And Question Four: stability, and a coding experiment on orders of accuracy.
+
+11
+00:00:41,684 --> 00:00:47,213
+Good news: when I checked the official key for this assignment, every single value was correct.
+
+12
+00:00:47,213 --> 00:00:48,959
+So let's simply learn it well.
+
+13
+00:00:49,409 --> 00:00:50,369
+Let's go.
+
+14
+00:00:51,419 --> 00:00:52,450
+Question One.
+
+15
+00:00:52,450 --> 00:00:59,667
+Our equation is y prime equals minus y plus t plus one, starting from y of zero equals one.
+
+16
+00:00:59,667 --> 00:01:05,456
+We take steps of h equals zero point one, up to t equals zero point five.
+
+17
+00:01:05,906 --> 00:01:08,741
+Euler's method is the simplest idea possible.
+
+18
+00:01:08,741 --> 00:01:13,906
+Stand at a point, look at the slope, and walk in a straight line for a distance h.
+
+19
+00:01:14,356 --> 00:01:20,348
+For our equation, that's w plus zero point one times minus w plus t plus one.
+
+20
+00:01:20,348 --> 00:01:25,407
+Step one: one plus zero point one times zero, which is still one.
+
+21
+00:01:25,857 --> 00:01:32,093
+Step two: one plus zero point one times zero point one, which is one point zero one.
+
+22
+00:01:32,093 --> 00:01:35,137
+Step three gives one point zero two nine.
+
+23
+00:01:35,587 --> 00:01:42,733
+And the last two steps the same way: one point zero five six one, and one point zero nine zero four nine.
+
+24
+00:01:43,183 --> 00:01:43,780
+Part (b).
+
+25
+00:01:43,780 --> 00:01:48,090
+Taylor's method of order two adds a correction for the curvature.
+
+26
+00:01:48,090 --> 00:01:51,802
+We need f prime: the derivative of f along the solution.
+
+27
+00:01:52,252 --> 00:01:55,447
+Differentiate minus y plus t plus one.
+
+28
+00:01:55,447 --> 00:02:00,492
+The derivative of minus y is minus y prime, and of t is one.
+
+29
+00:02:00,492 --> 00:02:03,266
+Then replace y prime by f itself.
+
+30
+00:02:03,266 --> 00:02:06,545
+It simplifies beautifully to y minus t.
+
+31
+00:02:06,995 --> 00:02:16,101
+Step one: f is zero, f prime is one, so w one is one plus zero point one times zero plus zero point zero five.
+
+32
+00:02:16,101 --> 00:02:18,750
+That's one point zero zero five.
+
+33
+00:02:19,200 --> 00:02:20,969
+Try step two yourself.
+
+34
+00:02:20,969 --> 00:02:22,255
+Pause the video.
+
+35
+00:02:22,255 --> 00:02:27,480
+f is minus one point zero zero five plus zero point one plus one,
+
+36
+00:02:27,480 --> 00:02:32,384
+and f prime is one point zero zero five minus zero point one.
+
+37
+00:02:32,834 --> 00:02:36,529
+The answer is one point zero one nine zero two five.
+
+38
+00:02:36,529 --> 00:02:41,005
+Here are all five values, next to Euler and the exact solution.
+
+39
+00:02:41,455 --> 00:02:42,098
+Part (c).
+
+40
+00:02:42,098 --> 00:02:43,956
+The error bound for Euler.
+
+41
+00:02:43,956 --> 00:02:49,817
+It needs two numbers: L, the Lipschitz constant, and M, a bound on y double prime.
+
+42
+00:02:50,267 --> 00:02:55,166
+The derivative of f with respect to y is minus one, so L is one.
+
+43
+00:02:55,166 --> 00:03:00,293
+And y double prime is e to the minus t, whose biggest value is one.
+
+44
+00:03:00,293 --> 00:03:01,211
+So M is one.
+
+45
+00:03:01,661 --> 00:03:08,523
+At t equals zero point five, the bound is zero point zero five times e to the half minus one,
+
+46
+00:03:08,523 --> 00:03:11,475
+which is zero point zero three two four.
+
+47
+00:03:11,925 --> 00:03:14,557
+The actual error is about half the bound.
+
+48
+00:03:14,557 --> 00:03:16,804
+The bound is true, but pessimistic.
+
+49
+00:03:16,804 --> 00:03:18,794
+That's normal for error bounds.
+
+50
+00:03:19,844 --> 00:03:20,830
+Question Two.
+
+51
+00:03:20,830 --> 00:03:27,657
+The equation is y prime equals y minus t squared plus one, with y of zero equals one half.
+
+52
+00:03:27,657 --> 00:03:32,132
+We take two steps of R K four with h equals zero point one.
+
+53
+00:03:32,582 --> 00:03:35,699
+R K four is the workhorse of numerical methods.
+
+54
+00:03:35,699 --> 00:03:41,733
+Instead of one slope, it samples four slopes across the step, and takes a weighted average.
+
+55
+00:03:41,733 --> 00:03:43,590
+The middle two count double.
+
+56
+00:03:44,040 --> 00:03:47,933
+Step one, from t equals zero and w equals a half.
+
+57
+00:03:47,933 --> 00:03:54,131
+k one is zero point one times a half minus zero plus one: zero point one five.
+
+58
+00:03:54,581 --> 00:04:02,711
+For k two, go half a step: t is zero point zero five, and w is a half plus zero point zero seven five.
+
+59
+00:04:02,711 --> 00:04:06,378
+That gives zero point one five seven two five.
+
+60
+00:04:06,828 --> 00:04:08,861
+k three uses k two instead.
+
+61
+00:04:08,861 --> 00:04:13,228
+And k four goes the full step, to t equals zero point one.
+
+62
+00:04:13,678 --> 00:04:17,394
+Now combine: a half plus one sixth of the weighted sum.
+
+63
+00:04:17,394 --> 00:04:20,569
+That's zero point six five seven four one four.
+
+64
+00:04:21,019 --> 00:04:25,067
+Step two works exactly the same way, starting from this new value.
+
+65
+00:04:25,067 --> 00:04:27,397
+Here are the four k's, and the result.
+
+66
+00:04:27,847 --> 00:04:31,236
+After two steps, the error is only a few ten-millionths.
+
+67
+00:04:31,236 --> 00:04:33,778
+That's the power of a fourth-order method.
+
+68
+00:04:34,828 --> 00:04:35,939
+Question Three.
+
+69
+00:04:35,939 --> 00:04:41,862
+A second-order equation: u double prime plus two u prime plus two u equals zero,
+
+70
+00:04:41,862 --> 00:04:46,156
+with u of zero equals one and u prime of zero equals zero.
+
+71
+00:04:46,606 --> 00:04:49,867
+Our methods only handle first-order equations.
+
+72
+00:04:49,867 --> 00:04:52,986
+The trick: give the derivative its own name.
+
+73
+00:04:52,986 --> 00:04:55,609
+Let u one be u, and u two be u prime.
+
+74
+00:04:56,059 --> 00:05:04,144
+So our system has the right-hand side F equals u two, and minus two u two minus two u one, starting from one, zero.
+
+75
+00:05:04,594 --> 00:05:08,296
+k one: zero point one times zero, and minus two.
+
+76
+00:05:08,296 --> 00:05:10,610
+So zero, minus zero point two.
+
+77
+00:05:11,060 --> 00:05:16,063
+For k two, move half of k one: the point one, minus zero point one.
+
+78
+00:05:16,063 --> 00:05:21,215
+That gives minus zero point zero one, and minus zero point one eight.
+
+79
+00:05:21,665 --> 00:05:27,392
+k three from the point zero point nine nine five, minus zero point zero nine.
+
+80
+00:05:27,392 --> 00:05:32,822
+And k four from zero point nine nine one, minus zero point one eight one.
+
+81
+00:05:33,272 --> 00:05:37,453
+Combine each component with the weights one, two, two, one, over six.
+
+82
+00:05:37,938 --> 00:05:43,019
+And the exact solution is e to the minus t times cos t plus sin t.
+
+83
+00:05:43,019 --> 00:05:47,715
+At zero point one, that's zero point nine nine zero six five.
+
+84
+00:05:47,715 --> 00:05:48,946
+A perfect match.
+
+85
+00:05:49,396 --> 00:05:54,161
+Running the same steps ten times by computer, we reach t equals one.
+
+86
+00:05:54,161 --> 00:05:58,575
+R K four gives zero point five zero eight three two three nine,
+
+87
+00:05:58,575 --> 00:06:03,410
+and the exact value is zero point five zero eight three two six zero.
+
+88
+00:06:03,410 --> 00:06:05,652
+An error of just two millionths.
+
+89
+00:06:06,702 --> 00:06:08,314
+Question Four, part (a).
+
+90
+00:06:08,314 --> 00:06:08,985
+Stability.
+
+91
+00:06:08,985 --> 00:06:12,611
+Even a good method can explode if the step is too big.
+
+92
+00:06:12,611 --> 00:06:14,894
+Let's see why with Euler's method.
+
+93
+00:06:15,344 --> 00:06:22,621
+Apply Euler: w new equals w plus h lambda w, which is one plus h lambda, times w.
+
+94
+00:06:22,621 --> 00:06:26,395
+Each step multiplies by one plus h lambda.
+
+95
+00:06:26,845 --> 00:06:31,825
+The true solution decays, so we need the multiplier to have size less than one.
+
+96
+00:06:31,825 --> 00:06:35,293
+That gives minus two less than h lambda less than zero.
+
+97
+00:06:35,743 --> 00:06:41,936
+For y prime equals minus a hundred times y minus cos t, lambda is minus one hundred.
+
+98
+00:06:41,936 --> 00:06:46,580
+So h must be less than two over a hundred: zero point zero two.
+
+99
+00:06:47,030 --> 00:06:47,618
+Part (b).
+
+100
+00:06:47,618 --> 00:06:49,968
+The two-step Adams-Bashforth method.
+
+101
+00:06:49,968 --> 00:06:54,668
+To test it, we write its characteristic polynomial, and check its roots.
+
+102
+00:06:55,118 --> 00:06:56,473
+Here's the background.
+
+103
+00:06:56,473 --> 00:07:03,438
+The root condition says: all roots must lie inside or on the unit circle, and those on the circle must be simple.
+
+104
+00:07:03,888 --> 00:07:09,829
+For A B two, the polynomial is zeta squared minus zeta, with roots zero and one.
+
+105
+00:07:09,829 --> 00:07:12,280
+Both are fine, and one is simple.
+
+106
+00:07:12,280 --> 00:07:17,925
+So A B two satisfies the root condition, and with consistency, it converges.
+
+107
+00:07:18,375 --> 00:07:20,040
+Finally, the coding task.
+
+108
+00:07:20,040 --> 00:07:25,436
+We solve the problem from Question Two up to t equals two, with three step sizes,
+
+109
+00:07:25,436 --> 00:07:28,700
+and watch how the error shrinks when h is halved.
+
+110
+00:07:29,150 --> 00:07:34,827
+If the error behaves like h to the p, then halving h divides the error by two to the p.
+
+111
+00:07:34,827 --> 00:07:36,916
+So the ratio tells us the order.
+
+112
+00:07:37,366 --> 00:07:39,200
+And here are the results.
+
+113
+00:07:39,200 --> 00:07:41,694
+Euler: ratio about two, order one.
+
+114
+00:07:41,694 --> 00:07:43,748
+Heun: about four, order two.
+
+115
+00:07:43,748 --> 00:07:46,390
+R K four: about sixteen, order four!
+
+116
+00:07:46,840 --> 00:07:53,768
+And notice: R K four with the largest step is ten thousand times more accurate than Euler with the smallest
+
+117
+00:07:53,768 --> 00:07:55,970
+step, for the same amount of work.
+
+118
+00:07:55,970 --> 00:07:57,848
+Higher order really pays off.
+
+119
+00:07:58,298 --> 00:07:59,919
+That completes Assignment Three.
+
+120
+00:08:00,969 --> 00:08:01,787
+Let's wrap up.
+
+121
+00:08:01,787 --> 00:08:04,126
+Here's the whole assignment on one page.
+
+122
+00:08:05,553 --> 00:08:13,322
+Your homework: do one R K four step on y prime equals y, with h equals zero point one, starting at one.
+
+123
+00:08:13,322 --> 00:08:16,113
+Compare with e to the zero point one.
+
+124
+00:08:16,563 --> 00:08:19,379
+Thanks for watching, and see you in Assignment Four!
