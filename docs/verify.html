@@ -29,10 +29,10 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
 <h2>Check a certificate by hand</h2>
 <form class="f" id="f">
   <label for="u">Unit</label><select id="u"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-  <label for="n">Name exactly as on the certificate</label><input id="n" maxlength="60" required>
-  <label for="s">Assessment score (the number before "/ 8")</label><input id="s" inputmode="numeric" maxlength="1" required>
+  <label for="n">Name exactly as on the certificate</label><input type="text" id="n" maxlength="60" required>
+  <label for="s">Assessment score (the number before "/ 8")</label><input type="text" id="s" inputmode="numeric" maxlength="1" required>
   <label for="d">Date of completion</label><input id="d" type="date" required>
-  <label for="id">Certificate ID</label><input id="id" maxlength="30" placeholder="M3121-U1-XXXX-XXXX-XXXX" required>
+  <label for="id">Certificate ID</label><input type="text" id="id" maxlength="30" placeholder="M3121-U1-XXXX-XXXX-XXXX" required>
   <button class="btn" type="submit">Verify</button>
 </form>
 <p class="small">How it works: the certificate ID is a fingerprint of the unit, name, score and date. If any of these is changed, the ID no longer matches. This confirms the details were not edited after the certificate was created. It does not prove who took the quiz.</p>
