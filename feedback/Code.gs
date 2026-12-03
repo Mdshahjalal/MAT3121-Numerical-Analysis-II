@@ -27,6 +27,7 @@ function book_() {
   return SpreadsheetApp.openById(id);
 }
 function setup() { return book_().getUrl(); }
+function authorizeAI() { return UrlFetchApp.fetch('https://api.anthropic.com/v1/models', { muteHttpExceptions: true }).getResponseCode(); }  // run once from the editor to grant external-request permission
 // ── Official unit quizzes: server-side marking; answer keys and solution PDFs never leave the server before an attempt ──
 function sheet_(name, head) {
   const b = book_(); let sh = b.getSheetByName(name);
