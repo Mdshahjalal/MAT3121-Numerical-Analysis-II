@@ -1,0 +1,548 @@
+1
+00:00:00,350 --> 00:00:04,267
+Welcome to the code walkthrough for Lab 4 of MAT 3121.
+
+2
+00:00:04,267 --> 00:00:09,344
+A boundary-value problem gives conditions at both ends of an interval.
+
+3
+00:00:09,344 --> 00:00:15,292
+In Unit 4 we learned three ways to solve it: shooting, finite differences, and the
+
+4
+00:00:15,292 --> 00:00:16,815
+Rayleigh-Ritz method.
+
+5
+00:00:16,815 --> 00:00:22,618
+In this lab all three are programmed, and we will read every line, run them, and
+
+6
+00:00:22,618 --> 00:00:24,286
+compare their accuracy.
+
+7
+00:00:25,186 --> 00:00:31,360
+The file has seven functions: an RK4 solver for systems, two shooting methods, the
+
+8
+00:00:31,360 --> 00:00:37,081
+Thomas algorithm for tridiagonal systems, two finite-difference methods, and
+
+9
+00:00:37,081 --> 00:00:38,135
+Rayleigh-Ritz.
+
+10
+00:00:38,135 --> 00:00:39,415
+Then three tasks.
+
+11
+00:00:40,315 --> 00:00:46,094
+Lines four to nine are the same RK4 method as in Lab 3, written for a vector u.
+
+12
+00:00:46,094 --> 00:00:51,945
+The difference is that it stores the value at every grid point in the list U and
+
+13
+00:00:51,945 --> 00:00:55,529
+returns them as a NumPy array, one row per point.
+
+14
+00:00:55,529 --> 00:00:59,771
+Shooting needs the whole solution, not only the end value.
+
+15
+00:01:00,671 --> 00:01:07,212
+Line eleven defines linear shooting for y double prime equals p y prime plus q y
+
+16
+00:01:07,212 --> 00:01:07,785
+plus r.
+
+17
+00:01:07,785 --> 00:01:12,363
+Lines twelve and thirteen write two first-order systems.
+
+18
+00:01:12,363 --> 00:01:14,571
+f one is the full equation.
+
+19
+00:01:14,571 --> 00:01:19,722
+f two is the same equation without r: the homogeneous equation.
+
+20
+00:01:20,622 --> 00:01:26,084
+Line fourteen shoots twice with RK4: the first problem starts at alpha with slope
+
+21
+00:01:26,084 --> 00:01:28,782
+zero, the second at zero with slope one.
+
+22
+00:01:28,782 --> 00:01:34,379
+Because the equation is linear, any y one plus c times y two satisfies the equation
+
+23
+00:01:34,379 --> 00:01:35,930
+and the left condition.
+
+24
+00:01:35,930 --> 00:01:41,392
+Line fifteen chooses c so that the right condition y at b equals beta also holds.
+
+25
+00:01:41,392 --> 00:01:45,169
+Line sixteen returns the grid and the combined solution.
+
+26
+00:01:45,169 --> 00:01:48,675
+Two initial-value problems, and no iteration at all.
+
+27
+00:01:49,575 --> 00:01:55,782
+Line eighteen defines nonlinear shooting for y double prime equals f of x, y and y
+
+28
+00:01:55,782 --> 00:01:56,236
+prime.
+
+29
+00:01:56,236 --> 00:02:01,989
+Now we cannot combine solutions, so we search for the right initial slope t.
+
+30
+00:02:01,989 --> 00:02:07,968
+Line twenty starts with the slope of the straight line between the two boundary
+
+31
+00:02:07,968 --> 00:02:08,498
+values.
+
+32
+00:02:09,398 --> 00:02:13,015
+Line twenty-two builds a system of four equations.
+
+33
+00:02:13,015 --> 00:02:15,691
+The first two are the problem itself.
+
+34
+00:02:15,691 --> 00:02:21,406
+The last two are the variational equation for z, the derivative of the solution
+
+35
+00:02:21,406 --> 00:02:23,431
+with respect to the slope t.
+
+36
+00:02:23,431 --> 00:02:29,363
+Line twenty-three solves all four together with RK4, so one integration gives both
+
+37
+00:02:29,363 --> 00:02:31,243
+y at b and its derivative.
+
+38
+00:02:32,143 --> 00:02:38,463
+Line twenty-four is Newton's method for the equation y at b minus beta equals zero:
+
+39
+00:02:38,463 --> 00:02:40,519
+the miss divided by z at b.
+
+40
+00:02:40,519 --> 00:02:46,839
+Line twenty-five stops when the correction is tiny, and line twenty-six returns the
+
+41
+00:02:46,839 --> 00:02:51,941
+grid, the solution, the final slope and the number of Newton steps.
+
+42
+00:02:52,841 --> 00:02:58,252
+Finite differences lead to tridiagonal systems, so lines twenty-eight to
+
+43
+00:02:58,252 --> 00:03:04,190
+thirty-five implement the Thomas algorithm, Gaussian elimination specialised to
+
+44
+00:03:04,190 --> 00:03:05,393
+three diagonals.
+
+45
+00:03:05,393 --> 00:03:09,452
+lo, di and up are the lower, main and upper diagonals.
+
+46
+00:03:09,452 --> 00:03:12,233
+Line thirty starts the forward sweep.
+
+47
+00:03:13,133 --> 00:03:19,533
+Line thirty-two eliminates the lower diagonal row by row: m is the new pivot, c
+
+48
+00:03:19,533 --> 00:03:24,799
+stores the scaled upper entries and d the scaled right-hand side.
+
+49
+00:03:24,799 --> 00:03:27,554
+No zero is ever stored or touched.
+
+50
+00:03:28,454 --> 00:03:34,446
+Lines thirty-three and thirty-four are back substitution from the last unknown
+
+51
+00:03:34,446 --> 00:03:35,060
+upwards.
+
+52
+00:03:35,060 --> 00:03:41,052
+The whole algorithm costs about eight n operations instead of the n cubed of a
+
+53
+00:03:41,052 --> 00:03:45,585
+general solver: that is why finite differences are so fast.
+
+54
+00:03:46,485 --> 00:03:51,141
+Line thirty-seven defines the linear finite-difference method.
+
+55
+00:03:51,141 --> 00:03:55,798
+Line thirty-eight builds the grid and the interior points x i.
+
+56
+00:03:55,798 --> 00:04:02,032
+The method replaces both derivatives by central differences, both accurate to order
+
+57
+00:04:02,032 --> 00:04:02,783
+h squared.
+
+58
+00:04:03,683 --> 00:04:09,700
+Multiplying by minus h squared and collecting terms gives the three diagonals on
+
+59
+00:04:09,700 --> 00:04:10,979
+line thirty-nine.
+
+60
+00:04:10,979 --> 00:04:15,942
+Line forty moves the known boundary values to the right-hand side.
+
+61
+00:04:15,942 --> 00:04:22,185
+Line forty-one solves with Thomas and puts alpha and beta back at the two ends; n p
+
+62
+00:04:22,185 --> 00:04:25,870
+dot r underscore joins the pieces into one array.
+
+63
+00:04:26,770 --> 00:04:30,155
+Line forty-three handles a nonlinear equation.
+
+64
+00:04:30,155 --> 00:04:36,263
+Line forty-four starts from the straight line between the boundary values, a simple
+
+65
+00:04:36,263 --> 00:04:38,397
+and usually good first guess.
+
+66
+00:04:39,297 --> 00:04:46,209
+Each Newton iteration, line forty-six computes the central-difference slopes t and
+
+67
+00:04:46,209 --> 00:04:52,868
+the interior values y, and line forty-seven evaluates all residuals F i at once
+
+68
+00:04:52,868 --> 00:04:59,781
+with array slicing: w up to minus two is w i minus one, and w from two is w i plus
+
+69
+00:04:59,781 --> 00:05:00,118
+one.
+
+70
+00:05:01,018 --> 00:05:06,818
+Line forty-eight builds the Jacobian, which is tridiagonal, from the partial
+
+71
+00:05:06,818 --> 00:05:09,107
+derivatives f y and f y prime.
+
+72
+00:05:09,107 --> 00:05:15,136
+Line forty-nine solves for the Newton correction with Thomas and adds it to the
+
+73
+00:05:15,136 --> 00:05:16,357
+interior values.
+
+74
+00:05:16,357 --> 00:05:19,791
+Line fifty stops when the correction is tiny.
+
+75
+00:05:20,691 --> 00:05:25,727
+Lines fifty-three to sixty-five implement the Rayleigh-Ritz method with
+
+76
+00:05:25,727 --> 00:05:27,925
+piecewise-linear hat functions.
+
+77
+00:05:27,925 --> 00:05:33,244
+Line fifty-five gets twenty Gauss-Legendre points and weights for numerical
+
+78
+00:05:33,244 --> 00:05:39,059
+integration, and line fifty-six starts the stiffness matrix A and the load vector.
+
+79
+00:05:39,959 --> 00:05:44,955
+The loop on line fifty-seven runs over the elements, the small intervals.
+
+80
+00:05:44,955 --> 00:05:50,361
+Line fifty-eight maps the Gauss points to the element and evaluates the two hat
+
+81
+00:05:50,361 --> 00:05:55,972
+functions that are not zero there: the falling one on the left node and the rising
+
+82
+00:05:55,972 --> 00:05:57,478
+one on the right node.
+
+83
+00:05:57,478 --> 00:06:03,021
+Their derivatives are minus one over h and one over h, listed on line fifty-nine.
+
+84
+00:06:03,921 --> 00:06:09,693
+Lines sixty to sixty-four add each element's contribution to the integrals on the
+
+85
+00:06:09,693 --> 00:06:14,396
+right, only for interior nodes, which is what the index checks do.
+
+86
+00:06:14,396 --> 00:06:19,099
+The matrix comes out symmetric, positive definite and tridiagonal.
+
+87
+00:06:19,099 --> 00:06:24,657
+Line sixty-five solves for the coefficients and adds the zero boundary values.
+
+88
+00:06:25,557 --> 00:06:31,379
+Task 1 solves y double prime equals four times y minus x, whose exact solution is
+
+89
+00:06:31,379 --> 00:06:32,816
+on line sixty-eight.
+
+90
+00:06:32,816 --> 00:06:38,422
+Line sixty-nine writes p, q and r as functions; adding zero times x makes them
+
+91
+00:06:38,422 --> 00:06:40,866
+return arrays of the right length.
+
+92
+00:06:40,866 --> 00:06:46,688
+Lines seventy-one to seventy-three run shooting and finite differences with four,
+
+93
+00:06:46,688 --> 00:06:51,647
+eight and sixteen intervals and print the maximum error at the nodes.
+
+94
+00:06:52,547 --> 00:06:57,899
+Task 2 is a nonlinear problem whose exact solution is natural log x.
+
+95
+00:06:57,899 --> 00:07:02,463
+Line seventy-five gives f and its two partial derivatives.
+
+96
+00:07:02,463 --> 00:07:08,522
+Lines seventy-six to seventy-nine run nonlinear shooting and nonlinear finite
+
+97
+00:07:08,522 --> 00:07:11,513
+differences with h equal to a quarter.
+
+98
+00:07:12,413 --> 00:07:19,257
+Task 3 runs Rayleigh-Ritz on minus y double prime plus y equals x, with p and q
+
+99
+00:07:19,257 --> 00:07:22,290
+equal to one, for three grid sizes.
+
+100
+00:07:23,190 --> 00:07:27,329
+Running python lab four dot p y gives this output.
+
+101
+00:07:28,229 --> 00:07:33,549
+Shooting is far more accurate: seven times ten to the minus five already at h equal
+
+102
+00:07:33,549 --> 00:07:34,382
+to a quarter.
+
+103
+00:07:34,382 --> 00:07:39,638
+Its error ratios, eleven point two and thirteen point nine, climb towards sixteen,
+
+104
+00:07:39,638 --> 00:07:42,843
+because shooting inherits the fourth order of RK4.
+
+105
+00:07:42,843 --> 00:07:48,034
+Finite differences give ratios three point six and four point zero: second order,
+
+106
+00:07:48,034 --> 00:07:49,893
+from the central differences.
+
+107
+00:07:49,893 --> 00:07:55,149
+Shooting is more accurate, but finite differences are simpler and much more stable
+
+108
+00:07:55,149 --> 00:07:56,623
+for difficult problems.
+
+109
+00:07:57,523 --> 00:08:03,405
+On the log-log plot the shooting line has slope four and the finite-difference line
+
+110
+00:08:03,405 --> 00:08:04,114
+slope two.
+
+111
+00:08:04,114 --> 00:08:07,870
+The Rayleigh-Ritz line from Task 3 is also slope two.
+
+112
+00:08:08,770 --> 00:08:13,977
+For the nonlinear problem, shooting finds the initial slope one point zero zero
+
+113
+00:08:13,977 --> 00:08:16,547
+zero zero nine after five Newton steps.
+
+114
+00:08:16,547 --> 00:08:21,951
+The exact slope is one over x at x equals one, which is one, so the slope is right
+
+115
+00:08:21,951 --> 00:08:25,642
+to four digits, and the maximum error is six millionths.
+
+116
+00:08:25,642 --> 00:08:30,849
+Nonlinear finite differences need four Newton steps and reach an error of three
+
+117
+00:08:30,849 --> 00:08:36,055
+times ten to the minus four, again the lower accuracy of a second-order method.
+
+118
+00:08:36,955 --> 00:08:40,299
+Both sets of points lie on the curve log x.
+
+119
+00:08:40,299 --> 00:08:45,820
+The Newton iterations converge in very few steps because both use exact
+
+120
+00:08:45,820 --> 00:08:52,118
+derivatives: the variational equation in shooting and the tridiagonal Jacobian in
+
+121
+00:08:52,118 --> 00:08:53,595
+finite differences.
+
+122
+00:08:54,495 --> 00:09:00,437
+Rayleigh-Ritz errors fall from two point seven times ten to the minus four to one
+
+123
+00:09:00,437 --> 00:09:06,158
+point seven times ten to the minus five, with ratios three point nine and four
+
+124
+00:09:06,158 --> 00:09:10,559
+point zero: order two, as expected for linear hat functions.
+
+125
+00:09:11,459 --> 00:09:18,085
+The MATLAB file fd underscore linear builds the same tridiagonal system, but lets
+
+126
+00:09:18,085 --> 00:09:23,811
+the backslash operator solve it; lab four underscore main runs Task 1.
+
+127
+00:09:24,711 --> 00:09:25,677
+To summarise.
+
+128
+00:09:25,677 --> 00:09:30,800
+Linear shooting needs two initial-value problems and one combination.
+
+129
+00:09:30,800 --> 00:09:34,066
+Nonlinear shooting uses Newton on the slope.
+
+130
+00:09:34,066 --> 00:09:39,412
+Finite differences give tridiagonal systems solved in order n by Thomas.
+
+131
+00:09:39,412 --> 00:09:45,426
+Shooting is fourth order here, finite differences and Rayleigh-Ritz second order.
+
+132
+00:09:46,326 --> 00:09:47,813
+Experiments for you.
+
+133
+00:09:47,813 --> 00:09:51,977
+Add h equal to one over thirty-two and check the ratios.
+
+134
+00:09:51,977 --> 00:09:56,661
+Replace Thomas by a general solver and time both for a large N.
+
+135
+00:09:56,661 --> 00:10:02,535
+And try shooting on y double prime equals one hundred y, where shooting becomes
+
+136
+00:10:02,535 --> 00:10:03,204
+unstable.
+
+137
+00:10:03,204 --> 00:10:06,550
+Thank you for watching, and see you in Lab 5.
+

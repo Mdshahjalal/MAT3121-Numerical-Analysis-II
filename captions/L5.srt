@@ -1,0 +1,532 @@
+1
+00:00:00,350 --> 00:00:05,407
+Welcome to the code walkthrough for the final lab, Lab 5 of MAT 3121.
+
+2
+00:00:05,407 --> 00:00:08,412
+Now the unknown depends on two variables.
+
+3
+00:00:08,412 --> 00:00:14,202
+We solve the three classic partial differential equations of Unit 5 with finite
+
+4
+00:00:14,202 --> 00:00:19,552
+differences: Laplace's equation, the heat equation and the wave equation.
+
+5
+00:00:19,552 --> 00:00:25,416
+We will read every line, run the program, and see stability theory happen on the
+
+6
+00:00:25,416 --> 00:00:25,929
+screen.
+
+7
+00:00:26,829 --> 00:00:32,680
+There are four functions, one for each scheme, and a main program with one task per
+
+8
+00:00:32,680 --> 00:00:33,314
+equation.
+
+9
+00:00:34,214 --> 00:00:38,694
+Line one is the docstring and line two imports NumPy.
+
+10
+00:00:39,594 --> 00:00:45,206
+Line four defines a solver for Laplace's equation on the unit square, with N
+
+11
+00:00:45,206 --> 00:00:49,119
+intervals on each side and a relaxation factor omega.
+
+12
+00:00:49,119 --> 00:00:55,101
+Line six makes the grid, a matrix U of zeros, and puts the boundary values on the
+
+13
+00:00:55,101 --> 00:00:55,765
+top edge.
+
+14
+00:00:55,765 --> 00:00:58,128
+The other three edges stay zero.
+
+15
+00:00:58,128 --> 00:01:01,525
+The first index of U is x and the second is y.
+
+16
+00:01:02,425 --> 00:01:06,641
+Each pass of the loop on line seven is one sweep over the grid.
+
+17
+00:01:06,641 --> 00:01:11,995
+Lines nine and ten visit every interior point, and line eleven is the five-point
+
+18
+00:01:11,995 --> 00:01:16,078
+formula: the new value is the average of the four neighbours.
+
+19
+00:01:16,078 --> 00:01:21,365
+Because U is updated in place, neighbours already visited in this sweep are new
+
+20
+00:01:21,365 --> 00:01:25,849
+values: this is Gauss-Seidel, which Unit 5 calls Liebmann's method.
+
+21
+00:01:26,749 --> 00:01:32,192
+Line twelve applies over-relaxation: the change d is omega times the difference
+
+22
+00:01:32,192 --> 00:01:37,291
+between the average and the old value, and we remember the largest change.
+
+23
+00:01:37,291 --> 00:01:40,806
+With omega equal to one this is plain Gauss-Seidel.
+
+24
+00:01:40,806 --> 00:01:46,249
+Line thirteen stops when no point moved more than the tolerance and returns the
+
+25
+00:01:46,249 --> 00:01:48,317
+grid and the number of sweeps.
+
+26
+00:01:49,217 --> 00:01:53,841
+Line sixteen defines the explicit method for the heat equation.
+
+27
+00:01:53,841 --> 00:01:59,932
+On line seventeen, the grid goes from zero to one in steps of h; adding half a step
+
+28
+00:01:59,932 --> 00:02:04,703
+to the end makes sure the point one is included despite rounding.
+
+29
+00:02:04,703 --> 00:02:09,547
+w holds the initial temperature, and the two ends are set to zero.
+
+30
+00:02:10,447 --> 00:02:16,425
+Instead of k, the function takes lambda, the key number of the heat equation, and
+
+31
+00:02:16,425 --> 00:02:22,181
+computes the time step k equals lambda h squared, and the number of steps n to
+
+32
+00:02:22,181 --> 00:02:23,141
+reach time T.
+
+33
+00:02:24,041 --> 00:02:29,714
+Line eighteen does a full time step for all interior points at once, using array
+
+34
+00:02:29,714 --> 00:02:32,622
+slices for the left and right neighbours.
+
+35
+00:02:32,622 --> 00:02:36,239
+This is the forward-difference scheme on the right.
+
+36
+00:02:36,239 --> 00:02:41,133
+Line nineteen returns the grid, the values and the actual final time.
+
+37
+00:02:41,133 --> 00:02:45,246
+The scheme is stable only when lambda is at most one half.
+
+38
+00:02:46,146 --> 00:02:49,096
+Line twenty-one defines Crank-Nicolson.
+
+39
+00:02:49,096 --> 00:02:55,223
+Line twenty-two builds the same grid and initial values, now with the time step k
+
+40
+00:02:55,223 --> 00:03:01,426
+given directly; lambda is computed from it, m is the number of interior points and
+
+41
+00:03:01,426 --> 00:03:03,469
+n the number of time steps.
+
+42
+00:03:04,369 --> 00:03:10,110
+Lines twenty-three and twenty-four build the two tridiagonal matrices of the
+
+43
+00:03:10,110 --> 00:03:14,643
+scheme, the average of the forward and backward differences.
+
+44
+00:03:14,643 --> 00:03:20,308
+Line twenty-five advances in time: each step solves A w new equals B w old.
+
+45
+00:03:20,308 --> 00:03:26,427
+The method is implicit, unconditionally stable, and second order in both h and k.
+
+46
+00:03:27,327 --> 00:03:32,624
+Line twenty-eight defines the explicit method for the wave equation.
+
+47
+00:03:32,624 --> 00:03:38,545
+Line twenty-nine computes lambda, which here is alpha k over h, not squared.
+
+48
+00:03:38,545 --> 00:03:42,751
+Line thirty stores the initial displacement as w zero.
+
+49
+00:03:43,651 --> 00:03:46,723
+The scheme needs two time levels to start.
+
+50
+00:03:46,723 --> 00:03:52,282
+Line thirty-one computes the first time level with the second-order starting
+
+51
+00:03:52,282 --> 00:03:58,353
+formula from the lecture, which uses the initial velocity g and the curvature of f.
+
+52
+00:03:58,353 --> 00:04:02,083
+A simple k times g start would only be first order.
+
+53
+00:04:02,983 --> 00:04:08,679
+Line thirty-three is the explicit three-level scheme: the new level comes from the
+
+54
+00:04:08,679 --> 00:04:10,972
+current level and the one before.
+
+55
+00:04:10,972 --> 00:04:16,390
+Line thirty-four shifts the two levels forward with a single tuple assignment.
+
+56
+00:04:16,390 --> 00:04:20,071
+Line thirty-five returns the final values and lambda.
+
+57
+00:04:20,971 --> 00:04:24,162
+Task 1 uses sine of pi x on the top edge.
+
+58
+00:04:24,162 --> 00:04:30,621
+For N equal to eight and sixteen, line forty-one computes the optimal omega for the
+
+59
+00:04:30,621 --> 00:04:37,001
+model problem, and line forty-two solves twice, with Gauss-Seidel and with optimal
+
+60
+00:04:37,001 --> 00:04:37,313
+SOR.
+
+61
+00:04:38,213 --> 00:04:43,815
+Line forty-three is the exact solution at the centre, found by separation of
+
+62
+00:04:43,815 --> 00:04:44,552
+variables.
+
+63
+00:04:44,552 --> 00:04:49,711
+Line forty-four prints the sweep counts and the computed centre value.
+
+64
+00:04:50,611 --> 00:04:56,812
+Task 2, lines forty-five to forty-nine, runs the explicit scheme with lambda one
+
+65
+00:04:56,812 --> 00:05:03,089
+quarter and one half from sine data, and prints the maximum error at t equals one
+
+66
+00:05:03,089 --> 00:05:08,979
+half against the exact solution e to the minus pi squared t times sine pi x.
+
+67
+00:05:09,879 --> 00:05:15,913
+Lines fifty to fifty-three repeat the explicit scheme with triangle-shaped initial
+
+68
+00:05:15,913 --> 00:05:22,021
+data, once with lambda one half and once with lambda zero point six, just above the
+
+69
+00:05:22,021 --> 00:05:23,198
+stability limit.
+
+70
+00:05:23,198 --> 00:05:28,717
+The true solution at that time has size about five point eight thousandths.
+
+71
+00:05:29,617 --> 00:05:35,198
+Lines fifty-four to fifty-six run Crank-Nicolson with three time steps.
+
+72
+00:05:35,198 --> 00:05:41,723
+Because h is zero point one, k equal to zero point one means lambda equals ten, far
+
+73
+00:05:41,723 --> 00:05:45,339
+beyond what the explicit scheme could survive.
+
+74
+00:05:46,239 --> 00:05:52,945
+Task 3 solves the wave equation with lambda one half and lambda one, comparing with
+
+75
+00:05:52,945 --> 00:05:56,419
+the exact standing wave cos pi t sine pi x.
+
+76
+00:05:56,419 --> 00:06:03,045
+Finally lines sixty-one and sixty-two use lambda one point two with triangle data,
+
+77
+00:06:03,045 --> 00:06:05,226
+breaking the CFL condition.
+
+78
+00:06:06,126 --> 00:06:08,440
+Now python lab five dot p y.
+
+79
+00:06:08,440 --> 00:06:10,010
+Here is the output.
+
+80
+00:06:10,010 --> 00:06:15,299
+Task 1 takes a few seconds because of the double loop in Python.
+
+81
+00:06:16,199 --> 00:06:21,462
+When N doubles, Gauss-Seidel goes from one hundred to three hundred and sixty-six
+
+82
+00:06:21,462 --> 00:06:26,465
+sweeps, almost four times more, because its sweep count grows like N squared.
+
+83
+00:06:26,465 --> 00:06:31,858
+Optimal SOR goes from twenty-nine to fifty-seven, only twice as many: it grows like
+
+84
+00:06:31,858 --> 00:06:31,988
+N.
+
+85
+00:06:31,988 --> 00:06:37,380
+At the centre, the error drops from three point six thousandths to nine tenths of a
+
+86
+00:06:37,380 --> 00:06:41,863
+thousandth, a factor of four: the five-point formula is second order.
+
+87
+00:06:42,763 --> 00:06:46,829
+Here is the computed solution with N equal to sixteen.
+
+88
+00:06:46,829 --> 00:06:52,928
+The heat enters from the top edge as a sine arch and fades smoothly into the cold
+
+89
+00:06:52,928 --> 00:06:56,843
+walls, exactly the behaviour of a harmonic function.
+
+90
+00:06:57,743 --> 00:07:03,305
+For the heat equation with sine data, lambda one quarter gives an error of one
+
+91
+00:07:03,305 --> 00:07:09,224
+point four five times ten to the minus four, and lambda one half four times larger:
+
+92
+00:07:09,224 --> 00:07:14,857
+smaller time steps are more accurate, because the explicit scheme is only first
+
+93
+00:07:14,857 --> 00:07:15,855
+order in time.
+
+94
+00:07:16,755 --> 00:07:21,804
+With triangle data, lambda one half gives five point five thousandths, correct.
+
+95
+00:07:21,804 --> 00:07:27,108
+But lambda zero point six gives seven point nine times ten to the eight: a complete
+
+96
+00:07:27,108 --> 00:07:27,747
+explosion.
+
+97
+00:07:27,747 --> 00:07:33,051
+Von Neumann analysis explains it: the highest-frequency mode is multiplied by about
+
+98
+00:07:33,051 --> 00:07:38,163
+minus one point three four at every step, and after eighty-three steps that is a
+
+99
+00:07:38,163 --> 00:07:40,847
+factor of about four times ten to the ten.
+
+100
+00:07:40,847 --> 00:07:45,001
+The triangle's corner contains exactly such high-frequency modes.
+
+101
+00:07:45,901 --> 00:07:51,057
+The left panel, lambda one half, shows the triangle smoothly decaying.
+
+102
+00:07:51,057 --> 00:07:57,170
+The right panel, lambda zero point six, shows the saw-tooth growing out of control:
+
+103
+00:07:57,170 --> 00:07:59,895
+the typical signature of instability.
+
+104
+00:08:00,795 --> 00:08:06,806
+Crank-Nicolson stays stable even with lambda equal to ten, giving an error of two
+
+105
+00:08:06,806 --> 00:08:08,513
+point five thousandths.
+
+106
+00:08:08,513 --> 00:08:14,672
+Reducing k to zero point zero five and zero point zero one reduces the error to two
+
+107
+00:08:14,672 --> 00:08:20,608
+point seven times ten to the minus four, where the spatial error from h equal to
+
+108
+00:08:20,608 --> 00:08:23,131
+zero point one starts to dominate.
+
+109
+00:08:24,031 --> 00:08:29,095
+For the wave equation, lambda one half gives an error of five times ten to the
+
+110
+00:08:29,095 --> 00:08:29,809
+minus five.
+
+111
+00:08:29,809 --> 00:08:35,198
+Lambda equal to one gives an error of ten to the minus sixteen: the exact answer up
+
+112
+00:08:35,198 --> 00:08:35,977
+to rounding.
+
+113
+00:08:35,977 --> 00:08:41,041
+With lambda equal to one the scheme reduces to the formula on the right, which
+
+114
+00:08:41,041 --> 00:08:44,481
+reproduces d'Alembert's solution exactly on the grid.
+
+115
+00:08:44,481 --> 00:08:49,610
+And lambda one point two, beyond the CFL condition, explodes to two point seven
+
+116
+00:08:49,610 --> 00:08:51,103
+times ten to the eight.
+
+117
+00:08:52,003 --> 00:08:57,614
+The figure shows the triangle after one unit of time with lambda one, exactly
+
+118
+00:08:57,614 --> 00:09:03,225
+reflected as theory predicts, and the explosion when lambda is one point two.
+
+119
+00:09:04,125 --> 00:09:10,623
+The MATLAB file heat underscore c n builds the same two matrices and solves each
+
+120
+00:09:10,623 --> 00:09:17,285
+step with the backslash operator; lab five underscore main runs the Crank-Nicolson
+
+121
+00:09:17,285 --> 00:09:18,503
+part of Task 2.
+
+122
+00:09:19,403 --> 00:09:20,356
+To summarise.
+
+123
+00:09:20,356 --> 00:09:26,222
+For Laplace's equation, optimal SOR beats Gauss-Seidel more and more as the grid
+
+124
+00:09:26,222 --> 00:09:26,661
+grows.
+
+125
+00:09:26,661 --> 00:09:32,453
+The explicit heat scheme needs lambda at most one half, while Crank-Nicolson is
+
+126
+00:09:32,453 --> 00:09:34,213
+stable for every lambda.
+
+127
+00:09:34,213 --> 00:09:40,225
+The wave scheme needs the CFL condition, and with lambda equal to one it is exact.
+
+128
+00:09:41,125 --> 00:09:42,422
+Final experiments.
+
+129
+00:09:42,422 --> 00:09:46,961
+Predict the sweep counts for N equal to thirty-two, then check.
+
+130
+00:09:46,961 --> 00:09:50,564
+Try lambda zero point five one with triangle data.
+
+131
+00:09:50,564 --> 00:09:55,680
+And run the wave scheme with lambda one point zero one for a long time.
+
+132
+00:09:55,680 --> 00:09:59,283
+Thank you for following all five lab walkthroughs.
+
+133
+00:09:59,283 --> 00:10:01,157
+Good luck with your exams.
+

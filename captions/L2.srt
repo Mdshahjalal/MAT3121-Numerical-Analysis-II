@@ -1,0 +1,716 @@
+1
+00:00:00,350 --> 00:00:04,190
+Welcome to the code walkthrough for Lab 2 of MAT 3121.
+
+2
+00:00:04,190 --> 00:00:08,386
+In Unit 2 we solved systems of nonlinear equations by hand.
+
+3
+00:00:08,386 --> 00:00:14,003
+In this lab the computer does it with three methods: Newton's method, Broyden's
+
+4
+00:00:14,003 --> 00:00:16,990
+quasi-Newton method, and steepest descent.
+
+5
+00:00:16,990 --> 00:00:22,750
+We will read every line of the program, run it, and learn to read the convergence
+
+6
+00:00:22,750 --> 00:00:25,737
+order straight from the numbers it prints.
+
+7
+00:00:26,637 --> 00:00:32,677
+The file has three solver functions, then the test system F with its Jacobian
+
+8
+00:00:32,677 --> 00:00:36,834
+matrix J, and finally a main program with four tasks.
+
+9
+00:00:37,734 --> 00:00:44,113
+As in Lab 1, line one is a docstring and line two imports NumPy as n p.
+
+10
+00:00:45,013 --> 00:00:47,423
+Line four defines Newton's method.
+
+11
+00:00:47,423 --> 00:00:51,039
+Its first two arguments are functions, not numbers.
+
+12
+00:00:51,039 --> 00:00:55,222
+F takes a vector and returns the vector of equation values.
+
+13
+00:00:55,222 --> 00:01:00,326
+J takes a vector and returns the Jacobian matrix of partial derivatives.
+
+14
+00:01:00,326 --> 00:01:05,076
+Passing functions as arguments lets one solver work for any system.
+
+15
+00:01:05,076 --> 00:01:10,890
+The tolerance is ten to the minus twelve and at most fifty iterations are allowed.
+
+16
+00:01:11,790 --> 00:01:17,587
+Line five copies the starting vector as floating-point numbers and creates an empty
+
+17
+00:01:17,587 --> 00:01:19,682
+list called hist, for history.
+
+18
+00:01:19,682 --> 00:01:25,270
+We will store the size of every step in it, because those step sizes tell us how
+
+19
+00:01:25,270 --> 00:01:27,086
+fast the method converges.
+
+20
+00:01:27,986 --> 00:01:31,970
+Inside the loop, line seven is Newton's method itself.
+
+21
+00:01:31,970 --> 00:01:38,095
+It evaluates the Jacobian and F at the current point and solves the linear system J
+
+22
+00:01:38,095 --> 00:01:39,792
+times y equals minus F.
+
+23
+00:01:39,792 --> 00:01:45,547
+Notice that we solve the system; we never compute the inverse of the Jacobian.
+
+24
+00:01:45,547 --> 00:01:50,343
+Solving is cheaper and more accurate, exactly as in the lectures.
+
+25
+00:01:51,243 --> 00:01:57,246
+Still on line seven, the correction y is added to x, and the infinity norm of y,
+
+26
+00:01:57,246 --> 00:02:02,273
+the largest component of the step, is appended to the history list.
+
+27
+00:02:03,173 --> 00:02:08,756
+Line eight stops when the last step is smaller than the tolerance, and line nine
+
+28
+00:02:08,756 --> 00:02:12,595
+returns both the root and the whole list of step sizes.
+
+29
+00:02:12,595 --> 00:02:16,852
+If fifty iterations are not enough, line ten raises an error.
+
+30
+00:02:16,852 --> 00:02:22,435
+Newton's method is not guaranteed to converge from a poor start, and we will see
+
+31
+00:02:22,435 --> 00:02:23,482
+that in Task 4.
+
+32
+00:02:24,382 --> 00:02:27,159
+Line twelve defines Broyden's method.
+
+33
+00:02:27,159 --> 00:02:31,513
+The idea is to avoid computing the Jacobian at every step.
+
+34
+00:02:31,513 --> 00:02:37,743
+On line thirteen we compute the Jacobian once, at the starting point, and store its
+
+35
+00:02:37,743 --> 00:02:39,695
+inverse, called A inverse.
+
+36
+00:02:39,695 --> 00:02:42,622
+This is the only place where J is used.
+
+37
+00:02:43,522 --> 00:02:49,806
+The rest of line thirteen takes the first step: s equals minus A inverse times F,
+
+38
+00:02:49,806 --> 00:02:51,125
+and x moves by s.
+
+39
+00:02:51,125 --> 00:02:57,177
+Because A zero is the true Jacobian, this first step is exactly a Newton step.
+
+40
+00:02:57,177 --> 00:03:00,823
+Line fourteen starts the history with its size.
+
+41
+00:03:01,723 --> 00:03:06,788
+The loop starts at two, because the first iteration is already done.
+
+42
+00:03:06,788 --> 00:03:12,449
+Line sixteen evaluates F at the new point, forms y, the change in F, and the
+
+43
+00:03:12,449 --> 00:03:14,535
+product of A inverse with y.
+
+44
+00:03:14,535 --> 00:03:20,568
+The pair s and y describes how F changed along the last step: that is all Broyden
+
+45
+00:03:20,568 --> 00:03:23,697
+uses to update its Jacobian approximation.
+
+46
+00:03:24,597 --> 00:03:29,177
+Line seventeen is the Sherman-Morrison formula from the lecture.
+
+47
+00:03:29,177 --> 00:03:34,758
+It updates the inverse directly with one outer product, a rank-one correction.
+
+48
+00:03:34,758 --> 00:03:40,698
+So each Broyden step costs about n squared operations, no derivatives and no linear
+
+49
+00:03:40,698 --> 00:03:46,638
+solve, while a Newton step needs n squared partial derivatives and a solve of order
+
+50
+00:03:46,638 --> 00:03:47,210
+n cubed.
+
+51
+00:03:48,110 --> 00:03:54,368
+Line eighteen moves on: the new F becomes the current F, the new step is minus A
+
+52
+00:03:54,368 --> 00:03:59,061
+inverse times F, x is updated and the step size is recorded.
+
+53
+00:03:59,061 --> 00:04:05,241
+Lines nineteen to twenty-one are the same stopping test and error as in Newton.
+
+54
+00:04:06,141 --> 00:04:09,281
+Line twenty-three starts steepest descent.
+
+55
+00:04:09,281 --> 00:04:15,412
+Its idea is different: instead of solving F equals zero directly, it minimises the
+
+56
+00:04:15,412 --> 00:04:19,001
+function g, the sum of squares of the equations.
+
+57
+00:04:19,001 --> 00:04:23,039
+g is never negative and is zero exactly at a solution.
+
+58
+00:04:23,039 --> 00:04:29,245
+Line twenty-four defines g in one short lambda function: F of v dotted with itself.
+
+59
+00:04:30,145 --> 00:04:36,417
+On line twenty-six, g one is the current value of g, and z is its gradient, two
+
+60
+00:04:36,417 --> 00:04:38,481
+times J transpose times F.
+
+61
+00:04:38,481 --> 00:04:44,039
+The gradient points uphill, so we will move in the opposite direction.
+
+62
+00:04:44,039 --> 00:04:46,977
+z zero is the length of the gradient.
+
+63
+00:04:47,877 --> 00:04:53,445
+If the gradient is exactly zero, line twenty-seven stops, because there is no
+
+64
+00:04:53,445 --> 00:04:54,818
+downhill direction.
+
+65
+00:04:54,818 --> 00:05:00,314
+Otherwise line twenty-eight divides z by its length to get a unit direction.
+
+66
+00:05:01,214 --> 00:05:03,682
+Now we must choose how far to step.
+
+67
+00:05:03,682 --> 00:05:07,136
+Line twenty-eight tries alpha three equal to one.
+
+68
+00:05:07,136 --> 00:05:12,776
+The while loop on lines twenty-nine and thirty halves alpha three until g really
+
+69
+00:05:12,776 --> 00:05:13,481
+decreases.
+
+70
+00:05:13,481 --> 00:05:19,262
+Line thirty-one gives up if the step becomes smaller than ten to the minus twelve.
+
+71
+00:05:20,162 --> 00:05:23,496
+Lines thirty-two to thirty-four fit a parabola.
+
+72
+00:05:23,496 --> 00:05:29,243
+With three points, alpha equals zero, alpha two at half of alpha three, and alpha
+
+73
+00:05:29,243 --> 00:05:34,990
+three, line thirty-three computes Newton's divided differences h one, h two and h
+
+74
+00:05:34,990 --> 00:05:35,415
+three.
+
+75
+00:05:35,415 --> 00:05:41,162
+The minimum of the interpolating quadratic is at alpha zero, given by the formula
+
+76
+00:05:41,162 --> 00:05:42,084
+on the right.
+
+77
+00:05:42,084 --> 00:05:44,567
+Line thirty-four evaluates g there.
+
+78
+00:05:45,467 --> 00:05:51,413
+Line thirty-five chooses whichever of alpha zero and alpha three gives the smaller
+
+79
+00:05:51,413 --> 00:05:53,008
+g, and takes the step.
+
+80
+00:05:53,008 --> 00:05:56,850
+Line thirty-six stops when g hardly changes any more.
+
+81
+00:05:56,850 --> 00:06:02,723
+Steepest descent is not meant to be very accurate: it is meant to bring us safely
+
+82
+00:06:02,723 --> 00:06:05,841
+near a solution from a poor starting point.
+
+83
+00:06:06,741 --> 00:06:12,204
+Line thirty-nine is a comment naming the test system from Burden and Faires.
+
+84
+00:06:12,204 --> 00:06:14,792
+Lines forty to forty-three define F.
+
+85
+00:06:14,792 --> 00:06:20,686
+Line forty-one unpacks the vector into x one, x two and x three, so the code looks
+
+86
+00:06:20,686 --> 00:06:26,508
+like the mathematics, and line forty-two returns the three equations as one NumPy
+
+87
+00:06:26,508 --> 00:06:26,940
+array.
+
+88
+00:06:26,940 --> 00:06:31,253
+Its exact solution is one half, zero, and minus pi over six.
+
+89
+00:06:32,153 --> 00:06:37,888
+Lines forty-four to forty-seven define the Jacobian: row i holds the partial
+
+90
+00:06:37,888 --> 00:06:42,944
+derivatives of equation i with respect to x one, x two and x three.
+
+91
+00:06:42,944 --> 00:06:49,132
+A wrong entry here is the most common bug in Newton codes, so it is worth checking
+
+92
+00:06:49,132 --> 00:06:53,358
+each derivative by hand against the matrix on the right.
+
+93
+00:06:54,258 --> 00:06:59,890
+In the main program, line fifty stores the exact solution so we can measure the
+
+94
+00:06:59,890 --> 00:07:00,674
+true error.
+
+95
+00:07:00,674 --> 00:07:06,377
+Line fifty-one runs Newton from zero point one, zero point one, minus zero point
+
+96
+00:07:06,377 --> 00:07:12,151
+one, and prints the number of iterations, the root rounded to eight decimals, and
+
+97
+00:07:12,151 --> 00:07:12,864
+the error.
+
+98
+00:07:12,864 --> 00:07:17,213
+Line fifty-two prints every step size in scientific notation.
+
+99
+00:07:18,113 --> 00:07:23,649
+Lines fifty-three and fifty-four do the same for Broyden from the same start, so
+
+100
+00:07:23,649 --> 00:07:26,347
+the two methods can be compared fairly.
+
+101
+00:07:27,247 --> 00:07:33,198
+Task 3, lines fifty-five and fifty-six, runs steepest descent from the zero vector
+
+102
+00:07:33,198 --> 00:07:39,003
+with a loose tolerance of zero point zero five, then hands its answer to Newton.
+
+103
+00:07:39,003 --> 00:07:44,445
+This combination, a robust start followed by a fast finish, is the standard
+
+104
+00:07:44,445 --> 00:07:46,405
+strategy from the lectures.
+
+105
+00:07:47,305 --> 00:07:52,972
+Task 4 uses a smaller system in two unknowns: a parabola and an ellipse.
+
+106
+00:07:52,972 --> 00:07:58,955
+Lines fifty-seven and fifty-eight define it and its Jacobian in short lambda
+
+107
+00:07:58,955 --> 00:07:59,742
+functions.
+
+108
+00:08:00,642 --> 00:08:05,667
+Lines sixty to sixty-four run Newton from four different starting points.
+
+109
+00:08:05,667 --> 00:08:11,104
+The try and except block catches the error raised when Newton fails, prints the
+
+110
+00:08:11,104 --> 00:08:16,749
+message, and carries on with the next start instead of stopping the whole program.
+
+111
+00:08:17,649 --> 00:08:20,950
+Now let us run it: python lab two dot p y.
+
+112
+00:08:20,950 --> 00:08:22,836
+Here is the full output.
+
+113
+00:08:22,836 --> 00:08:25,115
+We will read it task by task.
+
+114
+00:08:26,015 --> 00:08:31,245
+Newton converges in six iterations to one half, zero, minus zero point five two
+
+115
+00:08:31,245 --> 00:08:36,408
+three six, which is minus pi over six, with an error of about ten to the minus
+
+116
+00:08:36,408 --> 00:08:37,004
+eighteen.
+
+117
+00:08:37,004 --> 00:08:42,433
+Look at the step sizes: zero point four two, then one point eight times ten to the
+
+118
+00:08:42,433 --> 00:08:47,795
+minus two, one point six times ten to the minus three, one point two times ten to
+
+119
+00:08:47,795 --> 00:08:53,090
+the minus five, seven point eight times ten to the minus ten, and finally ten to
+
+120
+00:08:53,090 --> 00:08:54,282
+the minus sixteen.
+
+121
+00:08:55,182 --> 00:08:58,651
+How do we see quadratic convergence in these numbers?
+
+122
+00:08:58,651 --> 00:09:02,056
+Divide each step by the square of the previous step.
+
+123
+00:09:02,056 --> 00:09:07,489
+The ratio stays near five every time: four point nine, four point seven, five point
+
+124
+00:09:07,489 --> 00:09:07,816
+four.
+
+125
+00:09:07,816 --> 00:09:12,857
+A constant ratio means each error is about a constant times the square of the
+
+126
+00:09:12,857 --> 00:09:13,708
+previous one.
+
+127
+00:09:13,708 --> 00:09:18,945
+In practice: the number of correct digits doubles at every step, five, then ten,
+
+128
+00:09:18,945 --> 00:09:20,974
+then the limit of the computer.
+
+129
+00:09:21,874 --> 00:09:25,054
+Broyden needs seven iterations instead of six.
+
+130
+00:09:25,054 --> 00:09:30,376
+Its first step equals Newton's, zero point four two, as we expected from line
+
+131
+00:09:30,376 --> 00:09:30,998
+thirteen.
+
+132
+00:09:30,998 --> 00:09:36,666
+After that the ratio of consecutive steps keeps shrinking towards zero: point one,
+
+133
+00:09:36,666 --> 00:09:40,883
+point zero four seven, point zero zero five, four millionths.
+
+134
+00:09:40,883 --> 00:09:46,343
+That is superlinear convergence: faster than linear, but slower than quadratic.
+
+135
+00:09:47,243 --> 00:09:51,311
+The figure plots both histories on a logarithmic scale.
+
+136
+00:09:51,311 --> 00:09:54,862
+Newton's curve bends down more and more steeply.
+
+137
+00:09:54,862 --> 00:09:57,599
+Broyden's bends too, but more gently.
+
+138
+00:09:57,599 --> 00:10:03,590
+One extra iteration is a small price for never evaluating the Jacobian again, and
+
+139
+00:10:03,590 --> 00:10:06,401
+for large systems that saving is huge.
+
+140
+00:10:07,301 --> 00:10:13,076
+Steepest descent from the zero vector takes seven iterations to reach zero point
+
+141
+00:10:13,076 --> 00:10:18,851
+three two four, minus zero point zero zero eight five, minus zero point five two
+
+142
+00:10:18,851 --> 00:10:19,284
+eight.
+
+143
+00:10:19,284 --> 00:10:23,038
+That is only roughly near the solution, as intended.
+
+144
+00:10:23,038 --> 00:10:28,813
+From there Newton needs only five iterations to reach full accuracy, an error of
+
+145
+00:10:28,813 --> 00:10:30,618
+ten to the minus sixteen.
+
+146
+00:10:31,518 --> 00:10:36,970
+Task 4 shows that the starting point decides which root Newton finds, or whether it
+
+147
+00:10:36,970 --> 00:10:38,087
+finds one at all.
+
+148
+00:10:38,087 --> 00:10:43,342
+From two, one quarter, it reaches the root one point nine zero, zero point three
+
+149
+00:10:43,342 --> 00:10:44,853
+one in five iterations.
+
+150
+00:10:44,853 --> 00:10:50,042
+From zero, one, it reaches the other root, minus zero point two two, zero point
+
+151
+00:10:50,042 --> 00:10:50,699
+nine nine.
+
+152
+00:10:50,699 --> 00:10:55,560
+From one, one, it reaches the first root again, but needs nine iterations.
+
+153
+00:10:55,560 --> 00:10:58,910
+And from minus one, minus one, it fails completely.
+
+154
+00:10:59,810 --> 00:11:00,694
+Here is why.
+
+155
+00:11:00,694 --> 00:11:06,731
+The parabola and the ellipse meet at only two points, both with y positive, marked
+
+156
+00:11:06,731 --> 00:11:07,541
+with stars.
+
+157
+00:11:07,541 --> 00:11:13,358
+Starting at minus one, minus one, below both curves, the iterates pass close to
+
+158
+00:11:13,358 --> 00:11:19,248
+points where the Jacobian is almost singular: at one point one eight, minus zero
+
+159
+00:11:19,248 --> 00:11:23,740
+point nine, its determinant is only minus zero point two six.
+
+160
+00:11:23,740 --> 00:11:29,557
+Dividing by a nearly singular matrix throws the next iterate far away, to minus
+
+161
+00:11:29,557 --> 00:11:32,576
+eight, minus four, and the cycle repeats.
+
+162
+00:11:32,576 --> 00:11:36,625
+Newton converges fast only when it starts close enough.
+
+163
+00:11:37,525 --> 00:11:43,534
+The MATLAB files newton underscore sys and broyden underscore sys follow the same
+
+164
+00:11:43,534 --> 00:11:43,979
+lines.
+
+165
+00:11:43,979 --> 00:11:49,988
+In MATLAB, a backslash solves the linear system, the apostrophe is the transpose,
+
+166
+00:11:49,988 --> 00:11:54,513
+and F and J are anonymous functions written with the at sign.
+
+167
+00:11:54,513 --> 00:11:58,667
+The main file prints the same results for Tasks 1 and 2.
+
+168
+00:11:59,567 --> 00:12:00,504
+To summarise.
+
+169
+00:12:00,504 --> 00:12:05,623
+Newton solves a linear system at each step and converges quadratically.
+
+170
+00:12:05,623 --> 00:12:10,238
+Broyden uses the Jacobian only once and converges superlinearly.
+
+171
+00:12:10,238 --> 00:12:15,069
+You can read the order of convergence directly from the step sizes.
+
+172
+00:12:15,069 --> 00:12:18,458
+Steepest descent gives a safe start for Newton.
+
+173
+00:12:18,458 --> 00:12:21,775
+And a bad starting point can make Newton fail.
+
+174
+00:12:22,675 --> 00:12:23,875
+Some experiments.
+
+175
+00:12:23,875 --> 00:12:26,135
+Start Newton from one, one, one.
+
+176
+00:12:26,135 --> 00:12:31,996
+Introduce a deliberate mistake in one entry of the Jacobian and watch the quadratic
+
+177
+00:12:31,996 --> 00:12:36,939
+convergence disappear: this is a great way to test your own Jacobians.
+
+178
+00:12:36,939 --> 00:12:41,812
+And try many starting points for Task 4 to map where Newton succeeds.
+
+179
+00:12:41,812 --> 00:12:44,989
+Thank you for watching, and see you in Lab 3.
+

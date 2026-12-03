@@ -1,0 +1,504 @@
+1
+00:00:00,350 --> 00:00:04,362
+Welcome to the code walkthrough for Lab 3 of MAT 3121.
+
+2
+00:00:04,362 --> 00:00:09,117
+In Unit 3 we solved initial-value problems step by step by hand.
+
+3
+00:00:09,117 --> 00:00:15,283
+Here the computer runs four methods: Euler, Heun, Runge-Kutta of order four, and an
+
+4
+00:00:15,283 --> 00:00:17,214
+Adams predictor-corrector.
+
+5
+00:00:17,214 --> 00:00:23,381
+We will read every line, run the program, and measure the order of accuracy of each
+
+6
+00:00:23,381 --> 00:00:25,758
+method directly from its output.
+
+7
+00:00:26,658 --> 00:00:32,605
+The file has four solver functions and a main program with three tasks: the order
+
+8
+00:00:32,605 --> 00:00:37,303
+of accuracy, a second-order equation as a system, and stiffness.
+
+9
+00:00:38,203 --> 00:00:42,683
+Line one is the docstring and line two imports NumPy.
+
+10
+00:00:43,583 --> 00:00:45,965
+Line four defines Euler's method.
+
+11
+00:00:45,965 --> 00:00:51,812
+It takes the right-hand side f as a function of t and y, the interval a to b, the
+
+12
+00:00:51,812 --> 00:00:54,772
+initial value, and the number of steps N.
+
+13
+00:00:54,772 --> 00:01:00,691
+Line five computes the step size h, starts the clock at t equals a, and copies the
+
+14
+00:01:00,691 --> 00:01:01,702
+initial value.
+
+15
+00:01:01,702 --> 00:01:07,477
+Using an array means the same code works for a single equation and for a system.
+
+16
+00:01:08,377 --> 00:01:14,982
+Line six is the whole method: N times, add h times the slope at the current point,
+
+17
+00:01:14,982 --> 00:01:16,594
+then advance t by h.
+
+18
+00:01:16,594 --> 00:01:20,541
+Line seven returns the final value at t equals b.
+
+19
+00:01:20,541 --> 00:01:25,294
+Euler follows the tangent line, so its error is of order h.
+
+20
+00:01:26,194 --> 00:01:31,261
+Lines nine to thirteen are Heun's method, the modified Euler method.
+
+21
+00:01:31,261 --> 00:01:35,732
+On line twelve, k one is the slope at the start of the step.
+
+22
+00:01:35,732 --> 00:01:40,501
+k two is the slope at the end, at the point Euler would predict.
+
+23
+00:01:40,501 --> 00:01:43,780
+The step uses the average of the two slopes.
+
+24
+00:01:43,780 --> 00:01:47,207
+This trapezoidal idea makes Heun second order.
+
+25
+00:01:48,107 --> 00:01:53,410
+Line fifteen defines the classical Runge-Kutta method of order four.
+
+26
+00:01:53,410 --> 00:01:55,906
+It has an extra option, history.
+
+27
+00:01:55,906 --> 00:02:00,663
+Line sixteen starts a list H holding pairs of time and value.
+
+28
+00:02:00,663 --> 00:02:06,667
+Adams methods need the first few values, so RK4 can return its whole history.
+
+29
+00:02:07,567 --> 00:02:10,746
+Line eighteen computes the four stages.
+
+30
+00:02:10,746 --> 00:02:14,984
+Note that here each k already includes the factor h.
+
+31
+00:02:14,984 --> 00:02:21,505
+k one uses the start of the step, k two and k three use the midpoint, and k four
+
+32
+00:02:21,505 --> 00:02:22,565
+uses the end.
+
+33
+00:02:23,465 --> 00:02:28,679
+Line nineteen combines them with weights one, two, two, one over six, like
+
+34
+00:02:28,679 --> 00:02:33,118
+Simpson's rule, advances t, and stores a copy of the new value.
+
+35
+00:02:33,118 --> 00:02:38,473
+The copy matters: without it every entry of the list would point to the same
+
+36
+00:02:38,473 --> 00:02:39,530
+changing array.
+
+37
+00:02:39,530 --> 00:02:43,475
+Line twenty returns the history or just the final value.
+
+38
+00:02:44,375 --> 00:02:49,985
+Lines twenty-two to thirty-one are the Adams fourth-order predictor-corrector.
+
+39
+00:02:49,985 --> 00:02:55,667
+A multistep method needs several previous values, so line twenty-four starts it
+
+40
+00:02:55,667 --> 00:02:58,903
+with three RK4 steps and keeps their history.
+
+41
+00:02:59,803 --> 00:03:05,742
+Line twenty-five splits the history into a list of times t and values w, and
+
+42
+00:03:05,742 --> 00:03:08,867
+evaluates f at the four starting points.
+
+43
+00:03:08,867 --> 00:03:15,196
+Storing these f values means each later step needs only two new evaluations of f,
+
+44
+00:03:15,196 --> 00:03:19,025
+which is the main advantage of multistep methods.
+
+45
+00:03:19,925 --> 00:03:25,978
+Line twenty-seven is the predictor, the explicit four-step Adams-Bashforth formula,
+
+46
+00:03:25,978 --> 00:03:28,458
+using the four most recent slopes.
+
+47
+00:03:29,358 --> 00:03:35,211
+Line twenty-eight computes the new time, and line twenty-nine is the corrector, the
+
+48
+00:03:35,211 --> 00:03:40,922
+implicit three-step Adams-Moulton formula, with the predicted value used in place
+
+49
+00:03:40,922 --> 00:03:41,980
+of the unknown.
+
+50
+00:03:41,980 --> 00:03:47,832
+Line thirty stores the time, the corrected value and its slope, and line thirty-one
+
+51
+00:03:47,832 --> 00:03:49,454
+returns the last value.
+
+52
+00:03:50,354 --> 00:03:56,434
+Task 1 uses the test problem from the lectures, y prime equals y minus t squared
+
+53
+00:03:56,434 --> 00:04:02,134
+plus one, whose exact value at t equals two is nine minus a half e squared.
+
+54
+00:04:02,134 --> 00:04:07,530
+Lines thirty-five and thirty-six print a heading and the column titles,
+
+55
+00:04:07,530 --> 00:04:09,810
+right-aligned in fixed widths.
+
+56
+00:04:10,710 --> 00:04:15,998
+Lines thirty-seven to forty-one solve the problem with ten, twenty, forty and
+
+57
+00:04:15,998 --> 00:04:16,891
+eighty steps.
+
+58
+00:04:16,891 --> 00:04:21,766
+Line thirty-nine loops over the four methods in one list comprehension.
+
+59
+00:04:21,766 --> 00:04:27,329
+Line forty prints the errors and, from the second row on, the ratio of each error
+
+60
+00:04:27,329 --> 00:04:28,702
+to the previous one.
+
+61
+00:04:28,702 --> 00:04:32,891
+Halving h divides the error by two to the power p, the order.
+
+62
+00:04:32,891 --> 00:04:34,539
+So the ratios tell us p.
+
+63
+00:04:35,439 --> 00:04:38,327
+Task 2 solves a second-order equation.
+
+64
+00:04:38,327 --> 00:04:44,331
+Line forty-three writes it as a first-order system: the first unknown is u, the
+
+65
+00:04:44,331 --> 00:04:45,699
+second is u prime.
+
+66
+00:04:45,699 --> 00:04:51,627
+Because rk4 works with arrays, the same function solves the system without any
+
+67
+00:04:51,627 --> 00:04:52,159
+change.
+
+68
+00:04:52,159 --> 00:04:56,111
+Line forty-four prints u at one and the exact value.
+
+69
+00:04:57,011 --> 00:04:59,067
+Task 3 is a stiff problem.
+
+70
+00:04:59,067 --> 00:05:04,917
+The solution has a fast part, e to the minus fifty t, that dies out almost
+
+71
+00:05:04,917 --> 00:05:08,712
+immediately, and a slow part that follows cos t.
+
+72
+00:05:08,712 --> 00:05:11,795
+Line forty-seven is the exact solution.
+
+73
+00:05:12,695 --> 00:05:18,613
+Lines forty-eight to fifty-one compare Euler with backward Euler for three step
+
+74
+00:05:18,613 --> 00:05:19,062
+sizes.
+
+75
+00:05:19,062 --> 00:05:24,980
+Backward Euler is implicit, but because this equation is linear, line fifty can
+
+76
+00:05:24,980 --> 00:05:28,875
+solve it in closed form: divide by one plus fifty h.
+
+77
+00:05:28,875 --> 00:05:32,621
+Line fifty-one prints both errors at t equals one.
+
+78
+00:05:33,521 --> 00:05:36,618
+Now we run python lab three dot p y.
+
+79
+00:05:36,618 --> 00:05:38,683
+Here is the full output.
+
+80
+00:05:39,583 --> 00:05:42,174
+Look at the ratios in the last row.
+
+81
+00:05:42,174 --> 00:05:46,098
+Euler: one point nine, approaching two, so order one.
+
+82
+00:05:46,098 --> 00:05:48,541
+Heun: four point zero, order two.
+
+83
+00:05:48,541 --> 00:05:54,463
+RK4: fifteen point nine, almost sixteen, which is two to the fourth: order four.
+
+84
+00:05:54,463 --> 00:06:00,682
+The theory of local and global truncation error is confirmed by four simple numbers.
+
+85
+00:06:01,582 --> 00:06:07,187
+The Adams predictor-corrector gives ratios nine point three, twelve and thirteen
+
+86
+00:06:07,187 --> 00:06:09,850
+point eight, climbing towards sixteen.
+
+87
+00:06:09,850 --> 00:06:15,245
+It is also fourth order, but it reaches its asymptotic behaviour more slowly,
+
+88
+00:06:15,245 --> 00:06:20,640
+because its error also contains contributions from the RK4 start and from the
+
+89
+00:06:20,640 --> 00:06:21,341
+predictor.
+
+90
+00:06:21,341 --> 00:06:24,985
+With enough steps the ratio would settle at sixteen.
+
+91
+00:06:25,885 --> 00:06:31,845
+On a log-log plot, error against step size gives straight lines whose slopes are
+
+92
+00:06:31,845 --> 00:06:36,613
+the orders: one for Euler, two for Heun, four for RK4 and Adams.
+
+93
+00:06:36,613 --> 00:06:42,723
+Notice also the sizes: with eighty steps Euler is still wrong in the second digit,
+
+94
+00:06:42,723 --> 00:06:45,554
+while RK4 is accurate to eight digits.
+
+95
+00:06:46,454 --> 00:06:52,368
+For the system, RK4 with only ten steps gives u at one equal to zero point five
+
+96
+00:06:52,368 --> 00:06:58,207
+zero eight three two three eight seven, against the exact zero point five zero
+
+97
+00:06:58,207 --> 00:07:03,073
+eight three two five nine nine: an error of about two millionths.
+
+98
+00:07:03,973 --> 00:07:05,019
+Now stiffness.
+
+99
+00:07:05,019 --> 00:07:11,296
+With h equal to zero point zero five, Euler's error is three thousand three hundred.
+
+100
+00:07:11,296 --> 00:07:17,424
+The reason is the amplification factor one minus fifty h, which is minus one point
+
+101
+00:07:17,424 --> 00:07:23,478
+five: any error is multiplied by one point five at every one of the twenty steps,
+
+102
+00:07:23,478 --> 00:07:29,008
+and one point five to the twentieth is about three thousand three hundred.
+
+103
+00:07:29,008 --> 00:07:34,538
+Euler is stable only for h less than two over fifty, zero point zero four.
+
+104
+00:07:34,538 --> 00:07:37,751
+With h equal to one over thirty it is fine.
+
+105
+00:07:37,751 --> 00:07:43,655
+Backward Euler is accurate for every step size, because its factor one over one
+
+106
+00:07:43,655 --> 00:07:46,121
+plus fifty h is always below one.
+
+107
+00:07:47,021 --> 00:07:49,085
+The figure shows it clearly.
+
+108
+00:07:49,085 --> 00:07:54,098
+The exact solution, in green, rises quickly and then follows cosine.
+
+109
+00:07:54,098 --> 00:07:59,257
+Euler with h equal to one twentieth oscillates with growing amplitude.
+
+110
+00:07:59,257 --> 00:08:04,417
+With h equal to one thirtieth it oscillates at first but settles down.
+
+111
+00:08:04,417 --> 00:08:07,587
+For stiff problems we use implicit methods.
+
+112
+00:08:08,487 --> 00:08:14,851
+In the MATLAB folder, rk4 underscore sys is the same RK4 step, and lab three
+
+113
+00:08:14,851 --> 00:08:21,717
+underscore main repeats Tasks 1 and 2, writing the system as an anonymous function
+
+114
+00:08:21,717 --> 00:08:24,145
+that returns a column vector.
+
+115
+00:08:25,045 --> 00:08:26,010
+To summarise.
+
+116
+00:08:26,010 --> 00:08:31,204
+The ratios two, four and sixteen confirm the orders one, two and four.
+
+117
+00:08:31,204 --> 00:08:37,141
+The Adams predictor-corrector is fourth order with only two new evaluations of f
+
+118
+00:08:37,141 --> 00:08:37,809
+per step.
+
+119
+00:08:37,809 --> 00:08:42,558
+Higher-order equations are solved as systems with the same code.
+
+120
+00:08:42,558 --> 00:08:45,675
+And stiff equations need implicit methods.
+
+121
+00:08:46,575 --> 00:08:48,018
+Experiments for you.
+
+122
+00:08:48,018 --> 00:08:53,864
+Add one hundred and sixty and three hundred and twenty steps and see if the Adams
+
+123
+00:08:53,864 --> 00:08:55,451
+ratio reaches sixteen.
+
+124
+00:08:55,451 --> 00:09:01,297
+Try h equal to zero point zero three nine and zero point zero four one in Task 3.
+
+125
+00:09:01,297 --> 00:09:06,132
+And apply RK4 to the stiff problem to find its own stability limit.
+
+126
+00:09:06,132 --> 00:09:09,380
+Thank you for watching, and see you in Lab 4.
+
