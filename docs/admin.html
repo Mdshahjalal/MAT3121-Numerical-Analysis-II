@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feedback admin · MAT 3121</title><meta name="robots" content="noindex,nofollow">
 <style>
 :root{--g:#1e3a2c;--g2:#2c5440;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4;--bg:#f3f5f1;--ok:#2a9d8f;--bad:#e76f51}
@@ -25,11 +25,11 @@ select,input,textarea{padding:7px 9px;border:1px solid var(--b);border-radius:8p
 .cm .meta{font-size:.78em;color:var(--m);display:flex;justify-content:space-between;gap:8px}.cm p{margin:4px 0}.cm b{color:var(--g2);font-size:.8em}
 .tog{display:flex;align-items:center;gap:8px;margin:5px 0}.hide{display:none}
 #login{max-width:420px;margin:60px auto}.heat{font-weight:600;border-radius:5px;text-align:center}
-</style></head><body>
-<header><h1>MAT 3121 · Feedback admin</h1><div id="tools" class="hide"><button onclick="load()">↻ Refresh</button> <a id="sheet" target="_blank" rel="noopener">Open Google Sheet</a> <button onclick="csv()">⬇ CSV (filtered)</button> <a href="feedback.html" class="o" target="_blank">Public page</a> <button class="o" onclick="sessionStorage.removeItem('fbk');location.reload()">Sign out</button></div></header>
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231e3a2c%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23e9c46a%27 font-family=%27Georgia%27%3E%E2%88%91%3C/text%3E%3C/svg%3E"><meta name="description" content="Feedback admin · MAT 3121 — free open course MAT 3121 Numerical Analysis II by MathEdges."><meta name="referrer" content="strict-origin-when-cross-origin"></head><body>
+<header><h1>MAT 3121 · Feedback admin</h1><div id="tools" class="hide"><button type="button" onclick="load()">↻ Refresh</button> <a id="sheet" href="#" target="_blank" rel="noopener">Open Google Sheet</a> <button type="button" onclick="csv()">⬇ CSV (filtered)</button> <a href="feedback.html" class="o" target="_blank" rel="noopener">Public page</a> <button type="button" class="o" onclick="sessionStorage.removeItem('fbk');location.reload()">Sign out</button></div></header>
 <main>
 <div class="card" id="login"><h2>Sign in</h2><p class="note">Enter the admin key. It is kept only in this browser tab.</p>
-<input type="password" id="key" style="width:100%" placeholder="Admin key" onkeydown="if(event.key=='Enter')go()"><p><button class="btn" onclick="go()">Sign in</button> <span id="lerr" style="color:var(--bad)"></span></p></div>
+<input type="password" autocomplete="current-password" id="key" style="width:100%" placeholder="Admin key" onkeydown="if(event.key=='Enter')go()"><p><button type="button" class="btn" onclick="go()">Sign in</button> <span id="lerr" style="color:var(--bad)"></span></p></div>
 <div id="app" class="hide">
 <div class="card filters"><label>Survey<select id="fg" onchange="draw()"><option value="">All surveys</option><option value="unit1">Unit 1</option><option value="unit2">Unit 2</option><option value="unit3">Unit 3</option><option value="unit4">Unit 4</option><option value="unit5">Unit 5</option><option value="course">End-of-course</option></select></label>
 <label>From<input type="date" id="fd" onchange="draw()"></label><label>To<input type="date" id="tdt" onchange="draw()"></label>
@@ -41,13 +41,13 @@ select,input,textarea{padding:7px 9px;border:1px solid var(--b);border-radius:8p
 <div class="card"><h2>Responses over time</h2><div id="time"></div><h2 style="margin-top:14px">Recommendation (NPS)</h2><div id="nps"></div></div></div>
 <div class="card"><h2>Item distributions</h2><div class="leg"><span><i style="background:#c0392b"></i>Strongly disagree</span><span><i style="background:#e59866"></i>Disagree</span><span><i style="background:#d5d8dc"></i>Neutral</span><span><i style="background:#7fb3a3"></i>Agree</span><span><i style="background:#1e7a5f"></i>Strongly agree</span></div><div style="overflow-x:auto" id="items"></div></div>
 <div class="two"><div class="card"><h2>Workload</h2><div id="wl"></div></div><div class="card"><h2>Who responded</h2><div id="who"></div></div></div>
-<div class="card"><h2>Comments <span class="note" id="cn"></span></h2><div class="filters"><input id="cs" placeholder="Search comments…" oninput="comments()" style="flex:1"><select id="cf" onchange="comments()"><option value="">All questions</option><option value="best">Helped most</option><option value="improve">Improve</option><option value="unclear">Hardest</option></select></div><div id="cms"></div>
+<div class="card"><h2>Comments <span class="note" id="cn"></span></h2><div class="filters"><input type="search" id="cs" placeholder="Search comments…" oninput="comments()" style="flex:1"><select id="cf" onchange="comments()"><option value="">All questions</option><option value="best">Helped most</option><option value="improve">Improve</option><option value="unclear">Hardest</option></select></div><div id="cms"></div>
 <p class="note">"Hide" removes a response from the public results (spam, tests, duplicates). Nothing is deleted; "Restore" brings it back.</p></div>
 <div class="card"><h2>Settings</h2><div class="two"><div><b>Surveys open</b><div id="sopen"></div></div>
 <div><div class="tog"><input type="checkbox" id="spub"><label for="spub">Show results publicly on the feedback page</label></div>
 <div class="tog"><label for="smin">Publish details only when a survey has at least</label><input type="number" id="smin" min="1" max="50" style="width:70px"><span>responses</span></div>
 <label for="snot"><b>Notice on the feedback page</b> <span class="note">(optional, e.g. "End-of-course survey closes 31 Jan")</span></label><textarea id="snot" rows="2" style="width:100%"></textarea>
-<p><button class="btn" onclick="save()">Save settings</button> <span id="smsg" class="note"></span></p></div></div></div>
+<p><button type="button" class="btn" onclick="save()">Save settings</button> <span id="smsg" class="note"></span></p></div></div></div>
 </div></main>
 <script>
 const API="https://script.google.com/macros/s/AKfycbwa1qpLbHwT0X7n7Xbseg1QhRRnUEKNbToLQ6XxhiiDNeFCs4X89yriQYFrx67OsC2rog/exec";
@@ -57,7 +57,7 @@ const GN={unit1:"Unit 1",unit2:"Unit 2",unit3:"Unit 3",unit4:"Unit 4",unit5:"Uni
 let K=sessionStorage.getItem("fbk"),D,F=[];const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const grp=o=>o.form=="course"?"course":"unit"+o.unit,num=x=>x!==""&&x!=null&&!isNaN(x)?+x:null;
 async function go(){K=$("key").value.trim();if(await load())sessionStorage.setItem("fbk",K);}
-async function load(){$("upd").textContent="Loading…";try{const r=await fetch(API+"?admin="+encodeURIComponent(K)).then(r=>r.json());if(!r.ok){$("lerr").textContent="Wrong key.";$("upd").textContent="";return false}
+async function load(){$("upd").textContent="Loading…";try{const r=await post({action:"read"});if(!r.ok){$("lerr").textContent="Wrong key.";$("upd").textContent="";return false}
  D=r;$("login").classList.add("hide");$("app").classList.remove("hide");$("tools").classList.remove("hide");$("sheet").href=r.sheet;
  const roles=[...new Set(r.rows.map(o=>o.role).filter(Boolean))];$("fr").innerHTML='<option value="">Everyone</option>'+roles.map(x=>`<option>${esc(x)}</option>`).join("");
  setForm();draw();return true}catch(e){$("lerr").textContent="Could not reach the server.";return false}}
@@ -91,13 +91,13 @@ function draw(){const R=filt(),all=D.rows.filter(o=>o.form=="unit"||o.form=="cou
  F=R;comments();}
 function comments(){const q=$("cs").value.toLowerCase(),f=$("cf").value,L={best:"Helped most",improve:"Improve",unclear:"Hardest"};
  const R=F.filter(o=>["best","improve","unclear"].some(k=>o[k]&&(!f||f==k)&&(!q||String(o[k]).toLowerCase().includes(q)))).sort((a,b)=>String(b.time).localeCompare(a.time));
- $("cn").textContent=`(${R.length})`;$("cms").innerHTML=R.map(o=>`<div class="cm${o.hidden=="yes"?" h":""}"><div class="meta"><span>${GN[grp(o)]} · ${new Date(o.time).toLocaleDateString()} · ${esc(o.role||"–")} · ${esc(o.country||"")} · rating ${esc(o.OV1||o.CL4||"–")}/5 · NPS ${esc(o.nps)}</span><button class="btn o" style="padding:3px 8px" onclick="mod('${o.hidden=="yes"?"restore":"hide"}',${o._row})">${o.hidden=="yes"?"Restore":"Hide"}</button></div>${["best","improve","unclear"].filter(k=>o[k]&&(!f||f==k)).map(k=>`<p><b>${L[k]}:</b> ${esc(o[k])}</p>`).join("")}</div>`).join("")||'<p class="note">No comments.</p>';}
+ $("cn").textContent=`(${R.length})`;$("cms").innerHTML=R.map(o=>`<div class="cm${o.hidden=="yes"?" h":""}"><div class="meta"><span>${GN[grp(o)]} · ${new Date(o.time).toLocaleDateString()} · ${esc(o.role||"–")} · ${esc(o.country||"")} · rating ${esc(o.OV1||o.CL4||"–")}/5 · NPS ${esc(o.nps)}</span><button type="button" class="btn o" style="padding:3px 8px" onclick="mod('${o.hidden=="yes"?"restore":"hide"}',${o._row})">${o.hidden=="yes"?"Restore":"Hide"}</button></div>${["best","improve","unclear"].filter(k=>o[k]&&(!f||f==k)).map(k=>`<p><b>${L[k]}:</b> ${esc(o[k])}</p>`).join("")}</div>`).join("")||'<p class="note">No comments.</p>';}
 async function post(b){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...b,key:K})}).then(r=>r.json())}
 async function mod(a,row){const r=await post({action:a,rows:[row]});if(r.ok){const o=D.rows.find(x=>x._row==row);o.hidden=a=="hide"?"yes":"";draw()}else alert(r.error)}
 function setForm(){const S=D.settings;$("sopen").innerHTML=Object.keys(GN).map(g=>`<div class="tog"><input type="checkbox" id="o_${g}" ${S.open[g]?"checked":""}><label for="o_${g}">${GN[g]} survey</label></div>`).join("");$("spub").checked=S.publicResults;$("smin").value=S.minN;$("snot").value=S.notice||"";}
 async function save(){const s={open:Object.fromEntries(Object.keys(GN).map(g=>[g,$("o_"+g).checked])),publicResults:$("spub").checked,minN:Math.max(1,+$("smin").value||1),notice:$("snot").value.trim()};
  $("smsg").textContent="Saving…";const r=await post({action:"settings",settings:s});if(r.ok){D.settings=r.settings;$("smsg").textContent="Saved ✓";draw()}else $("smsg").textContent=r.error;}
-function csv(){const H=D.head.filter(h=>h!=="consent");const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const t=[H.map(q).join(",")].concat(F.map(o=>H.map(h=>q(o[h])).join(","))).join("\n");
+function csv(){const H=D.head.filter(h=>h!=="consent");const q=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const t=[H.map(q).join(",")].concat(F.map(o=>H.map(h=>q(o[h])).join(","))).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download="MAT3121-feedback-"+new Date().toISOString().slice(0,10)+".csv";a.click();}
 if(K)load();
 </script></body></html>

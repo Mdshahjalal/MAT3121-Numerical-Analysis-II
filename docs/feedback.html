@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course Feedback · MAT 3121 Numerical Analysis II · MathEdges</title>
 <meta name="description" content="Give feedback on each unit and on the whole MAT 3121 Numerical Analysis II open course, and see the anonymous results.">
 <style>
@@ -46,36 +46,36 @@ textarea{min-height:90px;resize:vertical}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 .npsbar{display:flex;height:22px;border-radius:8px;overflow:hidden;font-size:.75em;color:#fff}.npsbar i{display:flex;align-items:center;justify-content:center;font-style:normal}
 .note{font-size:.85em;color:var(--m)}footer{text-align:center;font-size:.85em;color:var(--m);padding:10px 14px 30px}
-</style><style id="homebtn-css">.homebtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;background:#e9c46a;color:#1e3a2c!important;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px #0000002e;transition:transform .15s,box-shadow .15s}.homebtn:hover{transform:translateY(-1px);box-shadow:0 4px 14px #00000040}.homebtn small{font-weight:500;opacity:.75;border-left:1px solid #1e3a2c55;padding-left:8px}.homefab{position:fixed;left:18px;bottom:18px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#1e3a2c;color:#e9c46a!important;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0000004d;opacity:0;pointer-events:none;transition:opacity .25s,transform .15s;border:2px solid #e9c46a}.homefab.on{opacity:1;pointer-events:auto}.homefab:hover{transform:scale(1.07)}.homefab svg{width:24px;height:24px}@media print{.homebtn,.homefab{display:none}}</style></head><body>
+</style><style id="homebtn-css">.homebtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;background:#e9c46a;color:#1e3a2c!important;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px #0000002e;transition:transform .15s,box-shadow .15s}.homebtn:hover{transform:translateY(-1px);box-shadow:0 4px 14px #00000040}.homebtn small{font-weight:600;color:#1e3a2c;border-left:1px solid #1e3a2c55;padding-left:8px}.homefab{position:fixed;left:18px;bottom:18px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#1e3a2c;color:#e9c46a!important;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0000004d;opacity:0;pointer-events:none;transition:opacity .25s,transform .15s;border:2px solid #e9c46a}.homefab.on{opacity:1;pointer-events:auto}.homefab:hover{transform:scale(1.07)}.homefab svg{width:24px;height:24px}@media print{.homebtn,.homefab{display:none}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231e3a2c%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23e9c46a%27 font-family=%27Georgia%27%3E%E2%88%91%3C/text%3E%3C/svg%3E"><meta name="referrer" content="strict-origin-when-cross-origin"></head><body>
 <header><div class="w"><a class="homebtn" href="index.html" title="Back to the course home page"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>Course home<small>MAT 3121</small></a>
 <h1>Course feedback</h1><div class="sub">MAT 3121 Numerical Analysis II · open course by MathEdges. Your answers are anonymous and take about 5 minutes (end-of-course survey: about 8 minutes).</div></div></header>
 <main>
-<div class="tabs" role="tablist"><button class="on" id="tb1" onclick="tab(1)">Give feedback</button><button id="tb2" onclick="tab(2)">Results so far</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="p1" class="on" id="tb1" onclick="tab(1)">Give feedback</button><button type="button" role="tab" aria-selected="false" aria-controls="p2" id="tb2" onclick="tab(2)">Results so far</button></div>
 
 <section id="p1">
 <div class="notice hide" id="notice"></div>
 <div class="card" id="pick"><div class="hero"><div class="st" aria-hidden="true">★★★★★</div><div><h2 style="margin:0">Your voice shapes this course</h2><p class="note" style="margin:.3em 0 0">Every rating is read. Choose what you just finished; it takes about 5 minutes and is completely anonymous.</p></div></div><h2 style="margin-top:18px">What would you like to rate?</h2>
 <p class="note">Rate each unit when you finish it. When you have finished the whole course, please complete the end-of-course survey.</p>
 <div class="choose">
-<button data-g="unit1" onclick="start(\'unit\',1)">Unit 1<small>Iterative methods &amp; eigenvalues</small></button>
-<button data-g="unit2" onclick="start(\'unit\',2)">Unit 2<small>Nonlinear systems</small></button>
-<button data-g="unit3" onclick="start(\'unit\',3)">Unit 3<small>Initial-value problems</small></button>
-<button data-g="unit4" onclick="start(\'unit\',4)">Unit 4<small>Boundary-value problems</small></button>
-<button data-g="unit5" onclick="start(\'unit\',5)">Unit 5<small>Partial differential equations</small></button>
-<button data-g="course" onclick="start('course',0)">Whole course<small>End-of-course survey</small></button>
+<button type="button" data-g="unit1" onclick="start(\'unit\',1)">Unit 1<small>Iterative methods &amp; eigenvalues</small></button>
+<button type="button" data-g="unit2" onclick="start(\'unit\',2)">Unit 2<small>Nonlinear systems</small></button>
+<button type="button" data-g="unit3" onclick="start(\'unit\',3)">Unit 3<small>Initial-value problems</small></button>
+<button type="button" data-g="unit4" onclick="start(\'unit\',4)">Unit 4<small>Boundary-value problems</small></button>
+<button type="button" data-g="unit5" onclick="start(\'unit\',5)">Unit 5<small>Partial differential equations</small></button>
+<button type="button" data-g="course" onclick="start('course',0)">Whole course<small>End-of-course survey</small></button>
 </div>
 <p style="margin:18px 0 0"><a class="btn y" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a> <span class="note">&nbsp;Subscribers get new videos and the next feedback rounds first.</span></p>
 </div>
 
 <form id="f" class="card hide" novalidate onsubmit="return false">
-<div class="stepname" id="sn"></div><div class="prog"><i id="pb"></i></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="stepname" id="sn"></div><div class="prog"><i id="pb"></i></div>
 <div id="steps"></div>
 <div class="err" id="er" role="alert"></div>
 <div class="nav"><button type="button" class="btn o" id="bk" onclick="go(-1)">Back</button><button type="button" class="btn" id="nx" onclick="go(1)">Next</button></div>
 </form>
 
 <div class="card done hide" id="thanks"><h2>Thank you!</h2><p>Your feedback has been recorded and will be used to improve the course.</p>
-<p><a class="btn" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe to MathEdges</a> <a class="btn o" href="index.html">Back to the course</a> <button class="btn o" onclick="location.reload()">Rate another unit</button></p></div>
+<p><a class="btn" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe to MathEdges</a> <a class="btn o" href="index.html">Back to the course</a> <button type="button" class="btn o" onclick="location.reload()">Rate another unit</button></p></div>
 </section>
 
 <section id="p2" class="hide">
@@ -135,9 +135,9 @@ async function go(d){if(d<0){if(!cur)return location.reload();cur--;return upd()
   try{localStorage.setItem("mat3121fb_"+form+unit,new Date().toISOString())}catch(e){}
   document.getElementById("f").classList.add("hide");thanks.classList.remove("hide");scrollTo(0,0);}
  catch(e){nx.disabled=false;nx.textContent="Submit feedback";er.textContent="Could not send. Please check your connection and try again.";}}
-let DATA;function tab(i){p1.classList.toggle("hide",i!=1);p2.classList.toggle("hide",i!=2);tb1.classList.toggle("on",i==1);tb2.classList.toggle("on",i==2);if(i==2&&!DATA)load();}
+let DATA;function tab(i){p1.classList.toggle("hide",i!=1);p2.classList.toggle("hide",i!=2);tb1.classList.toggle("on",i==1);tb2.classList.toggle("on",i==2);tb1.setAttribute("aria-selected",i==1);tb2.setAttribute("aria-selected",i==2);if(i==2&&!DATA)load();}
 async function load(){if(PUB){show();return}res.innerHTML='<div class="card note">Loading results…</div>';try{DATA=await fetch(API).then(r=>r.json());show();}catch(e){res.innerHTML='<div class="card note">Results are not available right now.</div>';}}
-function bars(o,tot){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);return e.map(([k,v])=>`<div class="bar"><span>${k.replace(/</g,"&lt;")}</span><div class="tr"><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");}
+function bars(o,tot){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);return e.map(([k,v])=>`<div class="bar"><span>${String(k).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</span><div class="tr"><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");}
 function show(){if(DATA.publicResults===false){res.innerHTML='<div class="card note">Results are not public at the moment.</div>';return}const g=DATA.groups[rs.value];document.getElementById("upd").textContent="Updated "+new Date(DATA.updated).toLocaleString();
  if(g&&g.few){res.innerHTML=`<div class="card note">${g.n} response${g.n>1?"s":""} so far. To protect anonymity, results appear once there are at least ${DATA.minN}.</div>`;return}
  if(!g){res.innerHTML='<div class="card note">No responses yet for this selection. Be the first to give feedback!</div>';return;}

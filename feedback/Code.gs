@@ -5,6 +5,20 @@
 const KEY_HASH = '27bb6ba169eaf593199baecb2f95f808d10eed04b022a4852b2ddd0b756f8ccf';
 const NUM = /^(LV|OC|VQ|MT|OV|CO|CL)\d$|^(nps|diff)$/;
 const GROUPS = ['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'course'];
+const FIELDS = /^(form|unit|role|country|level|src|(LV|OC|VQ|MT|OV|CO|CL)\d|nps|diff|hours|best|improve|unclear|consent|lang|bestunit|cert)$/;
+// Neutralise spreadsheet formula injection and enforce value ranges.
+function clean_(k, v) {
+  v = String(v === undefined || v === null ? '' : v).slice(0, k === 'best' || k === 'improve' || k === 'unclear' ? 2000 : 80);
+  if (/^(LV|OC|VQ|MT|OV|CO|CL)\d$|^diff$/.test(k)) return /^[1-5]$/.test(v) ? v : '';
+  if (k === 'nps') return /^([0-9]|10)$/.test(v) ? v : '';
+  if (k === 'unit') return /^[0-5]$/.test(v) ? v : '';
+  if (k === 'form') return v === 'unit' || v === 'course' ? v : '';
+  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+function throttle_() {             // global flood guard: at most 40 submissions per minute
+  const c = CacheService.getScriptCache(), k = 'n' + Math.floor(Date.now() / 60000), n = +(c.get(k) || 0);
+  if (n >= 40) return false; c.put(k, String(n + 1), 120); return true;
+}
 
 function book_() {
   const p = PropertiesService.getScriptProperties();
@@ -38,9 +52,10 @@ const key_ = o => o.form === 'course' ? 'course' : 'unit' + o.unit;
 function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    const d = JSON.parse(e.postData.contents);
+    let d = JSON.parse(e.postData.contents);
     if (d.action) {                                   // admin actions
       if (!isAdmin_(d.key)) return out_({ ok: false, error: 'not authorised' });
+      if (d.action === 'read') { const R = rows_(); return out_({ ok: true, settings: settings_(), sheet: book_().getUrl(), head: R.head, rows: R.rows, updated: new Date().toISOString() }); }
       if (d.action === 'settings') { PropertiesService.getScriptProperties().setProperty('SET', JSON.stringify(d.settings)); return out_({ ok: true, settings: settings_() }); }
       if (d.action === 'hide' || d.action === 'restore') {
         const sh = book_().getSheets()[0], head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
@@ -50,25 +65,23 @@ function doPost(e) {
       }
       return out_({ ok: false, error: 'unknown action' });
     }
-    if (!d.consent || !d.form) throw new Error('bad request');
-    if (!settings_().open[key_(d)]) return out_({ ok: false, error: 'closed' });
-    d.time = new Date().toISOString();
+    if (d.website) return out_({ ok: true });       // honeypot: bots fill hidden field
+    const c = {}; Object.keys(d).forEach(k => { if (FIELDS.test(k)) c[k] = clean_(k, d[k]); });
+    if (!d.consent || !c.form) throw new Error('bad request');
+    if (!settings_().open[key_(c)]) return out_({ ok: false, error: 'closed' });
+    if (!throttle_()) return out_({ ok: false, error: 'busy' });
+    d = c; d.consent = 'true'; d.time = new Date().toISOString();
     const sh = book_().getSheets()[0];
     let head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
     Object.keys(d).forEach(k => { if (head.indexOf(k) < 0) { head.push(k); sh.getRange(1, head.length).setValue(k); } });
-    sh.appendRow(head.map(k => d[k] === undefined ? '' : String(d[k]).slice(0, 3000)));
+    sh.appendRow(head.map(k => d[k] === undefined ? '' : d[k]));
     return out_({ ok: true });
   } catch (err) { return out_({ ok: false, error: String(err) }); }
   finally { lock.releaseLock(); }
 }
 
 function doGet(e) {
-  const S = settings_(), p = (e && e.parameter) || {};
-  if (p.admin) {
-    if (!isAdmin_(p.admin)) return out_({ ok: false, error: 'not authorised' });
-    const R = rows_();
-    return out_({ ok: true, settings: S, sheet: book_().getUrl(), head: R.head, rows: R.rows, updated: new Date().toISOString() });
-  }
+  const S = settings_();
   const A = {};
   if (S.publicResults) rows_().rows.forEach(o => {
     if ((o.form !== 'unit' && o.form !== 'course') || o.hidden === 'yes') return;
