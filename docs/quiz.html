@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src 'self' blob: https://www.youtube-nocookie.com; object-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Official Unit Quizzes · MAT 3121 Numerical Analysis II</title>
+<meta name="description" content="Take the official unit quizzes of MAT 3121 Numerical Analysis II, get instant marking, then unlock the full written solutions and solution videos.">
+<style>
+:root{--g:#1e3a2c;--g2:#2c5440;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4;--bg:#f6f7f4;--ok:#2a9d8f;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
+a{color:#1d5fa8}header{background:var(--g);color:#f2f0e6;padding:30px 20px 24px}header .w{max-width:960px;margin:auto}
+h1{margin:.3em 0 .1em;font-size:1.9em}.sub{opacity:.88}main{max-width:960px;margin:-12px auto 40px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 1px 3px #0000000d}
+h2{margin:.1em 0 .6em;color:var(--g);font-size:1.3em}.note{color:var(--m);font-size:.9em}
+.units{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:720px){.units{grid-template-columns:1fr 1fr}}
+.units button{padding:16px 8px;border:1.5px solid var(--b);border-radius:12px;background:#fff;cursor:pointer;font:700 15px/1.3 system-ui,sans-serif;color:var(--g);text-align:center}
+.units button small{display:block;font-weight:400;color:var(--m);font-size:.8em;margin-top:4px}.units button em{display:block;font-style:normal;font-size:.78em;color:var(--ok);margin-top:6px;font-weight:700}
+.units button:hover,.units button.on{border-color:var(--g);box-shadow:0 0 0 2px var(--y) inset}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}@media(max-width:720px){.rules{grid-template-columns:1fr 1fr}}
+.rules div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.rules b{display:block;font-size:1.4em;color:var(--g)}.rules span{font-size:.82em;color:var(--m)}
+.pledge{background:#fff8e1;border:1px solid var(--y);border-radius:12px;padding:14px 16px;margin:14px 0}
+.pledge ul{margin:.4em 0 .6em 1.1em;padding:0}.pledge label{font-weight:600;display:flex;gap:8px;align-items:flex-start}
+input[type=text]{width:100%;max-width:360px;padding:9px 11px;border:1.5px solid var(--b);border-radius:9px;font:inherit}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:0;background:var(--g);color:#fff;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--y);color:var(--g)}.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}.btn:disabled{opacity:.5;cursor:default}
+.exam{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.exam{grid-template-columns:1fr}}
+.paper iframe{width:100%;height:72vh;border:1px solid var(--b);border-radius:10px;background:#fff}
+.sheet{position:sticky;top:10px}.timer{display:flex;justify-content:space-between;align-items:center;background:var(--g);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.timer b{font-size:1.6em;font-variant-numeric:tabular-nums;color:var(--y)}.timer.low{background:var(--bad)}.timer.low b{color:#fff}
+.q{display:grid;grid-template-columns:44px repeat(4,1fr);gap:6px;align-items:center;margin:6px 0}.q>span{font-weight:700;color:var(--g)}
+.q label{position:relative;cursor:pointer}.q input{position:absolute;opacity:0}
+.q label span{display:flex;align-items:center;justify-content:center;height:38px;border:1.5px solid var(--b);border-radius:50%;width:38px;margin:auto;font-weight:700;color:var(--m);transition:.12s}
+.q input:checked+span{background:var(--g);border-color:var(--g);color:#fff}.q input:focus-visible+span{outline:3px solid var(--y)}
+.err{color:var(--bad);min-height:1.2em;font-size:.92em}.hide{display:none}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ring{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--g2) var(--p),#e7ebe5 0)}
+.ring div{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring b{font-size:1.7em;color:var(--g)}.ring span{font-size:.75em;color:var(--m)}
+table{border-collapse:collapse;width:100%;font-size:.95em}th,td{padding:7px 9px;border-bottom:1px solid #eef1ec;text-align:center}th{background:#f6f8f5}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.partb{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}.partb input{width:70px;padding:7px;border:1.5px solid var(--b);border-radius:8px;font:inherit}
+.vid{position:relative;padding-top:56.25%;margin-top:10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
+.sol iframe{width:100%;height:70vh;border:1px solid var(--b);border-radius:10px;margin-top:10px}
+</style><style id="homebtn-css">.homebtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;background:#e9c46a;color:#1e3a2c!important;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px #0000002e;transition:transform .15s,box-shadow .15s}.homebtn:hover{transform:translateY(-1px);box-shadow:0 4px 14px #00000040}.homebtn small{font-weight:600;color:#1e3a2c;border-left:1px solid #1e3a2c55;padding-left:8px}.homefab{position:fixed;left:18px;bottom:18px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#1e3a2c;color:#e9c46a!important;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0000004d;opacity:0;pointer-events:none;transition:opacity .25s,transform .15s;border:2px solid #e9c46a}.homefab.on{opacity:1;pointer-events:auto}.homefab:hover{transform:scale(1.07)}.homefab svg{width:24px;height:24px}@media print{.homebtn,.homefab{display:none}}</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231e3a2c%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23e9c46a%27 font-family=%27Georgia%27%3E%E2%88%91%3C/text%3E%3C/svg%3E"><meta name="referrer" content="strict-origin-when-cross-origin"></head><body>
+<header><div class="w"><a class="homebtn" href="index.html" title="Back to the course home page"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>Course home<small>MAT 3121</small></a>
+<h1>Official unit quizzes</h1><div class="sub">Take the quiz honestly, get your Part A marked instantly, then unlock the complete written solutions and the solution video.</div></div></header>
+<main>
+<div class="card"><h2>Choose a unit</h2><div class="units" id="units">
+<button type="button" data-u="1">Unit 1<small>Iterative techniques in matrix algebra</small></button>
+<button type="button" data-u="2">Unit 2<small>Nonlinear systems</small></button>
+<button type="button" data-u="3">Unit 3<small>Initial-value problems</small></button>
+<button type="button" data-u="4">Unit 4<small>Boundary-value problems</small></button>
+<button type="button" data-u="5">Unit 5<small>Partial differential equations</small></button></div>
+<p class="note" style="margin-bottom:0">Want warm-up practice first? Try the short <a id="practice" href="quiz-unit1.html">practice quiz</a>.</p></div>
+
+<section id="intro" class="card hide"><h2 id="ititle"></h2>
+<div class="rules"><div><b>20</b><span>marks</span></div><div><b>40</b><span>minutes</span></div><div><b>10</b><span>multiple choice (Part A, marked online)</span></div><div><b>2</b><span>problems (Part B, self-marked)</span></div></div>
+<div class="pledge"><b>Academic integrity pledge</b><ul><li>I will attempt this quiz on my own, without help from other people or AI tools.</li><li>I will not look at the solutions before I submit.</li><li>A calculator is allowed; books and notes are closed.</li><li>I understand the solutions are released only after I submit, so that they help me learn.</li></ul>
+<label><input type="checkbox" id="pledge"> I agree to follow this pledge.</label></div>
+<p><label for="nm" class="note">Name or student ID (optional, used only on your result)</label><br><input type="text" id="nm" maxlength="60" autocomplete="name"></p>
+<input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="err" id="ierr" role="alert"></div>
+<button type="button" class="btn" id="startb">Start the quiz (40:00)</button> <a class="btn o" id="paperdl" target="_blank" rel="noopener">Question paper (PDF)</a>
+<div id="prev" class="hide" style="margin-top:14px"></div></section>
+
+<section id="exam" class="hide"><div class="exam">
+<div class="card paper"><h2>Question paper</h2><iframe id="paper" title="Quiz question paper"></iframe><p class="note">Problems 11–12 (Part B): solve on paper; you will mark them yourself with the model solutions.</p></div>
+<div class="card sheet"><div class="timer" id="tbox"><span>Time left</span><b id="clock">40:00</b></div>
+<h2>Answer sheet · Part A</h2><div id="grid"></div><div class="err" id="eerr" role="alert"></div>
+<button type="button" class="btn" id="subb">Submit answers</button><p class="note">The quiz is submitted automatically when the time runs out.</p></div></div></section>
+
+<section id="res" class="hide">
+<div class="card"><h2 id="rtitle">Your result</h2><div class="score"><div class="ring" id="ring"><div><b id="sc"></b><span>Part A</span></div></div>
+<div><p id="msg" style="margin:.2em 0"></p><div class="partb"><span><b>Part B</b> — mark yourself with the solutions:</span><label>Q11 <input type="number" id="b11" min="0" max="5" step="0.5" placeholder="0–5"></label><label>Q12 <input type="number" id="b12" min="0" max="5" step="0.5" placeholder="0–5"></label><b id="tot"></b></div></div></div>
+<table id="tab"></table></div>
+<div class="card sol"><h2>Complete written solutions</h2><p class="note">Released because you submitted the quiz. Please do not share them with classmates who have not attempted the quiz yet.</p><a class="btn y" id="soldl" download>⬇ Download solutions (PDF)</a> <a class="btn o" href="certificate.html" id="certl">🎓 Unit certificate</a><iframe id="solv" title="Quiz solutions"></iframe></div>
+<div class="card" id="vcard"><h2>Solution video</h2><div class="vid"><iframe id="vid" title="Quiz solution video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="card"><a class="btn o" href="feedback.html" id="fbl">★ Rate this unit</a> <button type="button" class="btn o" onclick="location.href='quiz.html'">Choose another quiz</button></div>
+</section>
+<p class="note" style="text-align:center">Marking happens on the server; answer keys and solutions are not stored in this page. Attempts are recorded anonymously (unless you enter a name) to improve the course.</p>
+</main>
+<footer style="text-align:center;font-size:.85em;color:#59636e;padding:10px 14px 30px">© MathEdges · <a href="index.html">Course home</a> · <a href="help.html">Help</a> · <a href="about.html">About &amp; privacy</a></footer>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwa1qpLbHwT0X7n7Xbseg1QhRRnUEKNbToLQ6XxhiiDNeFCs4X89yriQYFrx67OsC2rog/exec";
+const T={1:"Iterative Techniques in Matrix Algebra",2:"Nonlinear Systems of Equations",3:"Initial-Value Problems for ODEs",4:"Boundary-Value Problems for ODEs",5:"Numerical Solutions to PDEs"};
+const $=id=>document.getElementById(id);let U=0,t0=0,tick=null,sent=false;
+const store={get(u){try{return JSON.parse(localStorage.getItem("mat3121quiz"+u)||"null")}catch(e){return null}},set(u,v){try{localStorage.setItem("mat3121quiz"+u,JSON.stringify(v))}catch(e){}}};
+document.querySelectorAll("#units button").forEach(b=>{const s=store.get(b.dataset.u);if(s){const e=document.createElement("em");e.textContent="✓ Attempted · "+s.score+"/10";b.appendChild(e)}b.onclick=()=>pick(+b.dataset.u)});
+function pick(u){U=u;document.querySelectorAll("#units button").forEach(b=>b.classList.toggle("on",+b.dataset.u==u));
+ $("ititle").textContent="Quiz "+u+" · Unit "+u+": "+T[u];$("practice").href="quiz-unit"+u+".html";$("paperdl").href=`quizzes/MAT3121-Quiz${u}-Unit${u}.pdf`;
+ $("intro").classList.remove("hide");$("exam").classList.add("hide");$("res").classList.add("hide");
+ const s=store.get(u);$("prev").classList.toggle("hide",!s);if(s)$("prev").innerHTML=`You attempted this quiz (Part A ${s.score}/10). <button type="button" class="btn y" onclick="reveal('${s.id}')">View my result &amp; solutions</button>`;
+ history.replaceState(null,"","?u="+u);$("intro").scrollIntoView({behavior:"smooth"});}
+$("startb").onclick=()=>{if(!$("pledge").checked){$("ierr").textContent="Please accept the academic integrity pledge to start.";return}
+ $("ierr").textContent="";$("intro").classList.add("hide");$("exam").classList.remove("hide");$("paper").src=`quizzes/MAT3121-Quiz${U}-Unit${U}.pdf#view=FitH`;
+ $("grid").innerHTML=[...Array(10)].map((_,i)=>`<div class="q" role="radiogroup" aria-label="Question ${i+1}"><span>${i+1}.</span>${"abcd".split("").map(c=>`<label><input type="radio" name="q${i}" value="${c}"><span>${c}</span></label>`).join("")}</div>`).join("");
+ t0=Date.now();sent=false;clearInterval(tick);tick=setInterval(()=>{const left=2400-Math.floor((Date.now()-t0)/1000);$("clock").textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,"0")}`;$("tbox").classList.toggle("low",left<300);if(left<=0)submit(true)},1000);
+ addEventListener("beforeunload",warn);$("exam").scrollIntoView();};
+const warn=e=>{if(!sent){e.preventDefault();e.returnValue=""}};
+$("subb").onclick=()=>submit(false);
+async function submit(auto){if(sent)return;const a=[...Array(10)].map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value||"-").join("");
+ const blank=(a.match(/-/g)||[]).length;if(!auto&&blank>5){$("eerr").textContent="Please answer at least five questions before submitting.";return}
+ if(!auto&&blank&&$("subb").dataset.c!=="1"){$("subb").dataset.c="1";$("subb").textContent=`Submit with ${blank} unanswered?`;return}
+ sent=true;clearInterval(tick);$("subb").disabled=true;$("subb").textContent="Marking…";
+ try{const r=await post({quiz:"attempt",unit:U,ans:a,secs:Math.round((Date.now()-t0)/1000),pledge:true,name:$("nm").value.trim(),website:$("website").value});
+  if(!r.ok)throw new Error(r.error);removeEventListener("beforeunload",warn);store.set(U,{id:r.id,score:r.score});show(r);}
+ catch(e){sent=false;$("subb").disabled=false;$("subb").textContent="Submit answers";$("eerr").textContent="Could not submit: "+e.message+". Check your connection and try again."}}
+async function reveal(id){$("prev").textContent="Loading…";try{const r=await post({quiz:"reveal",id});if(!r.ok)throw new Error(r.error);show(r)}catch(e){$("prev").textContent="Could not load: "+e.message}}
+async function post(b){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(b)}).then(r=>r.json())}
+let URLPDF;function show(r){U=r.unit;["intro","exam"].forEach(x=>$(x).classList.add("hide"));$("res").classList.remove("hide");
+ $("rtitle").textContent=`Quiz ${r.unit} · Unit ${r.unit} — your result`;$("sc").textContent=r.score+"/"+r.of;$("ring").style.setProperty("--p",(r.score/r.of*100)+"%");
+ $("msg").textContent=r.score>=8?"Excellent work! Study the solutions to confirm your methods.":r.score>=6?"Good effort. Review the questions you missed with the solutions and video.":"Keep going: work through the solutions and the video, then revisit the unit's lectures.";
+ $("tab").innerHTML="<tr><th>Question</th>"+r.key.split("").map((_,i)=>`<th>${i+1}</th>`).join("")+"</tr><tr><th>Your answer</th>"+r.answers.split("").map((c,i)=>`<td class="${r.correct[i]?"ok":"no"}">${c=="-"?"—":c} ${r.correct[i]?"✓":"✗"}</td>`).join("")+"</tr><tr><th>Correct</th>"+r.key.split("").map(c=>`<td><b>${c}</b></td>`).join("")+"</tr>";
+ const upd=()=>{const b=(+$("b11").value||0)+(+$("b12").value||0);$("tot").textContent=`Total ≈ ${r.score+Math.min(10,b)} / 20`};$("b11").oninput=$("b12").oninput=upd;upd();
+ if(r.pdf){const bin=atob(r.pdf),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);if(URLPDF)URL.revokeObjectURL(URLPDF);URLPDF=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
+  $("soldl").href=URLPDF;$("soldl").download=`MAT3121_Quiz${r.unit}_Unit${r.unit}_Solutions.pdf`;$("solv").src=URLPDF;}
+ const v=(r.video||"").match(/(?:youtu\.be\/|v=)([\w-]{11})/);$("vcard").classList.toggle("hide",!v);if(v)$("vid").src="https://www.youtube-nocookie.com/embed/"+v[1];
+ $("certl").href="certificate.html?u="+r.unit;$("fbl").href="feedback.html#unit"+r.unit;$("res").scrollIntoView({behavior:"smooth"});}
+const q=new URLSearchParams(location.search).get("u");if(/^[1-5]$/.test(q||""))pick(+q);
+</script><a class="homefab" id="homefab" href="index.html" aria-label="Course home page" title="Course home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></a><script>addEventListener("scroll",()=>document.getElementById("homefab").classList.toggle("on",scrollY>300),{passive:true})</script></body></html>

@@ -27,6 +27,46 @@ function book_() {
   return SpreadsheetApp.openById(id);
 }
 function setup() { return book_().getUrl(); }
+// ── Official unit quizzes: server-side marking; answer keys and solution PDFs never leave the server before an attempt ──
+function sheet_(name, head) {
+  const b = book_(); let sh = b.getSheetByName(name);
+  if (!sh) { sh = b.insertSheet(name); if (head) sh.appendRow(head); }
+  return sh;
+}
+function quizcfg_() { return JSON.parse(PropertiesService.getScriptProperties().getProperty('QUIZ') || '{"keys":{},"video":{}}'); }
+function pdf_(u) {
+  const v = sheet_('Files').getDataRange().getValues().filter(r => String(r[0]) === String(u));
+  return v.length ? v.map(r => r.slice(2).join('')).join('') : '';
+}
+function result_(row, cfg) {
+  const u = String(row[2]), key = cfg.keys[u] || '', a = String(row[3]);
+  return { ok: true, id: row[1], unit: +u, score: +row[4], of: key.length, answers: a, key: key,
+    correct: key.split('').map((k, i) => a[i] === k ? 1 : 0), video: cfg.video[u] || '', pdf: pdf_(u) };
+}
+function quiz_(d) {
+  const cfg = quizcfg_();
+  if (d.quiz === 'attempt') {
+    if (d.website) return out_({ ok: false, error: 'rejected' });
+    const u = String(d.unit), key = cfg.keys[u];
+    if (!/^[1-5]$/.test(u) || !key) return out_({ ok: false, error: 'quiz not available' });
+    if (!d.pledge) return out_({ ok: false, error: 'please accept the academic integrity pledge' });
+    const a = String(d.ans || '').toLowerCase().replace(/[^a-d-]/g, '-').slice(0, key.length).padEnd(key.length, '-');
+    if ((a.match(/-/g) || []).length > key.length / 2) return out_({ ok: false, error: 'answer at least half of the questions' });
+    if (!throttle_()) return out_({ ok: false, error: 'busy, try again in a minute' });
+    const score = a.split('').filter((c, i) => c === key[i]).length;
+    const id = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+    const secs = Math.max(0, Math.min(86400, +d.secs || 0)), name = clean_('country', d.name || '').slice(0, 60);
+    const row = [new Date().toISOString(), id, u, a, score, secs, name, d.pledge ? 'yes' : ''];
+    sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).appendRow(row);
+    return out_(result_(row, cfg));
+  }
+  if (d.quiz === 'reveal') {
+    const id = String(d.id || '').replace(/[^0-9a-f]/g, '');
+    const r = id && sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).getDataRange().getValues().find(x => x[1] === id);
+    return out_(r ? result_(r, cfg) : { ok: false, error: 'attempt not found' });
+  }
+  return out_({ ok: false, error: 'unknown request' });
+}
 function settings_() {
   const s = JSON.parse(PropertiesService.getScriptProperties().getProperty('SET') || '{}');
   s.open = s.open || {}; GROUPS.forEach(g => { if (s.open[g] === undefined) s.open[g] = true; });
@@ -53,9 +93,17 @@ function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     let d = JSON.parse(e.postData.contents);
+    if (d.quiz) return quiz_(d);
     if (d.action) {                                   // admin actions
       if (!isAdmin_(d.key)) return out_({ ok: false, error: 'not authorised' });
-      if (d.action === 'read') { const R = rows_(); return out_({ ok: true, settings: settings_(), sheet: book_().getUrl(), head: R.head, rows: R.rows, updated: new Date().toISOString() }); }
+      if (d.action === 'quizcfg') { PropertiesService.getScriptProperties().setProperty('QUIZ', JSON.stringify(d.cfg)); return out_({ ok: true }); }
+      if (d.action === 'putfile') {               // solution PDF stored as base64 chunks in a hidden sheet
+        const sh = sheet_('Files'), u = String(d.unit), v = sh.getDataRange().getValues();
+        for (let i = v.length; i >= 1; i--) if (String(v[i - 1][0]) === u && d.part === 0) sh.deleteRow(i);
+        const s = String(d.data), ch = []; for (let i = 0; i < s.length; i += 45000) ch.push(s.slice(i, i + 45000));
+        sh.appendRow([u, d.part].concat(ch)); return out_({ ok: true, cells: ch.length });
+      }
+      if (d.action === 'read') { const R = rows_(), Q = sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).getDataRange().getValues(); return out_({ ok: true, settings: settings_(), sheet: book_().getUrl(), head: R.head, rows: R.rows, quiz: Q.slice(1), keys: quizcfg_().keys, updated: new Date().toISOString() }); }
       if (d.action === 'settings') { PropertiesService.getScriptProperties().setProperty('SET', JSON.stringify(d.settings)); return out_({ ok: true, settings: settings_() }); }
       if (d.action === 'hide' || d.action === 'restore') {
         const sh = book_().getSheets()[0], head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
