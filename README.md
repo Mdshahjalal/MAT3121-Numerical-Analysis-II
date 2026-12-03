@@ -88,7 +88,7 @@ Free, complete university course by **[MathEdges](https://www.youtube.com/@MathE
 **Unit 5 assignment** (4 questions, 40 marks): [Questions (PDF)](docs/assignments/MAT3121-Assignment5.pdf) · [Detailed worked answers (PDF)](docs/assignments/MAT3121-Assignment5-Worked-Answers.pdf) · [Video solution](https://www.youtube.com/watch?v=dJIn4Avizog)
 
 ## Labs
-`docs/labs/python/lab1.py` … `lab5.py` (Python 3 + NumPy, tested) and `docs/labs/matlab/` (core functions). Run `python lab1.py` and compare with the reference output in each lab sheet.
+`docs/labs/python/lab1.py` … `lab5.py` (Python 3 + NumPy, tested) and `docs/labs/matlab/` (core functions). Line-by-line walkthroughs: `docs/labs/walkthrough-lab1.html` … `lab5` (PDF versions alongside). Run `python lab1.py` and compare with the reference output in each lab sheet.
 
 ## Licence
 Text, slides, notes and handouts: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Lab code: MIT License (see `LICENSE-CODE`).
