@@ -1,0 +1,138 @@
+{
+ "1": {
+  "title": "Iterative Techniques in Matrix Algebra",
+  "summary": "Jacobi, Gauss–Seidel and SOR for Ax = b; spectral radius and the optimal ω; Householder reduction, shifted QR and the power method for eigenvalues.",
+  "matlab": [
+   "jacobi_it.m",
+   "sor_it.m",
+   "lab1_main.m"
+  ],
+  "tries": [
+   "n = 40 and n = 80 — how do the counts grow?",
+   "tol = 1e-12 — does the error follow ρ/(1−ρ)?",
+   "power method on B − 3.32 I (shifted)"
+  ],
+  "figs": [
+   [
+    "lab1_conv",
+    "Convergence of Jacobi, Gauss–Seidel, SOR"
+   ],
+   [
+    "lab1_rho",
+    "Spectral radius vs ω (SOR)"
+   ]
+  ],
+  "dur": "18 min",
+  "pages": 4,
+  "wpages": 16
+ },
+ "2": {
+  "title": "Nonlinear Systems of Equations",
+  "summary": "Newton's method, Broyden's quasi-Newton method and steepest descent for F(x) = 0; convergence orders from the printed step sizes; basins of attraction.",
+  "matlab": [
+   "newton_sys.m",
+   "broyden_sys.m",
+   "lab2_main.m"
+  ],
+  "tries": [
+   "Newton from (1, 1, 1) — how many iterations?",
+   "change one entry of J by mistake — what happens to the order?",
+   "plot the Task 4 starting points that fail"
+  ],
+  "figs": [
+   [
+    "lab2_basin",
+    "Basins of attraction"
+   ],
+   [
+    "lab2_steps",
+    "Newton vs Broyden convergence"
+   ]
+  ],
+  "dur": "13 min",
+  "pages": 2,
+  "wpages": 13
+ },
+ "3": {
+  "title": "Initial-Value Problems for ODEs",
+  "summary": "Euler, Heun, Runge–Kutta 4 and the Adams predictor–corrector; measuring the order of accuracy; a second-order equation as a system; stiffness and backward Euler.",
+  "matlab": [
+   "rk4_sys.m",
+   "lab3_main.m"
+  ],
+  "tries": [
+   "N = 160, 320 — does AB4-AM3 reach 16?",
+   "h = 0.039 and 0.041 in Task 3",
+   "use rk4 on the stiff problem — what limit?"
+  ],
+  "figs": [
+   [
+    "lab3_order",
+    "Order of accuracy (log–log)"
+   ],
+   [
+    "lab3_stiff",
+    "Stiff problem: stability"
+   ]
+  ],
+  "dur": "9 min",
+  "pages": 2,
+  "wpages": 11
+ },
+ "4": {
+  "title": "Boundary-Value Problems for ODEs",
+  "summary": "Linear and nonlinear shooting, finite differences with the Thomas algorithm, nonlinear finite differences with Newton, and piecewise-linear Rayleigh–Ritz.",
+  "matlab": [
+   "fd_linear.m",
+   "lab4_main.m"
+  ],
+  "tries": [
+   "h = 1/32 — do the ratios reach 16 and 4?",
+   "replace Thomas with np.linalg.solve and time it",
+   "shooting on y'' = 100 y — what goes wrong?"
+  ],
+  "figs": [
+   [
+    "lab4_nonlin",
+    "Nonlinear BVP solution"
+   ],
+   [
+    "lab4_order",
+    "Shooting vs finite differences"
+   ]
+  ],
+  "dur": "10 min",
+  "pages": 3,
+  "wpages": 12
+ },
+ "5": {
+  "title": "Finite-Difference Methods for PDEs",
+  "summary": "Laplace's equation with Gauss–Seidel and optimal SOR, the heat equation with explicit and Crank–Nicolson schemes, the wave equation and the CFL condition.",
+  "matlab": [
+   "heat_cn.m",
+   "lab5_main.m"
+  ],
+  "tries": [
+   "N = 32 — predict both sweep counts first",
+   "λ = 0.51 with triangle data",
+   "wave with λ = 1.01 for a long time"
+  ],
+  "figs": [
+   [
+    "lab5_heat",
+    "Heat equation: stable vs unstable"
+   ],
+   [
+    "lab5_laplace",
+    "Laplace equation solution"
+   ],
+   [
+    "lab5_wave",
+    "Wave equation and CFL"
+   ]
+  ],
+  "dur": "10 min",
+  "pages": 3,
+  "wpages": 12
+ }
+}
