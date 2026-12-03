@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback admin · MAT 3121</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--g:#1e3a2c;--g2:#2c5440;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4;--bg:#f3f5f1;--ok:#2a9d8f;--bad:#e76f51}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
+header{background:var(--g);color:#f2f0e6;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.25em}header a,header button{color:var(--g);background:var(--y);border:0;border-radius:8px;padding:8px 12px;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+header .o{background:transparent;color:var(--y);border:1px solid var(--y)}
+main{max-width:1200px;margin:16px auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.1em;color:var(--g)}.note{color:var(--m);font-size:.85em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:10px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.7em;color:var(--g)}.kpi span{font-size:.8em;color:var(--m)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.88em}th,td{padding:6px 8px;border-bottom:1px solid #eef1ec;text-align:left;vertical-align:top}th{background:#f6f8f5;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.filters label{font-size:.8em;color:var(--m);display:flex;flex-direction:column;gap:3px}
+select,input,textarea{padding:7px 9px;border:1px solid var(--b);border-radius:8px;font:inherit;background:#fff}
+.btn{padding:8px 14px;border-radius:8px;border:0;background:var(--g);color:#fff;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.r{background:var(--bad)}
+.div{display:flex;height:16px;border-radius:5px;overflow:hidden;min-width:160px}.div i{display:block;height:100%}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:.78em;color:var(--m)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:minmax(90px,40%) 1fr 54px;gap:8px;align-items:center;margin:4px 0;font-size:.88em}
+.bar .tr{height:12px;background:#eef1ec;border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--g2)}.bar b{text-align:right}
+.cm{border-left:3px solid var(--y);padding:8px 12px;margin:8px 0;background:#fbfbf8;border-radius:0 8px 8px 0}.cm.h{opacity:.45;border-color:#bbb}
+.cm .meta{font-size:.78em;color:var(--m);display:flex;justify-content:space-between;gap:8px}.cm p{margin:4px 0}.cm b{color:var(--g2);font-size:.8em}
+.tog{display:flex;align-items:center;gap:8px;margin:5px 0}.hide{display:none}
+#login{max-width:420px;margin:60px auto}.heat{font-weight:600;border-radius:5px;text-align:center}
+</style></head><body>
+<header><h1>MAT 3121 · Feedback admin</h1><div id="tools" class="hide"><button onclick="load()">↻ Refresh</button> <a id="sheet" target="_blank" rel="noopener">Open Google Sheet</a> <button onclick="csv()">⬇ CSV (filtered)</button> <a href="feedback.html" class="o" target="_blank">Public page</a> <button class="o" onclick="sessionStorage.removeItem('fbk');location.reload()">Sign out</button></div></header>
+<main>
+<div class="card" id="login"><h2>Sign in</h2><p class="note">Enter the admin key. It is kept only in this browser tab.</p>
+<input type="password" id="key" style="width:100%" placeholder="Admin key" onkeydown="if(event.key=='Enter')go()"><p><button class="btn" onclick="go()">Sign in</button> <span id="lerr" style="color:var(--bad)"></span></p></div>
+<div id="app" class="hide">
+<div class="card filters"><label>Survey<select id="fg" onchange="draw()"><option value="">All surveys</option><option value="unit1">Unit 1</option><option value="unit2">Unit 2</option><option value="unit3">Unit 3</option><option value="unit4">Unit 4</option><option value="unit5">Unit 5</option><option value="course">End-of-course</option></select></label>
+<label>From<input type="date" id="fd" onchange="draw()"></label><label>To<input type="date" id="tdt" onchange="draw()"></label>
+<label>Respondent<select id="fr" onchange="draw()"><option value="">Everyone</option></select></label>
+<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="fh" onchange="draw()"> include hidden</label><span class="note" id="upd"></span></div>
+<div class="card"><div class="grid" id="kpi"></div></div>
+<div class="card"><h2>Overview by survey</h2><div style="overflow-x:auto" id="ov"></div><p class="note">Cells show means on the 1–5 scale (green ≥ 4, amber 3–4, red &lt; 3). NPS = % promoters − % detractors.</p></div>
+<div class="two"><div class="card"><h2>Dimension statistics</h2><div id="dim"></div><p class="note">Mean ± SD, 95% confidence interval (t-approx.), Cronbach's α (internal consistency; ≥ 0.7 acceptable) on complete answers.</p></div>
+<div class="card"><h2>Responses over time</h2><div id="time"></div><h2 style="margin-top:14px">Recommendation (NPS)</h2><div id="nps"></div></div></div>
+<div class="card"><h2>Item distributions</h2><div class="leg"><span><i style="background:#c0392b"></i>Strongly disagree</span><span><i style="background:#e59866"></i>Disagree</span><span><i style="background:#d5d8dc"></i>Neutral</span><span><i style="background:#7fb3a3"></i>Agree</span><span><i style="background:#1e7a5f"></i>Strongly agree</span></div><div style="overflow-x:auto" id="items"></div></div>
+<div class="two"><div class="card"><h2>Workload</h2><div id="wl"></div></div><div class="card"><h2>Who responded</h2><div id="who"></div></div></div>
+<div class="card"><h2>Comments <span class="note" id="cn"></span></h2><div class="filters"><input id="cs" placeholder="Search comments…" oninput="comments()" style="flex:1"><select id="cf" onchange="comments()"><option value="">All questions</option><option value="best">Helped most</option><option value="improve">Improve</option><option value="unclear">Hardest</option></select></div><div id="cms"></div>
+<p class="note">"Hide" removes a response from the public results (spam, tests, duplicates). Nothing is deleted; "Restore" brings it back.</p></div>
+<div class="card"><h2>Settings</h2><div class="two"><div><b>Surveys open</b><div id="sopen"></div></div>
+<div><div class="tog"><input type="checkbox" id="spub"><label for="spub">Show results publicly on the feedback page</label></div>
+<div class="tog"><label for="smin">Publish details only when a survey has at least</label><input type="number" id="smin" min="1" max="50" style="width:70px"><span>responses</span></div>
+<label for="snot"><b>Notice on the feedback page</b> <span class="note">(optional, e.g. "End-of-course survey closes 31 Jan")</span></label><textarea id="snot" rows="2" style="width:100%"></textarea>
+<p><button class="btn" onclick="save()">Save settings</button> <span id="smsg" class="note"></span></p></div></div></div>
+</div></main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwa1qpLbHwT0X7n7Xbseg1QhRRnUEKNbToLQ6XxhiiDNeFCs4X89yriQYFrx67OsC2rog/exec";
+const DIM={LV:["Learning value",3],OC:["Organisation & clarity",3],VQ:["Video quality",3],MT:["Course materials",4],OV:["Overall quality",1],CO:["Outcomes achieved",5],CL:["Whole-course experience",5]};
+const IT={LV1:"Understood main ideas",LV2:"Can apply methods",LV3:"Increased interest",OC1:"Aims clear",OC2:"Well organised",OC3:"Maths explained clearly",VQ1:"Narration clear",VQ2:"Visuals readable",VQ3:"Video length right",MT1:"Notes/handouts helped",MT2:"Lab & walkthrough helped",MT3:"Assignment helped",MT4:"Quiz fair",OV1:"Overall high quality",CO1:"Outcome: Unit 1",CO2:"Outcome: Unit 2",CO3:"Outcome: Unit 3",CO4:"Outcome: Unit 4",CO5:"Outcome: Unit 5",CL1:"Coherent course",CL2:"Prepared for exam",CL3:"Online format worked",CL4:"Overall satisfied",CL5:"Would take another"};
+const GN={unit1:"Unit 1",unit2:"Unit 2",unit3:"Unit 3",unit4:"Unit 4",unit5:"Unit 5",course:"End-of-course"};
+let K=sessionStorage.getItem("fbk"),D,F=[];const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grp=o=>o.form=="course"?"course":"unit"+o.unit,num=x=>x!==""&&x!=null&&!isNaN(x)?+x:null;
+async function go(){K=$("key").value.trim();if(await load())sessionStorage.setItem("fbk",K);}
+async function load(){$("upd").textContent="Loading…";try{const r=await fetch(API+"?admin="+encodeURIComponent(K)).then(r=>r.json());if(!r.ok){$("lerr").textContent="Wrong key.";$("upd").textContent="";return false}
+ D=r;$("login").classList.add("hide");$("app").classList.remove("hide");$("tools").classList.remove("hide");$("sheet").href=r.sheet;
+ const roles=[...new Set(r.rows.map(o=>o.role).filter(Boolean))];$("fr").innerHTML='<option value="">Everyone</option>'+roles.map(x=>`<option>${esc(x)}</option>`).join("");
+ setForm();draw();return true}catch(e){$("lerr").textContent="Could not reach the server.";return false}}
+function filt(){const g=$("fg").value,a=$("fd").value,b=$("tdt").value,r=$("fr").value,h=$("fh").checked;
+ return D.rows.filter(o=>(o.form=="unit"||o.form=="course")&&(h||o.hidden!="yes")&&(!g||grp(o)==g)&&(!r||o.role==r)&&(!a||String(o.time)>=a)&&(!b||String(o.time).slice(0,10)<=b));}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>Math.sqrt(a.reduce((x,y)=>x+(y-mean(a))**2,0)/Math.max(1,a.length-1));
+function npsOf(R){const v=R.map(o=>num(o.nps)).filter(x=>x!=null);if(!v.length)return null;const p=v.filter(x=>x>=9).length,d=v.filter(x=>x<=6).length;return{n:v.length,p,pa:v.length-p-d,d,s:Math.round((p-d)/v.length*100)}}
+function dimVals(R,d){const k=DIM[d][1],codes=[...Array(k)].map((_,i)=>d+(i+1));const per=R.map(o=>codes.map(c=>num(o[c])));
+ const all=per.flat().filter(x=>x!=null);const rm=per.map(r=>r.filter(x=>x!=null)).filter(r=>r.length).map(mean);
+ const comp=per.filter(r=>r.every(x=>x!=null));let al=null;if(k>1&&comp.length>2){const vi=codes.map((_,i)=>sd(comp.map(r=>r[i]))**2).reduce((a,b)=>a+b,0),vt=sd(comp.map(r=>r.reduce((a,b)=>a+b,0)))**2;al=vt?k/(k-1)*(1-vi/vt):null}
+ return{all,rm,al,codes}}
+const heat=v=>v==null?'<td class="num">–</td>':`<td class="num"><span class="heat" style="padding:2px 6px;background:${v>=4?"#d4efdf":v>=3?"#fcf3cf":"#fadbd8"}">${v.toFixed(2)}</span></td>`;
+function bars(o,n){return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="tr"><i style="width:${v/n*100}%"></i></div><b>${v} · ${Math.round(v/n*100)}%</b></div>`).join("")||'<p class="note">No data.</p>'}
+const cnt=(R,f)=>R.reduce((a,o)=>{if(o[f]!==""&&o[f]!=null){const k=String(o[f]);a[k]=(a[k]||0)+1}return a},{});
+function draw(){const R=filt(),all=D.rows.filter(o=>o.form=="unit"||o.form=="course");$("upd").textContent="Data at "+new Date(D.updated).toLocaleString();
+ const wk=all.filter(o=>new Date(o.time)>Date.now()-7*864e5).length,ovs=R.map(o=>num(o.form=="course"?o.CL4:o.OV1)).filter(x=>x!=null),N=npsOf(R),cm=R.filter(o=>o.best||o.improve||o.unclear).length,dif=R.map(o=>num(o.diff)).filter(x=>x!=null);
+ $("kpi").innerHTML=[[R.length,"responses (filtered)"],[all.length,"all responses"],[wk,"in last 7 days"],[ovs.length?mean(ovs).toFixed(2):"–","overall satisfaction (1–5)"],[N?N.s:"–","Net Promoter Score"],[dif.length?mean(dif).toFixed(1):"–","difficulty (3 = right)"],[cm,"with comments"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
+ const G=Object.keys(GN),base=D.rows.filter(o=>(o.form=="unit"||o.form=="course")&&($("fh").checked||o.hidden!="yes"));
+ $("ov").innerHTML=`<table><tr><th>Survey</th><th class="num">n</th>${Object.keys(DIM).map(d=>`<th class="num">${DIM[d][0]}</th>`).join("")}<th class="num">NPS</th><th class="num">Difficulty</th><th>Status</th></tr>`+G.map(g=>{const S=base.filter(o=>grp(o)==g),n=npsOf(S),df=S.map(o=>num(o.diff)).filter(x=>x!=null);
+  return `<tr><td>${GN[g]}</td><td class="num">${S.length}</td>${Object.keys(DIM).map(d=>{const v=dimVals(S,d).rm;return heat(v.length?mean(v):null)}).join("")}<td class="num">${n?n.s:"–"}</td><td class="num">${df.length?mean(df).toFixed(1):"–"}</td><td>${D.settings.open[g]?"🟢 open":"⚪ closed"}</td></tr>`}).join("")+"</table>";
+ $("dim").innerHTML=`<table><tr><th>Dimension</th><th class="num">n</th><th class="num">Mean ± SD</th><th class="num">95% CI</th><th class="num">α</th></tr>`+Object.keys(DIM).map(d=>{const v=dimVals(R,d),x=v.rm;if(!x.length)return"";const m=mean(x),s=sd(x),h=1.96*s/Math.sqrt(x.length);
+  return `<tr><td>${DIM[d][0]}</td><td class="num">${x.length}</td><td class="num">${m.toFixed(2)} ± ${s.toFixed(2)}</td><td class="num">${x.length>1?(m-h).toFixed(2)+"–"+(m+h).toFixed(2):"–"}</td><td class="num">${v.al==null?"–":v.al.toFixed(2)}</td></tr>`}).join("")+"</table>";
+ const byW={};R.forEach(o=>{const d=new Date(o.time);d.setDate(d.getDate()-((d.getDay()+6)%7));const k=d.toISOString().slice(0,10);byW[k]=(byW[k]||0)+1});const ks=Object.keys(byW).sort(),mx=Math.max(1,...Object.values(byW));
+ $("time").innerHTML=ks.length?`<svg viewBox="0 0 ${Math.max(300,ks.length*40)} 130" style="width:100%;height:150px">${ks.map((k,i)=>{const h=byW[k]/mx*95;return `<rect x="${i*40+6}" y="${105-h}" width="28" height="${h}" rx="3" fill="#2c5440"/><text x="${i*40+20}" y="${100-h}" font-size="10" text-anchor="middle">${byW[k]}</text><text x="${i*40+20}" y="122" font-size="9" text-anchor="middle" fill="#59636e">${k.slice(5)}</text>`}).join("")}</svg><p class="note">Responses per week (week starting).</p>`:'<p class="note">No data.</p>';
+ $("nps").innerHTML=N?`<div class="div" style="height:24px"><i style="width:${N.p/N.n*100}%;background:var(--ok)"></i><i style="width:${N.pa/N.n*100}%;background:#c9b36a"></i><i style="width:${N.d/N.n*100}%;background:var(--bad)"></i></div><p class="note">Promoters ${N.p} · Passives ${N.pa} · Detractors ${N.d} · NPS ${N.s}</p>`:'<p class="note">No data.</p>';
+ const C=["#c0392b","#e59866","#d5d8dc","#7fb3a3","#1e7a5f"];
+ $("items").innerHTML="<table><tr><th>Item</th><th class='num'>n</th><th class='num'>Mean</th><th class='num'>% agree</th><th>Distribution</th></tr>"+Object.keys(IT).map(c=>{const v=R.map(o=>num(o[c])).filter(x=>x!=null);if(!v.length)return"";const h=[1,2,3,4,5].map(k=>v.filter(x=>x==k).length);
+  return `<tr><td><b>${c}</b> ${IT[c]}</td><td class="num">${v.length}</td>${heat(mean(v))}<td class="num">${Math.round((h[3]+h[4])/v.length*100)}%</td><td><div class="div">${h.map((x,i)=>`<i title="${x}" style="width:${x/v.length*100}%;background:${C[i]}"></i>`).join("")}</div></td></tr>`}).join("")+"</table>";
+ $("wl").innerHTML="<b>Difficulty</b>"+bars(Object.fromEntries(Object.entries(cnt(R,"diff")).map(([k,v])=>[["","Too easy","Easy","About right","Hard","Too hard"][k]||k,v])),R.length||1)+"<b>Hours per week</b>"+bars(cnt(R,"hours"),R.length||1);
+ $("who").innerHTML="<b>Role</b>"+bars(cnt(R,"role"),R.length||1)+"<b>Country</b>"+bars(cnt(R,"country"),R.length||1)+"<b>Level</b>"+bars(cnt(R,"level"),R.length||1)+"<b>Found via</b>"+bars(cnt(R,"src"),R.length||1);
+ F=R;comments();}
+function comments(){const q=$("cs").value.toLowerCase(),f=$("cf").value,L={best:"Helped most",improve:"Improve",unclear:"Hardest"};
+ const R=F.filter(o=>["best","improve","unclear"].some(k=>o[k]&&(!f||f==k)&&(!q||String(o[k]).toLowerCase().includes(q)))).sort((a,b)=>String(b.time).localeCompare(a.time));
+ $("cn").textContent=`(${R.length})`;$("cms").innerHTML=R.map(o=>`<div class="cm${o.hidden=="yes"?" h":""}"><div class="meta"><span>${GN[grp(o)]} · ${new Date(o.time).toLocaleDateString()} · ${esc(o.role||"–")} · ${esc(o.country||"")} · rating ${esc(o.OV1||o.CL4||"–")}/5 · NPS ${esc(o.nps)}</span><button class="btn o" style="padding:3px 8px" onclick="mod('${o.hidden=="yes"?"restore":"hide"}',${o._row})">${o.hidden=="yes"?"Restore":"Hide"}</button></div>${["best","improve","unclear"].filter(k=>o[k]&&(!f||f==k)).map(k=>`<p><b>${L[k]}:</b> ${esc(o[k])}</p>`).join("")}</div>`).join("")||'<p class="note">No comments.</p>';}
+async function post(b){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...b,key:K})}).then(r=>r.json())}
+async function mod(a,row){const r=await post({action:a,rows:[row]});if(r.ok){const o=D.rows.find(x=>x._row==row);o.hidden=a=="hide"?"yes":"";draw()}else alert(r.error)}
+function setForm(){const S=D.settings;$("sopen").innerHTML=Object.keys(GN).map(g=>`<div class="tog"><input type="checkbox" id="o_${g}" ${S.open[g]?"checked":""}><label for="o_${g}">${GN[g]} survey</label></div>`).join("");$("spub").checked=S.publicResults;$("smin").value=S.minN;$("snot").value=S.notice||"";}
+async function save(){const s={open:Object.fromEntries(Object.keys(GN).map(g=>[g,$("o_"+g).checked])),publicResults:$("spub").checked,minN:Math.max(1,+$("smin").value||1),notice:$("snot").value.trim()};
+ $("smsg").textContent="Saving…";const r=await post({action:"settings",settings:s});if(r.ok){D.settings=r.settings;$("smsg").textContent="Saved ✓";draw()}else $("smsg").textContent=r.error;}
+function csv(){const H=D.head.filter(h=>h!=="consent");const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const t=[H.map(q).join(",")].concat(F.map(o=>H.map(h=>q(o[h])).join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download="MAT3121-feedback-"+new Date().toISOString().slice(0,10)+".csv";a.click();}
+if(K)load();
+</script></body></html>

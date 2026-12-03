@@ -35,6 +35,9 @@ textarea{min-height:90px;resize:vertical}
 .choose button{padding:16px 10px;border:1.5px solid var(--b);border-radius:12px;background:#fff;cursor:pointer;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--g)}
 .choose button small{display:block;font-weight:400;color:var(--m);font-size:.8em}.choose button:hover{border-color:var(--g)}
 .choose .all{grid-column:1/-1;background:var(--g);color:#fff}.choose .all small{color:#dfe6dc}
+.choose button em{display:block;font-style:normal;font-size:.78em;margin-top:6px;color:#b08a1e;font-weight:600}.choose button:disabled{opacity:.5;cursor:not-allowed}.choose button.did{border-color:var(--ok)}
+.notice{background:#fff8e1;border:1px solid var(--y);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.hero{display:flex;gap:18px;align-items:center}.hero .st{font-size:2.2em;letter-spacing:2px;color:var(--y);white-space:nowrap}
 .done{text-align:center}.done h2{font-size:1.6em}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:620px){.kpi{grid-template-columns:1fr 1fr}}
 .kpi div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.6em;color:var(--g)}.kpi span{font-size:.8em;color:var(--m)}
@@ -50,15 +53,16 @@ textarea{min-height:90px;resize:vertical}
 <div class="tabs" role="tablist"><button class="on" id="tb1" onclick="tab(1)">Give feedback</button><button id="tb2" onclick="tab(2)">Results so far</button></div>
 
 <section id="p1">
-<div class="card" id="pick"><h2>What would you like to rate?</h2>
+<div class="notice hide" id="notice"></div>
+<div class="card" id="pick"><div class="hero"><div class="st" aria-hidden="true">★★★★★</div><div><h2 style="margin:0">Your voice shapes this course</h2><p class="note" style="margin:.3em 0 0">Every rating is read. Choose what you just finished; it takes about 5 minutes and is completely anonymous.</p></div></div><h2 style="margin-top:18px">What would you like to rate?</h2>
 <p class="note">Rate each unit when you finish it. When you have finished the whole course, please complete the end-of-course survey.</p>
 <div class="choose">
-<button onclick="start('unit',1)">Unit 1<small>Iterative methods &amp; eigenvalues</small></button>
-<button onclick="start('unit',2)">Unit 2<small>Nonlinear systems</small></button>
-<button onclick="start('unit',3)">Unit 3<small>Initial-value problems</small></button>
-<button onclick="start('unit',4)">Unit 4<small>Boundary-value problems</small></button>
-<button onclick="start('unit',5)">Unit 5<small>Partial differential equations</small></button>
-<button onclick="start('course',0)">Whole course<small>End-of-course survey</small></button>
+<button data-g="unit1" onclick="start(\'unit\',1)">Unit 1<small>Iterative methods &amp; eigenvalues</small></button>
+<button data-g="unit2" onclick="start(\'unit\',2)">Unit 2<small>Nonlinear systems</small></button>
+<button data-g="unit3" onclick="start(\'unit\',3)">Unit 3<small>Initial-value problems</small></button>
+<button data-g="unit4" onclick="start(\'unit\',4)">Unit 4<small>Boundary-value problems</small></button>
+<button data-g="unit5" onclick="start(\'unit\',5)">Unit 5<small>Partial differential equations</small></button>
+<button data-g="course" onclick="start('course',0)">Whole course<small>End-of-course survey</small></button>
 </div>
 <p style="margin:18px 0 0"><a class="btn y" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a> <span class="note">&nbsp;Subscribers get new videos and the next feedback rounds first.</span></p>
 </div>
@@ -132,9 +136,10 @@ async function go(d){if(d<0){if(!cur)return location.reload();cur--;return upd()
   document.getElementById("f").classList.add("hide");thanks.classList.remove("hide");scrollTo(0,0);}
  catch(e){nx.disabled=false;nx.textContent="Submit feedback";er.textContent="Could not send. Please check your connection and try again.";}}
 let DATA;function tab(i){p1.classList.toggle("hide",i!=1);p2.classList.toggle("hide",i!=2);tb1.classList.toggle("on",i==1);tb2.classList.toggle("on",i==2);if(i==2&&!DATA)load();}
-async function load(){res.innerHTML='<div class="card note">Loading results…</div>';try{DATA=await fetch(API).then(r=>r.json());show();}catch(e){res.innerHTML='<div class="card note">Results are not available right now.</div>';}}
+async function load(){if(PUB){show();return}res.innerHTML='<div class="card note">Loading results…</div>';try{DATA=await fetch(API).then(r=>r.json());show();}catch(e){res.innerHTML='<div class="card note">Results are not available right now.</div>';}}
 function bars(o,tot){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);return e.map(([k,v])=>`<div class="bar"><span>${k.replace(/</g,"&lt;")}</span><div class="tr"><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");}
-function show(){const g=DATA.groups[rs.value];document.getElementById("upd").textContent="Updated "+new Date(DATA.updated).toLocaleString();
+function show(){if(DATA.publicResults===false){res.innerHTML='<div class="card note">Results are not public at the moment.</div>';return}const g=DATA.groups[rs.value];document.getElementById("upd").textContent="Updated "+new Date(DATA.updated).toLocaleString();
+ if(g&&g.few){res.innerHTML=`<div class="card note">${g.n} response${g.n>1?"s":""} so far. To protect anonymity, results appear once there are at least ${DATA.minN}.</div>`;return}
  if(!g){res.innerHTML='<div class="card note">No responses yet for this selection. Be the first to give feedback!</div>';return;}
  const mean=c=>g.m[c]?g.m[c][0]/g.m[c][1]:null;const dims=Object.keys(DIM).filter(d=>ITEMS[d].some((_,i)=>mean(d+(i+1))!=null));
  const dm=d=>{const v=ITEMS[d].map((_,i)=>mean(d+(i+1))).filter(x=>x!=null);return v.reduce((a,b)=>a+b,0)/v.length;};
@@ -145,5 +150,14 @@ function show(){const g=DATA.groups[rs.value];document.getElementById("upd").tex
  <details style="margin-top:10px"><summary>Every item</summary>${dims.map(d=>ITEMS[d].map((t,i)=>mean(d+(i+1))==null?"":`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${(mean(d+(i+1))-1)/4*100}%"></i></div><b>${mean(d+(i+1)).toFixed(2)}</b></div>`).join("")).join("")}</details><p class="note">Scale: 1 strongly disagree … 5 strongly agree; N/A answers excluded.</p></div>
  <div class="card"><h2>Recommendation (NPS)</h2>${nt?`<div class="npsbar"><i style="width:${p/nt*100}%;background:var(--ok)">${p?"Promoters "+Math.round(p/nt*100)+"%":""}</i><i style="width:${pa/nt*100}%;background:#b9a35a">${pa?"Passives":""}</i><i style="width:${de/nt*100}%;background:var(--bad)">${de?"Detractors":""}</i></div>`:"–"}<p class="note">NPS = % promoters (9–10) − % detractors (0–6), from −100 to +100.</p></div>
  <div class="card row"><div><h2>Hours per week</h2>${bars(g.hours,g.n)}</div><div><h2>Respondents</h2>${bars(g.role,g.n)}<h2 style="margin-top:14px">Countries</h2>${bars(g.country,g.n)}</div></div>`;}
+
+let PUB;(async()=>{try{PUB=await fetch(API).then(r=>r.json());DATA=PUB;}catch(e){return}
+ if(PUB.notice){notice.textContent=PUB.notice;notice.classList.remove("hide")}
+ document.querySelectorAll(".choose button[data-g]").forEach(b=>{const g=b.dataset.g,G=(PUB.groups||{})[g],em=document.createElement("em");let did;try{did=localStorage.getItem("mat3121fb_"+(g=="course"?"course0":g.replace("unit","unit")))}catch(e){}
+  if(PUB.open&&PUB.open[g]===false){b.disabled=true;em.textContent="Closed";}
+  else if(did){b.classList.add("did");em.textContent="✓ You rated this · thank you";}
+  else if(G&&G.n&&!G.few){const o=G.m[g=="course"?"CL4":"OV1"];em.textContent=o?"★ "+(o[0]/o[1]).toFixed(1)+" · "+G.n+" ratings":G.n+" ratings";}
+  else em.textContent=G&&G.n?G.n+" rating"+(G.n>1?"s":"")+" so far":"Be the first to rate";
+  b.appendChild(em);});})();
 if(location.hash.match(/^#unit[1-5]$/))start("unit",+location.hash[5]);else if(location.hash=="#course")start("course",0);else if(location.hash=="#results")tab(2);
 </script></body></html>

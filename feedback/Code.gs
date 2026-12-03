@@ -1,7 +1,10 @@
 // MAT3121 course feedback backend (Google Apps Script web app).
 // Deploy: Execute as "Me", access "Anyone". Responses go to the Google Sheet
-// "MAT3121 Course Feedback" in the owner's Drive; doGet serves anonymous aggregates only.
+// "MAT3121 Course Feedback" in the owner's Drive. Public GET returns anonymous
+// aggregates only; admin calls need the admin key (only its SHA-256 hash is stored here).
+const KEY_HASH = '27bb6ba169eaf593199baecb2f95f808d10eed04b022a4852b2ddd0b756f8ccf';
 const NUM = /^(LV|OC|VQ|MT|OV|CO|CL)\d$|^(nps|diff)$/;
+const GROUPS = ['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'course'];
 
 function book_() {
   const p = PropertiesService.getScriptProperties();
@@ -9,14 +12,46 @@ function book_() {
   if (!id) { id = SpreadsheetApp.create('MAT3121 Course Feedback').getId(); p.setProperty('ID', id); }
   return SpreadsheetApp.openById(id);
 }
-
-function setup() { return book_().getUrl(); }   // run once from the editor to create the sheet
+function setup() { return book_().getUrl(); }
+function settings_() {
+  const s = JSON.parse(PropertiesService.getScriptProperties().getProperty('SET') || '{}');
+  s.open = s.open || {}; GROUPS.forEach(g => { if (s.open[g] === undefined) s.open[g] = true; });
+  if (s.publicResults === undefined) s.publicResults = true;
+  if (s.minN === undefined) s.minN = 3;          // hide detailed public results until n >= minN (privacy)
+  s.notice = s.notice || '';
+  return s;
+}
+function isAdmin_(k) {
+  if (!k) return false;
+  const h = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(k), Utilities.Charset.UTF_8)
+    .map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
+  return h === KEY_HASH;
+}
+function rows_() {
+  const v = book_().getSheets()[0].getDataRange().getValues();
+  const head = v.shift() || [];
+  return { head, rows: v.map((r, i) => { const o = { _row: i + 2 }; head.forEach((h, j) => o[h] = r[j]); return o; }).filter(o => o.form) };
+}
+const has_ = x => x !== '' && x !== undefined && x !== null;
+const key_ = o => o.form === 'course' ? 'course' : 'unit' + o.unit;
 
 function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.action) {                                   // admin actions
+      if (!isAdmin_(d.key)) return out_({ ok: false, error: 'not authorised' });
+      if (d.action === 'settings') { PropertiesService.getScriptProperties().setProperty('SET', JSON.stringify(d.settings)); return out_({ ok: true, settings: settings_() }); }
+      if (d.action === 'hide' || d.action === 'restore') {
+        const sh = book_().getSheets()[0], head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+        let c = head.indexOf('hidden') + 1; if (!c) { c = head.length + 1; sh.getRange(1, c).setValue('hidden'); }
+        (d.rows || []).forEach(r => sh.getRange(+r, c).setValue(d.action === 'hide' ? 'yes' : ''));
+        return out_({ ok: true });
+      }
+      return out_({ ok: false, error: 'unknown action' });
+    }
     if (!d.consent || !d.form) throw new Error('bad request');
+    if (!settings_().open[key_(d)]) return out_({ ok: false, error: 'closed' });
     d.time = new Date().toISOString();
     const sh = book_().getSheets()[0];
     let head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
@@ -27,20 +62,24 @@ function doPost(e) {
   finally { lock.releaseLock(); }
 }
 
-function doGet() {
-  const sh = book_().getSheets()[0], v = sh.getDataRange().getValues();
-  const head = v.shift() || [], A = {};
-  const has = x => x !== '' && x !== undefined && x !== null;
-  v.forEach(r => {
-    const o = {}; head.forEach((h, i) => o[h] = r[i]);
-    if (o.form !== 'unit' && o.form !== 'course') return;
-    const key = o.form === 'course' ? 'course' : 'unit' + o.unit, g = A[key] = A[key] || { n: 0, m: {}, diff: {}, hours: {}, role: {}, country: {}, nps: [0, 0, 0] };
+function doGet(e) {
+  const S = settings_(), p = (e && e.parameter) || {};
+  if (p.admin) {
+    if (!isAdmin_(p.admin)) return out_({ ok: false, error: 'not authorised' });
+    const R = rows_();
+    return out_({ ok: true, settings: S, sheet: book_().getUrl(), head: R.head, rows: R.rows, updated: new Date().toISOString() });
+  }
+  const A = {};
+  if (S.publicResults) rows_().rows.forEach(o => {
+    if ((o.form !== 'unit' && o.form !== 'course') || o.hidden === 'yes') return;
+    const g = A[key_(o)] = A[key_(o)] || { n: 0, m: {}, diff: {}, hours: {}, role: {}, country: {}, nps: [0, 0, 0] };
     g.n++;
-    head.forEach(h => { if (NUM.test(h) && has(o[h]) && !isNaN(o[h])) { const s = g.m[h] = g.m[h] || [0, 0]; s[0] += +o[h]; s[1]++; } });
-    if (has(o.nps)) g.nps[+o.nps >= 9 ? 0 : +o.nps >= 7 ? 1 : 2]++;
-    ['diff', 'hours', 'role', 'country'].forEach(f => { if (has(o[f])) { const x = String(o[f]).trim().slice(0, 40); g[f][x] = (g[f][x] || 0) + 1; } });
+    Object.keys(o).forEach(h => { if (NUM.test(h) && has_(o[h]) && !isNaN(o[h])) { const s = g.m[h] = g.m[h] || [0, 0]; s[0] += +o[h]; s[1]++; } });
+    if (has_(o.nps)) g.nps[+o.nps >= 9 ? 0 : +o.nps >= 7 ? 1 : 2]++;
+    ['diff', 'hours', 'role', 'country'].forEach(f => { if (has_(o[f])) { const x = String(o[f]).trim().slice(0, 40); g[f][x] = (g[f][x] || 0) + 1; } });
   });
-  return out_({ updated: new Date().toISOString(), groups: A });
+  Object.keys(A).forEach(k => { if (A[k].n < S.minN) A[k] = { n: A[k].n, few: true }; });
+  return out_({ updated: new Date().toISOString(), open: S.open, publicResults: S.publicResults, minN: S.minN, notice: S.notice, groups: A });
 }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
