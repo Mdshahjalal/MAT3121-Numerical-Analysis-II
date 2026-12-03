@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{../../notes/common/mat3121}
+\usepackage{longtable}
+\renewcommand{\unitshort}{Course Guide and Syllabus}
+\begin{document}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0pt,left=10pt,right=10pt,top=10pt,bottom=10pt]
+{\color{white}\sffamily
+{\small Department of Mathematics, JSTU \hfill Online Course}\\[2pt]
+{\small MAT 3121 $\cdot$ 3.0 Credits $\cdot$ 3 Contact Hours/Week\hfill Version 1.0, December 2026}\\[8pt]
+{\huge\bfseries Numerical Analysis II}\\[4pt]
+{\Large Course Guide and Syllabus}\par}
+\end{tcolorbox}
+
+\tableofcontents
+
+\section{Welcome}
+Assalamu alaikum, and welcome to MAT 3121. This course teaches you how computers solve the problems that cannot be solved by hand: very large linear systems, eigenvalue problems, nonlinear systems, and ordinary and partial differential equations. Every method is presented in four layers: the idea, the derivation, a fully worked example with verified numbers, and a real application. The course is delivered as short video lectures with matching written notes, handouts, laboratory work and assessments.
+
+\section{Course information}
+\begin{center}\small
+\begin{tabular}{@{}lp{10.3cm}@{}}\toprule
+Course code and title & MAT 3121 Numerical Analysis II\\
+Credit hours & 3.0 (3 contact hours per week; about 6 hours of self-study per week)\\
+Level & Third year, first semester, B.Sc.\ (Honours) in Mathematics\\
+Prerequisites & Numerical Analysis I; Linear Algebra; Ordinary Differential Equations; Calculus of several variables\\
+Delivery & 31 video lectures (5.5 hours), 1 welcome video, 5 unit review videos, notes, handouts, labs\\
+Platform & YouTube playlist (videos) + PDF course pack\\
+Software & Python 3 (NumPy, SciPy, Matplotlib) or MATLAB/GNU Octave\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Course description}
+Iterative techniques for linear systems (Jacobi, Gauss--Seidel, SOR) and their convergence theory; vector and matrix norms; eigenvalue approximation (Gerschgorin, power and inverse power methods, Householder reduction, QR algorithm). Nonlinear systems: fixed-point iteration, Newton's method, Broyden's quasi-Newton method, steepest descent. Initial-value problems: Euler, Taylor and Runge--Kutta methods, extrapolation, systems and higher-order equations, multistep and predictor--corrector methods, error, stability and stiffness. Boundary-value problems: linear and nonlinear shooting, finite-difference methods, the Rayleigh--Ritz method. Partial differential equations: classification, finite-difference methods for elliptic (Laplace, Poisson), parabolic (heat) and hyperbolic (wave) equations, consistency, stability and the CFL condition.
+
+\section{Course learning outcomes (CLOs)}
+On successful completion of the course a student will be able to:
+\begin{center}\small
+\begin{tabular}{@{}p{1.1cm}p{10.3cm}p{2.6cm}@{}}\toprule
+CLO & Statement & Bloom level\\\midrule
+CLO1 & Analyse the convergence of stationary iterative methods using norms and the spectral radius, and apply Jacobi, Gauss--Seidel and SOR to linear systems. & Apply, Analyse\\
+CLO2 & Locate and compute eigenvalues using Gerschgorin's theorem, the power and inverse power methods, Householder reduction and the QR algorithm. & Apply\\
+CLO3 & Solve systems of nonlinear equations by fixed-point, Newton, Broyden and steepest-descent methods, and compare their convergence. & Apply, Evaluate\\
+CLO4 & Solve initial-value problems by one-step and multistep methods and analyse their error, stability and stiffness. & Apply, Analyse\\
+CLO5 & Solve two-point boundary-value problems by shooting, finite-difference and Rayleigh--Ritz methods. & Apply\\
+CLO6 & Solve elliptic, parabolic and hyperbolic PDEs by finite differences and determine the stability of a scheme. & Apply, Analyse\\
+CLO7 & Implement the algorithms in Python or MATLAB, verify them on test problems and interpret the results. & Create, Evaluate\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{Mapping of CLOs to programme learning outcomes (PLOs)}
+\small The PLO labels below are generic; replace them with the department's official PLO list if it differs. \normalsize
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+& PLO1 Mathematical & PLO2 Problem & PLO3 Computational & PLO4 Modern & PLO5 Independent\\
+& knowledge & analysis & solution design & tool usage & learning\\\midrule
+CLO1 & \checkmark & \checkmark & & & \\
+CLO2 & \checkmark & & \checkmark & & \\
+CLO3 & \checkmark & \checkmark & \checkmark & & \\
+CLO4 & \checkmark & \checkmark & & & \\
+CLO5 & \checkmark & & \checkmark & & \\
+CLO6 & \checkmark & \checkmark & \checkmark & & \\
+CLO7 & & & \checkmark & \checkmark & \checkmark\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Course content and videos}
+\begin{center}\small
+\begin{longtable}{@{}lp{10.5cm}r@{}}\toprule
+Code & Lecture & Min\\\midrule
+\endhead
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Course welcome video}}\\
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Unit 1: Iterative Techniques in Matrix Algebra} (7 lectures, 75 min) + Unit 1 review video}\\
+U1.L1 & Why Iterate? Norms and Spectral Radius & 11.3\\
+U1.L2 & The Jacobi Method & 10.7\\
+U1.L3 & Gauss–Seidel and Convergence Theory & 10.6\\
+U1.L4 & Successive Over-Relaxation (SOR) & 10.8\\
+U1.L5 & Eigenvalues: Gerschgorin and the Power Method & 10.9\\
+U1.L6 & Householder's Method & 10.6\\
+U1.L7 & The QR Method & 10.5\\
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Unit 2: Nonlinear Systems of Equations} (5 lectures, 53 min) + Unit 2 review video}\\
+U2.L1 & Introduction and Mathematical Preliminaries & 10.8\\
+U2.L2 & Fixed-Point Iteration for Systems & 10.6\\
+U2.L3 & Newton's Method for Systems & 10.7\\
+U2.L4 & Broyden's Quasi-Newton Method & 10.8\\
+U2.L5 & Steepest Descent and Choosing the Right Method & 10.3\\
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Unit 3: Initial-Value Problems for ODEs} (7 lectures, 74 min) + Unit 3 review video}\\
+U3.L1 & Foundations of IVPs and Eulers Method & 11.2\\
+U3.L2 & Modified Euler, Midpoint and Taylor Methods & 10.5\\
+U3.L3 & Runge-Kutta Methods & 10.4\\
+U3.L4 & Extrapolation Methods & 10.4\\
+U3.L5 & Systems and Higher-Order Equations & 10.4\\
+U3.L6 & Multistep and Predictor-Corrector Methods & 10.3\\
+U3.L7 & Error, Stability, Stiffness and Method Choice & 10.6\\
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Unit 4: Boundary-Value Problems for ODEs} (6 lectures, 63 min) + Unit 4 review video}\\
+U4.L1 & BVP Foundations and Linear Shooting & 10.4\\
+U4.L2 & Nonlinear Shooting & 10.5\\
+U4.L3 & Finite Differences for Linear BVPs & 10.6\\
+U4.L4 & Finite Differences for Nonlinear BVPs & 10.3\\
+U4.L5 & The Rayleigh-Ritz Method & 10.4\\
+U4.L6 & Cubic Splines and Choosing a Method & 10.4\\
+\rowcolor{navy!10}\multicolumn{3}{l}{\textbf{Unit 5: Numerical Solution of PDEs} (6 lectures, 62 min) + Unit 5 review video}\\
+U5.L1 & PDE Foundations and the Five-Point Formula & 10.5\\
+U5.L2 & Laplace and Poisson Problems: Systems, Liebmann and SOR & 10.3\\
+U5.L3 & The Heat Equation: Explicit Methods and Stability & 10.4\\
+U5.L4 & Implicit Methods: Backward Difference and Crank-Nicolson & 10.5\\
+U5.L5 & The Wave Equation & 10.4\\
+U5.L6 & Stability, Pitfalls and Choosing a Method & 10.3\\
+\bottomrule
+\end{longtable}\end{center}
+
+\section{Course materials}
+\begin{center}\small
+\begin{tabular}{@{}p{4.2cm}p{10.2cm}@{}}\toprule
+Material & What it is and how to use it\\\midrule
+Video lectures & 10--12 minute chalkboard lectures. Watch actively: pause at every ``pause and think'' question.\\
+Unit notes (5 PDFs) & One section per video, board by board, followed by an exam-style problem set with complete solutions and a formula sheet.\\
+Lecture handouts (31 PDFs) & One- or two-page summaries: outcomes, key results, quick check and homework with answers. Print them and keep them in a file.\\
+Unit review videos (5) & Revision of each unit with an exam-style problem solved in full.\\
+Labs (5) & Python/MATLAB laboratory sheets with tested code.\\
+Assessments & Quizzes, assignments, midterm and final exam with marking schemes (released after the deadline).\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Weekly schedule (14 weeks)}
+\begin{center}\small
+\begin{tabular}{@{}cp{7.8cm}p{5.6cm}@{}}\toprule
+Week & Videos and reading & Assessment\\\midrule
+1 & Welcome video; U1.L1--L3; Unit 1 notes \S1--3 & --\\
+2 & U1.L4--L7; notes \S4--7 & Lab 1\\
+3 & Unit 1 review video; U2.L1--L2 & Quiz 1; Assignment 1 due\\
+4 & U2.L3--L5 & Lab 2\\
+5 & Unit 2 review video; revision of Units 1--2 & Quiz 2; Assignment 2 due\\
+6 & U3.L1--L2 & \textbf{Midterm examination (Units 1--2)}\\
+7 & U3.L3--L5 & --\\
+8 & U3.L6--L7; Unit 3 review video & Lab 3; Quiz 3\\
+9 & U4.L1--L3 & Assignment 3 due\\
+10 & U4.L4--L6 & Lab 4\\
+11 & Unit 4 review video; U5.L1--L2 & Quiz 4; Assignment 4 due\\
+12 & U5.L3--L4 & Lab 5\\
+13 & U5.L5--L6; Unit 5 review video & Quiz 5\\
+14 & Course revision with all formula sheets and practice problem sets & Assignment 5 due\\
+\midrule
+-- & \multicolumn{2}{l}{\textbf{Final examination (all units), 3 hours, 70 marks scaled to 60}}\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Assessment}
+\begin{center}\small
+\begin{tabular}{@{}lrp{8.2cm}@{}}\toprule
+Component & Weight & Details\\\midrule
+Quizzes & 10\% & Five unit quizzes of 20 marks (10 multiple-choice + 2 short problems); best four count. CLO1--6.\\
+Assignments & 10\% & Five unit assignments (hand calculation + one short coding task). CLO1--7.\\
+Laboratory work & 5\% & Five lab reports (code, output, discussion). CLO7.\\
+Midterm examination & 15\% & 90 minutes, 30 marks, Units 1--2. CLO1--3.\\
+Final examination & 60\% & 3 hours, answer any five of six questions (14 marks each, 70 marks, scaled to 60). CLO1--6.\\
+\bottomrule\end{tabular}\end{center}
+The weights follow common practice and may be adjusted to JSTU's examination regulations.
+
+\subsection*{Grading scale (UGC uniform grading system)}
+\begin{center}\small
+\begin{tabular}{@{}lllllllllll@{}}\toprule
+Marks & 80+ & 75--79 & 70--74 & 65--69 & 60--64 & 55--59 & 50--54 & 45--49 & 40--44 & $<$40\\
+Grade & A+ & A & A$-$ & B+ & B & B$-$ & C+ & C & D & F\\
+GP & 4.00 & 3.75 & 3.50 & 3.25 & 3.00 & 2.75 & 2.50 & 2.25 & 2.00 & 0.00\\
+\bottomrule\end{tabular}\end{center}
+
+\section{How to succeed in this course}
+\begin{enumerate}[leftmargin=*]
+\item Follow the weekly schedule; do not let videos pile up. Two videos a day is a comfortable pace.
+\item Watch each video once without notes, then a second time with the handout, copying every board into your notebook.
+\item Redo every worked example by hand with a calculator, then check against the notes. Exam questions follow the same pattern.
+\item Attempt the homework at the end of each video before looking at the answer.
+\item Run the lab code, change the inputs, and observe how errors and iteration counts change.
+\item Use the unit review video and the practice problem set as a mock test before each quiz.
+\end{enumerate}
+
+\section{Reference texts}
+\begin{enumerate}[leftmargin=*]
+\item R.~L.~Burden, J.~D.~Faires and A.~M.~Burden, \emph{Numerical Analysis}, 10th ed., Cengage (main text).
+\item S.~S.~Sastry, \emph{Introductory Methods of Numerical Analysis}, 5th ed., PHI Learning.
+\item S.~C.~Chapra and R.~P.~Canale, \emph{Numerical Methods for Engineers}, 7th ed., McGraw-Hill.
+\item P.~Henrici, \emph{Elements of Numerical Analysis}, Wiley.
+\item G.~D.~Smith, \emph{Numerical Solution of Partial Differential Equations: Finite Difference Methods}, 3rd ed., Oxford University Press.
+\end{enumerate}
+
+\section{Policies}
+\textbf{Academic integrity.} Assignments and lab reports must be your own work. You may discuss ideas with classmates, but every calculation and every line of code you submit must be written by you. Copied work receives zero for all parties. \textbf{Late work.} Late submissions lose 10\% per day, up to three days. \textbf{Calculators.} A non-programmable scientific calculator is allowed in all examinations. \textbf{Communication.} Questions on the videos are answered in the weekly online consultation hour and in the comments of each video.
+\end{document}

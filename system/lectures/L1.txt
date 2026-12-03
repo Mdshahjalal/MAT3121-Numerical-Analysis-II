@@ -1,0 +1,105 @@
+@ 1 | PDE Foundations and the Five-Point Formula
+=
+> Assalamu alaikum, my dear students. Welcome, everyone, to Unit Five, our final unit: the numerical solution of partial differential equations. This is Lecture One. Today we learn to recognise the three great families of PDEs, and we build our first numerical tool for them, the five point formula.
+H MAT 3121 · Numerical Analysis II
+H.y Unit 5 · Lecture 1
+H.c PDE Foundations and the Five-Point Formula
+> By the end of this class you will be able to classify a second order PDE, derive the five point formula with its error, and solve a steady temperature problem in two ways.
+h Learning outcomes
+t 1. Classify a second-order linear PDE
+t 2. Derive the five-point formula and its $O(h^2)$ error
+t 3. Solve a Laplace problem directly and by Liebmann's method
+= Why PDEs?
+> Real quantities depend on more than one variable. The temperature in a metal plate depends on x and y. The displacement of a guitar string depends on position and on time. Their laws are partial differential equations.
+t • Temperature in a plate: $u(x,y)$     • Vibrating string: $u(x,t)$     • Cooling rod: $u(x,t)$
+> Exact solutions, by separation of variables and Fourier series, exist only for simple shapes and simple coefficients. A laptop heat spreader, a dam, or an irregular room needs numerical methods.
+t.p Exact formulas (Fourier series) only for simple shapes and coefficients
+> The idea of this unit is simple. Cover the region with a grid, replace every derivative by a difference quotient, and solve the resulting algebraic equations.
+b.y $\text{grid}+\text{difference quotients}\ \Rightarrow\ \text{algebraic equations for } w_{i,j}\approx u(x_i,y_j)$
+= Classification
+> Every linear second order PDE in two variables has this form. Only the three second derivative coefficients, A, B and C, decide its type.
+m $A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G$
+> Compute B squared minus four A C. Negative: elliptic. Zero: parabolic. Positive: hyperbolic. The names come from conic sections, which you met in school. The same discriminant decides whether a quadratic curve is an ellipse, a parabola, or a hyperbola.
+b.y $B^2-4AC<0:\ \text{elliptic},\qquad B^2-4AC=0:\ \text{parabolic},\qquad B^2-4AC>0:\ \text{hyperbolic}$
+> Each type has a model equation. Poisson's equation for steady states, the heat equation for diffusion, and the wave equation for vibrations. Elliptic problems are boundary value problems. Parabolic and hyperbolic problems march forward in time.
+m \begin{tabular}{lll}Type & Model equation & Physics\\[2pt]\hline Elliptic & $u_{xx}+u_{yy}=f$ & steady heat, electrostatics\\ Parabolic & $u_t=\alpha^2u_{xx}$ & diffusion, heat flow\\ Hyperbolic & $u_{tt}=\alpha^2u_{xx}$ & waves, vibrations\end{tabular}
+= Classification: examples
+> Example a. A is one, B is four, and C is four. Sixteen minus sixteen is zero: parabolic.
+m $\text{(a) } u_{xx}+4u_{xy}+4u_{yy}=0:\quad 16-16=0\ \Rightarrow\ \text{parabolic}$
+> Example b, a Tricomi type equation. The discriminant is minus four x, so the type changes across the y axis. This happens in the flow of air around an aircraft breaking the sound barrier.
+m $\text{(b) } x\,u_{xx}+u_{yy}=0:\quad -4x\ \Rightarrow\ \text{elliptic }(x>0),\ \text{parabolic }(x=0),\ \text{hyperbolic }(x<0)$
+> Example c. A is one, C is minus one. Zero minus four times minus one is four, positive. Hyperbolic. The first order term u x does not matter.
+m $\text{(c) } u_{xx}-u_{yy}+u_x=0:\quad 0-4(1)(-1)=4>0\ \Rightarrow\ \text{hyperbolic}$
+= The grid and difference quotients
+> We use mesh size h in x, and k in y or in time. The approximation at node i, j is w i j. From Taylor's theorem, we have the forward and backward differences for a first derivative. Both are first order.
+m $x_i=a+ih,\qquad t_j=jk,\qquad w_{i,j}\approx u(x_i,t_j)$
+m $u_t=\dfrac{u(x,t+k)-u(x,t)}{k}+O(k),\qquad u_t=\dfrac{u(x,t)-u(x,t-k)}{k}+O(k)$
+> And the centred second difference, which is second order. You used this in Unit Four. It is the building block of today's formula.
+b.y $u_{xx}=\dfrac{u(x+h,t)-2u(x,t)+u(x-h,t)}{h^2}-\dfrac{h^2}{12}u_{xxxx}(\xi,t)$
+= The five-point formula
+> Take Poisson's equation on a rectangle, with u given on the boundary. Replace both second derivatives by centred differences.
+m $u_{xx}+u_{yy}=f(x,y)\ \text{on } R,\qquad u=g\ \text{on }\partial R$
+m $\dfrac{w_{i+1,j}-2w_{i,j}+w_{i-1,j}}{h^2}+\dfrac{w_{i,j+1}-2w_{i,j}+w_{i,j-1}}{k^2}=f_{i,j}$
+> For a square mesh, multiply by minus h squared. This is the five point formula, also called the five point star. Each equation links a point to its four neighbours: north, south, east and west.
+b.y $h=k:\quad 4w_{i,j}-w_{i+1,j}-w_{i-1,j}-w_{i,j+1}-w_{i,j-1}=-h^2f_{i,j}$
+p star
+= Where does the error come from?
+> Let us see where the error comes from. Expand u at the four neighbours by Taylor's theorem. In the x direction, adding the expansions at x plus h and x minus h cancels all odd powers, leaving two u, plus h squared u x x, plus h to the fourth over twelve u x x x x. The y direction is the same.
+m $u_{i+1,j}+u_{i-1,j}=2u_{i,j}+h^2u_{xx}+\dfrac{h^4}{12}u_{xxxx}+\cdots,\qquad u_{i,j+1}+u_{i,j-1}=2u_{i,j}+h^2u_{yy}+\dfrac{h^4}{12}u_{yyyy}+\cdots$
+> Add the two lines, subtract four u, and divide by h squared. We get exactly the Laplacian, plus h squared over twelve times the fourth derivatives. That is the truncation error of the five point formula.
+b.y $\dfrac{u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{i,j}}{h^2}=u_{xx}+u_{yy}+\dfrac{h^2}{12}\big(u_{xxxx}+u_{yyyy}\big)+O(h^4)$
+= Mean value and maximum principle
+> For Laplace's equation, f is zero, and each value is simply the average of its four neighbours. Physically, in a steady state, every point is exactly as warm as the average of its surroundings.
+b.y $\text{Laplace }(f=0):\quad w_{i,j}=\tfrac14\big(w_{i+1,j}+w_{i-1,j}+w_{i,j+1}+w_{i,j-1}\big)$
+> So no interior point can be hotter than all of its neighbours. The extreme values lie on the boundary. This is the discrete maximum principle, and it guarantees a unique discrete solution.
+t.g Maximum principle: max and min of $w$ occur on the boundary $\Rightarrow$ unique solution
+> The truncation error is h squared over twelve, times the fourth derivatives. So the scheme is exact whenever u is a polynomial of degree at most three in each variable.
+m $\text{LTE}=\dfrac{h^2}{12}\big(u_{xxxx}+u_{yyyy}\big)=O(h^2)$
+= Worked Problem: a heated plate
+> A square metal plate has its top edge held at one hundred degrees, and the other three edges at zero. Find the steady temperatures at the interior points, with h equal to one third. There are four interior points. Label u one and u two in the top row, and u three and u four in the bottom row.
+t.c Square plate $0\leq x,y\leq1$; top edge $100^\circ$, other edges $0^\circ$; $h=\frac{1}{3}$
+p plate
+> Each top row point has the hot edge as its northern neighbour. So four u one equals one hundred, plus zero from the left wall, plus u two, plus u three. The bottom row points touch two cold walls each.
+m $4u_1=100+0+u_2+u_3,\qquad 4u_2=100+u_1+0+u_4$
+m $4u_3=u_1+0+u_4+0,\qquad 4u_4=u_2+u_3+0+0$
+= Direct solution by symmetry
+> The problem is symmetric about the vertical centre line. So u one equals u two, call it a, and u three equals u four, call it b. The four equations collapse to two. The second gives a equals three b.
+m $\text{symmetry about } x=\tfrac12:\quad u_1=u_2=a,\qquad u_3=u_4=b$
+m $4a=100+a+b,\qquad 4b=a+b\ \Rightarrow\ a=3b$
+> Substitute into the first: twelve b equals one hundred plus four b, so b is twelve point five. And a is thirty seven point five. The top row is warm, and the bottom row is cool, as physical intuition says.
+m $12b=100+3b+b\ \Rightarrow\ 8b=100\ \Rightarrow\ b=12.5$
+b.y $u_1=u_2=37.5^\circ,\qquad u_3=u_4=12.5^\circ$
+> A beautiful check. Rotate the plate four times, so that each edge is hot once. The four solutions add up to one hundred degrees everywhere, and this forces a plus b to equal fifty.
+t.g Check: $a+b=50$  (four rotated copies of the problem add to a plate at $100^\circ$)
+= Checking the answer
+> Always check your answer with the mean value property. At u one, the four neighbours are one hundred, thirty seven point five, twelve point five, and zero. Their average is one hundred fifty over four, which is thirty seven point five. Exactly u one. At u three, the neighbours are thirty seven point five, twelve point five, zero and zero, with average twelve point five. Correct again.
+m $u_1:\ \tfrac14(100+37.5+12.5+0)=37.5\ \checkmark\qquad u_3:\ \tfrac14(37.5+12.5+0+0)=12.5\ \checkmark$
+= Liebmann's method
+> For large grids we cannot use symmetry or elimination. Liebmann's method is simply Gauss Seidel from Unit One. Sweep through the grid, replacing each value by the average of its neighbours, always using the newest values.
+b.y $w_{i,j}\leftarrow\tfrac14\big(w_{i+1,j}+w_{i-1,j}+w_{i,j+1}+w_{i,j-1}\big)\quad\text{(newest values)}$
+> Sweep one, starting from zero, bottom row first. The bottom row stays zero. Then u one is one hundred over four, twenty five, and u two already uses the new u one: thirty one point two five.
+m $u_3=0,\quad u_4=0,\quad u_1=\tfrac14(100)=25,\quad u_2=\tfrac14(100+25)=31.25$
+> Sweep two. u three is a quarter of twenty five, six point two five. u four uses the new u three: nine point three seven five. Then u one is thirty four point three seven five, and u two is thirty five point nine three seven five.
+m $u_3=\tfrac14(25)=6.25,\qquad u_4=\tfrac14(31.25+6.25)=9.375$
+m $u_1=\tfrac14(100+31.25+6.25)=34.375,\qquad u_2=\tfrac14(100+34.375+9.375)=35.9375$
+= Liebmann: convergence
+> Continuing, the values approach thirty seven point five and twelve point five. After the first few sweeps, each change is one quarter of the previous one. That factor, one quarter, is the spectral radius of the Gauss Seidel matrix, exactly as in Unit One.
+m \begin{tabular}{cccccc}$k$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ & change\\[2pt]\hline 1 & 25.000000 & 31.250000 & 0.000000 & 0.000000 & 31.25\\ 2 & 34.375000 & 35.937500 & 6.250000 & 9.375000 & 9.38\\ 3 & 36.718750 & 37.109375 & 10.937500 & 11.718750 & 4.69\\ 4 & 37.304688 & 37.402344 & 12.109375 & 12.304688 & 1.17\\ 12 & 37.499997 & 37.499999 & 12.499994 & 12.499997 & $1.8\times10^{-5}$\end{tabular}
+t.g Changes shrink by $\frac{1}{4}=\rho(T_g)$ per sweep
+= How accurate is it?
+> The exact solution is a Fourier series, from separation of variables. Summing it, the top row is thirty eight point zero seven degrees, and the bottom row eleven point nine three. Our four unknown answer is within six tenths of a degree, with a very coarse grid. And the exact values also add to fifty.
+m $u(x,y)=\displaystyle\sum_{n\ \text{odd}}\frac{400}{n\pi}\,\frac{\sin n\pi x\,\sinh n\pi y}{\sinh n\pi}$
+m \begin{tabular}{cccc}Node & $w$ & exact $u$ & error\\[2pt]\hline top row & 37.5 & 38.07 & 0.57\\ bottom row & 12.5 & 11.93 & 0.57\end{tabular}
+> A small warning. The temperature jumps at the top corners, from one hundred to zero. So this solution is not smooth there, and refining h improves the answer more slowly than h squared.
+t.p Error is $O(h^2)$ only for smooth $u$; the jumps at the top corners slow convergence
+= Check, summary and homework
+> A question for you. Pause and think. Classify three u x x, plus two u x y, plus u y y, equals zero. ... B squared is four, and four A C is twelve. Minus eight: elliptic. Very good.
+t.c Q: classify $3u_{xx}+2u_{xy}+u_{yy}=0$
+t.g A: $B^2-4AC=4-12=-8<0$ $\Rightarrow$ elliptic
+> To summarise. B squared minus four A C gives the type. The five point star turns Laplace and Poisson equations into linear systems, with second order accuracy. And Liebmann's method solves them by repeated averaging.
+t • Type from $B^2-4AC$
+t • Five-point star: $4w_{i,j}-(\mathrm{4\ neighbours})=-h^2f_{i,j}$,  $O(h^2)$
+t • Liebmann = Gauss–Seidel on the grid
+> For homework, solve Practice Problem Two: the Poisson equation, Laplacian of u equals minus ten times x squared plus y squared plus ten, on a three by three square, with zero boundary values and h equal to one. You should find sixty seven point five and eighty two point five. Next time we build larger systems, and speed up Liebmann's method with over relaxation. My dear students, I wish you good health and every success. Thank you, and Allah Hafez.
+t.c Homework: $\nabla^2u=-10(x^2+y^2+10)$ on $[0,3]^2$, $u=0$ on boundary, $h=1$; check $u(1,1)=67.5$, $u(2,2)=82.5$
+t.y Next: Lecture 2 · Laplace and Poisson Problems: Systems, Liebmann and SOR

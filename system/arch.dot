@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.35; ranksep=0.6;
+node[shape=box style="rounded,filled" fontname="Carlito" fontsize=13 color="#1e3a2c" fillcolor="#eef3ec" penwidth=1.4];
+edge[color="#2c5440" penwidth=1.3 fontname="Carlito" fontsize=11 fontcolor="#59636e"];
+subgraph cluster_a{label="1 · Authoring (cloud workspace)" fontname="Carlito" fontsize=14 style="rounded,filled" fillcolor="#fbf6e6" color="#e9c46a";
+ S[label="Lecture scripts\nL*.txt (board DSL)"]; T[label="LaTeX sources\nunit*.tex"]; P[label="Python labs\nlab1–5.py, MATLAB"]; Q[label="Quiz & assignment\nbanks (assess/)"];}
+subgraph cluster_b{label="2 · Build pipeline" fontname="Carlito" fontsize=14 style="rounded,filled" fillcolor="#f3f6f2" color="#2c5440";
+ TTS[label="Kokoro TTS\n(tts.py)"]; R[label="Chalkboard renderer\nrender.py + ffmpeg"]; N[label="Notes & handouts\npdflatex (build.py)"]; LW[label="Lab walkthroughs\nengine.py / docgen.py"]; SB[label="Site builder\nbuild_site.py, build_extras.py"]; QA[label="QA post-processor\nhomebtn.py"];}
+subgraph cluster_c{label="3 · Delivery" fontname="Carlito" fontsize=14 style="rounded,filled" fillcolor="#eef3f8" color="#1d5fa8";
+ YT[label="YouTube @MathEdges\nvideos, captions, playlist" fillcolor="#fde8e4"]; GH[label="GitHub repository\n+ GitHub Pages site" fillcolor="#e6eef8"]; AS[label="Google Apps Script\nfeedback API" fillcolor="#e8f4ea"]; SH[label="Google Sheet\nresponses" fillcolor="#e8f4ea"];}
+U[label="Students &\nvisitors" shape=ellipse fillcolor="#e9c46a"]; AD[label="Instructor\n(admin.html)" shape=ellipse fillcolor="#e9c46a"];
+S->TTS->R->YT; T->N->GH; P->LW; LW->YT; LW->GH; Q->SB; SB->QA->GH;
+U->GH[label="study"]; U->YT[label="watch"]; GH->AS[label="feedback POST"]; AS->SH; AD->AS[label="key (POST)"]; }

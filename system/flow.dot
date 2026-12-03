@@ -1,0 +1,5 @@
+digraph F { rankdir=TB; nodesep=0.25; ranksep=0.32;
+node[shape=box style="rounded,filled" fontname="Carlito" fontsize=12 fillcolor="#eef3ec" color="#1e3a2c" width=3.2];
+edge[color="#2c5440"];
+a[label="1  Syllabus & learning outcomes"]; b[label="2  Unit notes (LaTeX) + verified computations"]; c[label="3  Lecture board scripts"]; d[label="4  Narration (TTS) + chalkboard render"]; e[label="5  Review videos, handouts, quizzes"]; f[label="6  Labs (Python/MATLAB) + code walkthroughs"]; g[label="7  Assignments + worked answers + tutorials"]; h[label="8  Build website, certificates, feedback"]; i[label="9  QA: Lighthouse, links, HTML, security"]; j[label="10  Publish: YouTube (private → public), GitHub Pages" fillcolor="#e9c46a"];
+a->b->c->d->e->f->g->h->i->j; }

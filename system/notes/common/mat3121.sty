@@ -1,0 +1,124 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mat3121}[2026/11/15 MAT 3121 lecture note style]
+
+% ---------- Page & fonts ----------
+\RequirePackage[a4paper,top=22mm,bottom=22mm,left=20mm,right=20mm,headheight=15pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[sc]{mathpazo}
+\RequirePackage[scaled=0.92]{helvet}
+\linespread{1.06}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,bm}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,longtable,multirow,tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{float}
+\RequirePackage{adjustbox}
+\RequirePackage{caption}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{lastpage}
+\RequirePackage{needspace,etoolbox}
+\pretocmd{\section}{\needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
+
+% ---------- Colours ----------
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{2E6DA4}
+\definecolor{defc}{HTML}{2E6DA4}
+\definecolor{thmc}{HTML}{1E7B4F}
+\definecolor{algc}{HTML}{5B5B5B}
+\definecolor{exc}{HTML}{B8621B}
+\definecolor{warnc}{HTML}{B03A2E}
+\definecolor{solc}{HTML}{6A4C93}
+\definecolor{rowgray}{HTML}{F3F5F8}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+
+% ---------- Headings ----------
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{\thesection}{0.8em}{}[{\color{accent}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=*}
+
+% ---------- Header / footer ----------
+\newcommand{\unitshort}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{navy}MAT 3121: Numerical Analysis II}
+\fancyhead[R]{\sffamily\footnotesize\color{navy}\unitshort}
+\fancyfoot[L]{\sffamily\footnotesize\color{gray}Department of Mathematics, JSTU}
+\fancyfoot[R]{\sffamily\footnotesize\color{gray}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Boxes ----------
+\tcbset{
+  mybase/.style={enhanced,breakable,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+    fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=8pt}
+}
+\newtcbtheorem[number within=section]{definition}{Definition}{mybase,colback=defc!5,colframe=defc,coltitle=white}{def}
+\newtcbtheorem[use counter from=definition]{theorem}{Theorem}{mybase,colback=thmc!5,colframe=thmc,coltitle=white}{thm}
+\newtcbtheorem[use counter from=definition]{lemma}{Lemma}{mybase,colback=thmc!5,colframe=thmc,coltitle=white}{lem}
+\newtcbtheorem[number within=section]{algorithm}{Algorithm}{mybase,colback=algc!5,colframe=algc,coltitle=white}{alg}
+\newtcbtheorem[number within=section]{example}{Example}{mybase,colback=white,colframe=exc,coltitle=white}{ex}
+\newtcolorbox{pitfall}[1][Caution]{mybase,colback=warnc!4,colframe=warnc,coltitle=white,title={\faWarn\ #1}}
+\newtcolorbox{keyidea}[1][Key Idea]{mybase,colback=accent!6,colframe=accent!70,coltitle=white,title={#1}}
+\newtcolorbox{summarybox}[1][Summary]{mybase,colback=navy!4,colframe=navy,coltitle=white,title={#1}}
+\newtcolorbox{problem}[1]{mybase,colback=solc!4,colframe=solc,coltitle=white,title={#1}}
+\newcommand{\faWarn}{\textbf{!}}
+\newtcolorbox{resbox}{enhanced,colback=accent!5,colframe=accent!70,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=0pt,bottom=0pt,before skip=4pt,after skip=4pt}
+
+\renewenvironment{proof}[1][Proof]{\par\noindent{\sffamily\bfseries\color{thmc}#1.}\ }{\hfill$\blacksquare$\par}
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\color{exc}Solution.}\ }{\hfill$\square$\par}
+
+% ---------- Tables ----------
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font={small,sf},labelfont={bf,color=navy}}
+
+% ---------- Maths shortcuts ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\vc}{\mathbf{c}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vu}{\mathbf{u}}
+\newcommand{\vF}{\mathbf{F}}
+\newcommand{\vG}{\mathbf{G}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vs}{\mathbf{s}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Oh}{\mathcal{O}}
+
+% ---------- Title block ----------
+\newcommand{\unittitle}[3]{% #1 unit no, #2 title, #3 topics
+\thispagestyle{plain}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0pt,left=10pt,right=10pt,top=10pt,bottom=10pt]
+{\color{white}\sffamily
+{\small Department of Mathematics, JSTU \hfill Undergraduate Lecture Series}\\[2pt]
+{\small MAT 3121: Numerical Analysis II \hfill 3.0 Credits $\cdot$ 3 Contact Hours/Week}\\[8pt]
+{\Large\bfseries Lecture Notes --- Unit #1}\hfill{\small 2nd edition, aligned with the video lectures}\\[4pt]
+{\huge\bfseries #2}\par}
+\end{tcolorbox}
+\vspace{-4pt}
+\begin{tcolorbox}[colback=accent!7,colframe=accent!60,arc=0pt,boxrule=0.5pt]
+\small\textbf{\sffamily Topics covered:} #3\\[2pt]
+\textbf{\sffamily Reference texts:} Burden, Faires \& Reynolds, \emph{Numerical Analysis}; S.S.~Sastry, \emph{Introductory Methods of Numerical Analysis}; Chapra \& Canale, \emph{Numerical Methods for Engineers}; P.~Henrici, \emph{Elements of Numerical Analysis}; A.R.~Bashishthe, \emph{Numerical Analysis}.
+\end{tcolorbox}
+}
+\endinput

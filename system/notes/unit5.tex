@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage{../common/mat3121}
+\renewcommand{\unitshort}{Unit 5: Numerical Solution of PDEs}
+\begin{document}
+\unittitle{5}{Numerical Solution of Partial Differential Equations}{Classification of second-order PDEs; finite-difference approximations; elliptic equations (Laplace and Poisson; five-point formula; Liebmann/Gauss--Seidel and SOR); parabolic equations (heat equation; explicit forward-difference and Bender--Schmidt schemes; implicit backward-difference and Crank--Nicolson schemes; von Neumann and matrix stability analysis); hyperbolic equations (wave equation; explicit scheme; starting values; CFL condition).}
+
+\tableofcontents
+\vspace{4pt}
+\begin{keyidea}[Learning Outcomes]
+After this unit the student should be able to:
+(i) classify a second-order linear PDE as elliptic, parabolic or hyperbolic;
+(ii) derive finite-difference schemes and their truncation errors from Taylor series;
+(iii) set up and solve the linear system for Laplace/Poisson problems by direct and iterative (Liebmann, SOR) methods;
+(iv) apply explicit, implicit and Crank--Nicolson schemes to the heat equation and determine their stability;
+(v) solve the wave equation by the explicit scheme with correct starting values and the CFL condition.
+\end{keyidea}
+
+%=====================================================================
+\section{Conceptual Motivation and Classification}
+%=====================================================================
+Physical quantities usually depend on several variables: temperature $u(x,t)$ in a rod, displacement $u(x,t)$ of a string, potential $u(x,y)$ in a plate. Their governing laws are \textbf{partial differential equations} (PDEs). Analytical solutions (separation of variables, Fourier series) exist only for simple geometries and coefficients; for irregular regions, variable coefficients or nonlinearities, numerical methods are indispensable.
+
+\textbf{The finite-difference idea:} cover the region by a \textbf{grid} (mesh) and replace every derivative by a difference quotient at the grid points. The PDE becomes a system of algebraic equations for the approximations $w_{i,j}\approx u(x_i,y_j)$ (or $u(x_i,t_j)$).
+
+\begin{definition}{Classification}{class}
+The second-order linear PDE
+\[
+A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G
+\]
+(coefficients functions of $x,y$) is, at a point, \textbf{elliptic} if $B^2-4AC<0$, \textbf{parabolic} if $B^2-4AC=0$, and \textbf{hyperbolic} if $B^2-4AC>0$.
+\end{definition}
+
+\begin{table}[H]\centering\small
+\caption{The three model equations.}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{l l c C}
+\toprule
+\rowcolor{navy!10} Type & Model equation & $B^2-4AC$ & Physics and nature of the problem\\
+\midrule
+Elliptic & Poisson $u_{xx}+u_{yy}=f(x,y)$ & $0-4(1)(1)<0$ & steady-state heat, electrostatics, seepage; \textbf{boundary-value} problem on a closed region\\
+Parabolic & Heat $u_t=\alpha^2u_{xx}$ & $0-4(\alpha^2)(0)=0$ & diffusion, heat conduction; \textbf{initial--boundary} value problem, marching in $t$, smoothing\\
+Hyperbolic & Wave $u_{tt}=\alpha^2u_{xx}$ & $0+4\alpha^2>0$ & vibrating strings, acoustics; \textbf{initial--boundary} value problem, finite propagation speed $\alpha$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{example}{Classifying PDEs}{cl}
+(a) $u_{xx}+4u_{xy}+4u_{yy}=0$: $B^2-4AC=16-16=0$, parabolic.
+(b) $x\,u_{xx}+u_{yy}=0$ (Tricomi-type): $B^2-4AC=-4x$: elliptic for $x>0$, parabolic on $x=0$, hyperbolic for $x<0$.
+(c) $u_{xx}-u_{yy}+u_x=0$: $B^2-4AC=4>0$, hyperbolic.
+\end{example}
+
+%=====================================================================
+\section{Finite-Difference Preliminaries}
+%=====================================================================
+With mesh sizes $h$ (in $x$) and $k$ (in $y$ or $t$), Taylor's theorem gives
+\begin{align*}
+\text{forward:}\quad u_t(x,t)&=\frac{u(x,t+k)-u(x,t)}{k}-\frac k2u_{tt}(x,\mu), &&\Oh(k),\\
+\text{backward:}\quad u_t(x,t)&=\frac{u(x,t)-u(x,t-k)}{k}+\frac k2u_{tt}(x,\mu), &&\Oh(k),\\
+\text{centred 2nd:}\quad u_{xx}(x,t)&=\frac{u(x+h,t)-2u(x,t)+u(x-h,t)}{h^2}-\frac{h^2}{12}u_{xxxx}(\xi,t), &&\Oh(h^2).
+\end{align*}
+\textbf{Notation:} $x_i=a+ih$, $t_j=jk$, $w_{i,j}\approx u(x_i,t_j)$.
+
+\begin{definition}{Consistency, stability, convergence}{csc}
+A difference scheme is \textbf{consistent} if its local truncation error $\to0$ as $h,k\to0$; \textbf{stable} if errors (e.g.\ round-off in the initial data) are not amplified without bound as $j\to\infty$; and \textbf{convergent} if $w_{i,j}\to u(x_i,t_j)$ as $h,k\to0$.
+\end{definition}
+\begin{theorem}{Lax equivalence theorem}{lax}
+For a well-posed linear initial-value problem, a consistent finite-difference scheme is convergent if and only if it is stable.
+\end{theorem}
+\textbf{Von Neumann (Fourier) stability analysis.} Substitute a single Fourier mode $w_{i,j}=\xi^j e^{\mathrm{i}\beta ih}$ into the homogeneous scheme and compute the \textbf{amplification factor} $\xi(\beta)$. The scheme is stable iff $|\xi(\beta)|\le1$ for all $\beta$. (Equivalently, for the matrix form $\mathbf{w}^{(j)}=A\mathbf{w}^{(j-1)}$, stability requires $\rho(A)\le1$ --- the \textbf{matrix method}.)
+
+%=====================================================================
+\section{Elliptic Equations: Laplace and Poisson}
+%=====================================================================
+\subsection{The five-point formula}
+Consider $\nabla^2u=u_{xx}+u_{yy}=f(x,y)$ on $R=\{a<x<b,\ c<y<d\}$, $u=g$ on $\partial R$. With $h=(b-a)/n$, $k=(d-c)/m$ and the centred differences above,
+\[
+\frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h^2}+\frac{u_{i,j+1}-2u_{i,j}+u_{i,j-1}}{k^2}=f_{i,j}+\Oh(h^2+k^2).
+\]
+Multiplying by $h^2$ and dropping the error terms, for $i=1,\dots,n-1$, $j=1,\dots,m-1$:
+\[
+\boxed{\;2\Big[\Big(\frac hk\Big)^2+1\Big]w_{i,j}-(w_{i+1,j}+w_{i-1,j})-\Big(\frac hk\Big)^2(w_{i,j+1}+w_{i,j-1})=-h^2f(x_i,y_j),\;}
+\]
+with $w_{0,j},w_{n,j},w_{i,0},w_{i,m}$ given by $g$. For a square mesh $h=k$:
+\[
+\boxed{\;4w_{i,j}-w_{i+1,j}-w_{i-1,j}-w_{i,j+1}-w_{i,j-1}=-h^2f_{i,j}\;}\qquad\text{(the five-point star)}.
+\]
+For Laplace's equation ($f=0$): $w_{i,j}=\frac14(w_{i+1,j}+w_{i-1,j}+w_{i,j+1}+w_{i,j-1})$ --- each value is the \textbf{average of its four neighbours} (the discrete mean-value property). Consequently the discrete solution attains its maximum and minimum on the boundary (\textbf{discrete maximum principle}), which guarantees a unique solution.
+
+\begin{theorem}{Accuracy of the five-point scheme}{acc5}
+If $u\in C^4(\bar R)$, the five-point scheme has local truncation error $\frac{h^2}{12}u_{xxxx}+\frac{k^2}{12}u_{yyyy}=\Oh(h^2+k^2)$, and the global error is also $\Oh(h^2+k^2)$. In particular the scheme is \emph{exact} whenever $u$ is a polynomial of degree $\le3$ in each variable.
+\end{theorem}
+
+\subsection{Solving the linear system}
+Number the $(n-1)(m-1)$ interior nodes row by row (\textbf{natural ordering}). The coefficient matrix is block tridiagonal, symmetric positive definite and weakly diagonally dominant ($4\ge1+1+1+1$, strictly in rows next to the boundary). Small systems are solved by Gaussian elimination; large ones by iteration (Unit~1):
+\begin{itemize}
+\item \textbf{Liebmann's method} = Gauss--Seidel on the five-point equations: sweep through the grid replacing each $w_{i,j}$ by
+$w_{i,j}\leftarrow\frac14\big(w_{i+1,j}+w_{i-1,j}+w_{i,j+1}+w_{i,j-1}-h^2f_{i,j}\big)$, using new values as soon as they are available.
+\item \textbf{SOR:} $w_{i,j}\leftarrow(1-\omega)w_{i,j}+\omega\cdot\frac14(\dots)$. For the Laplacian on a square with $h=k=1/N$ (Dirichlet BCs), $\rho(T_j)=\cos(\pi/N)$, so $\omega_{\text{opt}}=\dfrac{2}{1+\sin(\pi/N)}$.
+\end{itemize}
+
+\begin{algorithm}{Poisson Equation Finite-Difference (Gauss--Seidel/SOR)}{pois}
+\textbf{Input:} $a,b,c,d$; $n,m$; $f$, $g$; $\omega$; TOL; $N_{\max}$.
+\begin{enumerate}[label=\textbf{Step \arabic*:},leftmargin=4.2em]
+\item $h=(b-a)/n$, $k=(d-c)/m$, $\lambda=h^2/k^2$, $\mu=2(1+\lambda)$; set boundary values from $g$ and interior $w_{i,j}=0$.
+\item For $l=1,\dots,N_{\max}$: for $j=1,\dots,m-1$, for $i=1,\dots,n-1$:\\
+\quad $z=\big[-h^2f_{i,j}+w_{i-1,j}+w_{i+1,j}+\lambda(w_{i,j-1}+w_{i,j+1})\big]/\mu$;\quad $w_{i,j}\leftarrow(1-\omega)w_{i,j}+\omega z$.
+\item If the largest change in a sweep is $<$ TOL, OUTPUT $w$; STOP.
+\end{enumerate}
+\end{algorithm}
+
+\begin{example}{Liebmann's method --- foundational}{lieb}
+A square plate $0\le x,y\le1$ has its top edge held at $100^\circ$ and the other three edges at $0^\circ$. Using $h=\frac13$, find the steady-state temperatures at the four interior points.
+\end{example}
+\begin{solution}
+Label the interior nodes $u_1=w_{1,2}$, $u_2=w_{2,2}$ (top row) and $u_3=w_{1,1}$, $u_4=w_{2,1}$ (bottom row). Laplace's five-point equations:
+\[
+4u_1=100+0+u_2+u_3,\quad 4u_2=100+u_1+0+u_4,\quad 4u_3=u_1+0+u_4+0,\quad 4u_4=u_2+u_3+0+0.
+\]
+\textbf{Direct solution by symmetry:} $u_1=u_2=a$, $u_3=u_4=b$. Then $4a=100+a+b$ and $4b=a+b$, i.e.\ $a=3b$, $9b=100+b$, so $b=12.5$, $a=37.5$.
+
+\textbf{Liebmann iteration} (sweep the bottom row first, left to right), starting from zero:\\
+$k=1$: $u_3=\frac14(0+0+0+0)=0$, $u_4=0$, $u_1=\frac14(100+0+0+0)=25$, $u_2=\frac14(100+25+0+0)=31.25$.\\
+$k=2$: $u_3=\frac14(25+0)=6.25$, $u_4=\frac14(31.25+6.25)=9.375$, $u_1=\frac14(100+31.25+6.25)=34.375$, $u_2=\frac14(100+34.375+9.375)=35.9375$.
+\input{gen/ex1_lieb}
+The changes decrease by a factor $\frac14=\rho(T_g)$ each sweep, converging to $u_1=u_2=37.5$, $u_3=u_4=12.5$.
+\end{solution}
+
+\begin{example}{Laplace's equation with nine unknowns --- intermediate}{lap9}
+Find the steady-state temperature in a thin square plate $0\le x,y\le0.5$ with $u(0,y)=u(x,0)=0$, $u(x,0.5)=200x$, $u(0.5,y)=200y$, using $h=k=0.125$. (Exact: $u=400xy$.)
+\end{example}
+\begin{solution}
+$n=m=4$: nine interior nodes, labelled $w_1,w_2,w_3$ (top row $y=0.375$), $w_4,w_5,w_6$ ($y=0.25$), $w_7,w_8,w_9$ ($y=0.125$), left to right. Boundary values: top $u(x,0.5)=200x=25,50,75$; right $u(0.5,y)=200y=75,50,25$; left and bottom zero. For example, at $w_1=(0.125,0.375)$: $4w_1-w_2-w_4=u(0,0.375)+u(0.125,0.5)=0+25$. The full system $A\mathbf{w}=\mathbf{b}$ is
+\[
+\input{gen/ex2_A}\begin{bmatrix}w_1\\ \vdots\\ w_9\end{bmatrix}=\input{gen/ex2_b}.
+\]
+\textbf{Direct solution} (Gaussian elimination):
+\input{gen/ex2_sol}
+The finite-difference solution coincides with $u=400xy$ because $u_{xxxx}=u_{yyyy}=0$ (Theorem~\ref{thm:acc5}).
+
+\textbf{Gauss--Seidel} (bottom row first): $w_7=w_8=0$, $w_9=\frac14(25)=6.25$; $w_4=w_5=0$, $w_6=\frac14(50+6.25)=14.0625$; $w_1=\frac14(25)=6.25$, $w_2=\frac14(50+6.25)=14.0625$, $w_3=\frac14(75+75+14.0625+14.0625)=44.53125$.
+\input{gen/ex2_gs}
+Gauss--Seidel needs 27 sweeps for a change $<10^{-6}$; SOR with $\omega_{\text{opt}}=\frac{2}{1+\sin(\pi/4)}=1.171573$ needs only 14.
+\end{solution}
+
+\begin{example}{Poisson's equation --- final-exam level}{pois}
+Solve $\nabla^2u=xe^y$, $0<x<2$, $0<y<1$, with $u(0,y)=0$, $u(2,y)=2e^y$, $u(x,0)=x$, $u(x,1)=ex$, using $n=6$, $m=5$ ($h=\frac13$, $k=\frac15$). (Exact: $u=xe^y$.)
+\end{example}
+\begin{solution}
+$\lambda=(h/k)^2=\big(\frac{1/3}{1/5}\big)^2=\frac{25}{9}=2.777778$, $\mu=2(1+\lambda)=7.555556$, $h^2=\frac19$. The 20 equations are
+\[
+7.555556\,w_{i,j}-(w_{i+1,j}+w_{i-1,j})-2.777778\,(w_{i,j+1}+w_{i,j-1})=-\tfrac19x_ie^{y_j}.
+\]
+E.g.\ at $(x_1,y_1)=(\frac13,0.2)$: $7.555556w_{1,1}-w_{2,1}-2.777778w_{1,2}=-\frac19\cdot\frac13e^{0.2}+0+2.777778\cdot\frac13=-0.045236+0.925926=0.880690$.
+Gauss--Seidel with TOL $=10^{-10}$ converges in 62 sweeps:
+\input{gen/ex3_poisson}
+Errors are $\Oh(h^2+k^2)\approx2\times10^{-4}$.
+\end{solution}
+
+%=====================================================================
+\section{Parabolic Equations: The Heat Equation}
+%=====================================================================
+Model problem:
+\[
+\boxed{\;u_t=\alpha^2u_{xx},\quad0<x<l,\ t>0;\qquad u(0,t)=u(l,t)=0;\qquad u(x,0)=f(x).\;}
+\]
+Let $h=l/m$, $x_i=ih$, $t_j=jk$ and $\lambda=\alpha^2k/h^2$ (the \textbf{mesh ratio}).
+
+\subsection{Forward-difference (explicit) method}
+Forward difference in $t$, centred in $x$:
+\[
+\frac{w_{i,j+1}-w_{i,j}}{k}-\alpha^2\frac{w_{i+1,j}-2w_{i,j}+w_{i-1,j}}{h^2}=0
+\quad\Longrightarrow\quad
+\boxed{\;w_{i,j+1}=(1-2\lambda)w_{i,j}+\lambda(w_{i+1,j}+w_{i-1,j}).\;}
+\]
+Local truncation error: $\tau_{i,j}=\frac k2u_{tt}(x_i,\mu_j)-\alpha^2\frac{h^2}{12}u_{xxxx}(\xi_i,t_j)=\Oh(k+h^2)$.
+In matrix form $\mathbf{w}^{(j)}=A\mathbf{w}^{(j-1)}$ with $A=\operatorname{tridiag}(\lambda,\ 1-2\lambda,\ \lambda)$ of order $m-1$.
+
+\textbf{Bender--Schmidt formula.} The choice $\lambda=\frac12$ eliminates the centre term: $w_{i,j+1}=\frac12(w_{i-1,j}+w_{i+1,j})$.
+
+\begin{theorem}{Stability of the forward-difference method}{fwd}
+The forward-difference method is stable if and only if $\lambda=\dfrac{\alpha^2k}{h^2}\le\dfrac12$ (\textbf{conditionally stable}).
+\end{theorem}
+\begin{proof}
+\emph{Von Neumann:} substituting $w_{i,j}=\xi^je^{\mathrm{i}\beta ih}$ gives
+$\xi=1-2\lambda+\lambda(e^{\mathrm{i}\beta h}+e^{-\mathrm{i}\beta h})=1-2\lambda+2\lambda\cos\beta h=1-4\lambda\sin^2\tfrac{\beta h}{2}$.
+$|\xi|\le1$ for all $\beta$ iff $-1\le1-4\lambda\sin^2\frac{\beta h}2$, i.e.\ $4\lambda\le2$, $\lambda\le\frac12$.
+\emph{Matrix method:} the eigenvalues of $A$ are $\mu_i=1-4\lambda\sin^2\big(\frac{i\pi}{2m}\big)$, $i=1,\dots,m-1$; $\rho(A)\le1$ for all $m$ iff $\lambda\le\frac12$.
+\end{proof}
+
+\begin{example}{Bender--Schmidt by hand --- foundational}{bs}
+Solve $u_t=u_{xx}$, $0<x<1$, $u(0,t)=u(1,t)=0$, $u(x,0)=\sin\pi x$, with $h=0.25$ and $\lambda=\frac12$ (so $k=\frac{h^2}{2}=\frac1{32}$) for four time steps.
+\end{example}
+\begin{solution}
+$w_{i,0}=\sin\pi x_i$: $(0.707107,\ 1,\ 0.707107)$ at $x=0.25,0.5,0.75$. With $w_{i,j+1}=\frac12(w_{i-1,j}+w_{i+1,j})$:\\
+$j=1$: $w_{1,1}=\frac12(0+1)=0.5$, $w_{2,1}=\frac12(0.707107+0.707107)=0.707107$, $w_{3,1}=0.5$.\\
+$j=2$: $w_{1,2}=\frac12(0+0.707107)=0.353553$, $w_{2,2}=\frac12(0.5+0.5)=0.5$, $w_{3,2}=0.353553$.
+\input{gen/ex4_bs}
+Exact: $u=e^{-\pi^2t}\sin\pi x$. The coarse mesh ($h=0.25$) gives an error of about $0.04$ at $x=0.5$, $t=0.125$; it decreases like $\Oh(k+h^2)$ as the mesh is refined.
+\end{solution}
+
+\begin{example}{Stable and unstable explicit computation --- intermediate}{fwd}
+For the problem of Example~\ref{ex:bs}, use $h=0.1$ and (a) $k=0.0005$ ($\lambda=0.05$), (b) $k=0.01$ ($\lambda=1$), to approximate $u(x,0.5)$.
+\end{example}
+\begin{solution}
+(a) $w_{i,j+1}=0.9w_{i,j}+0.05(w_{i+1,j}+w_{i-1,j})$, 1000 steps. (b) $w_{i,j+1}=-w_{i,j}+(w_{i+1,j}+w_{i-1,j})$, 50 steps.
+\input{gen/ex5_fwd}
+With $\lambda=0.05\le\frac12$ the error is $\approx2\times10^{-4}$. With $\lambda=1>\frac12$, round-off in high-frequency modes is amplified by $|1-4\sin^2\frac{\beta h}2|$ up to $|1-4\sin^2(0.45\pi)|\approx2.9$ per step and the result is meaningless ($\sim10^6$).
+\end{solution}
+
+\subsection{Backward-difference (implicit) method}
+Backward difference in $t$:
+\[
+\frac{w_{i,j}-w_{i,j-1}}{k}-\alpha^2\frac{w_{i+1,j}-2w_{i,j}+w_{i-1,j}}{h^2}=0
+\quad\Longrightarrow\quad
+\boxed{\;(1+2\lambda)w_{i,j}-\lambda w_{i+1,j}-\lambda w_{i-1,j}=w_{i,j-1}.\;}
+\]
+Each time step requires solving the tridiagonal system $A\mathbf{w}^{(j)}=\mathbf{w}^{(j-1)}$, $A=\operatorname{tridiag}(-\lambda,1+2\lambda,-\lambda)$ (strictly diagonally dominant, so Thomas' algorithm applies). Truncation error $\Oh(k+h^2)$. Von Neumann: $\xi=\dfrac{1}{1+4\lambda\sin^2(\beta h/2)}\in(0,1]$ for every $\lambda$: \textbf{unconditionally stable}.
+
+\subsection{The Crank--Nicolson method}
+Average the forward-difference scheme at level $j$ and the backward-difference scheme at level $j+1$ (equivalently, centre the scheme at $t_{j+1/2}$):
+\[
+\frac{w_{i,j+1}-w_{i,j}}{k}-\frac{\alpha^2}{2}\Big[\frac{w_{i+1,j}-2w_{i,j}+w_{i-1,j}}{h^2}+\frac{w_{i+1,j+1}-2w_{i,j+1}+w_{i-1,j+1}}{h^2}\Big]=0,
+\]
+\[
+\boxed{\;-\frac\lambda2w_{i-1,j+1}+(1+\lambda)w_{i,j+1}-\frac\lambda2w_{i+1,j+1}=\frac\lambda2w_{i-1,j}+(1-\lambda)w_{i,j}+\frac\lambda2w_{i+1,j}.\;}
+\]
+Matrix form: $A\mathbf{w}^{(j+1)}=B\mathbf{w}^{(j)}$ with $A=\operatorname{tridiag}(-\frac\lambda2,1+\lambda,-\frac\lambda2)$, $B=\operatorname{tridiag}(\frac\lambda2,1-\lambda,\frac\lambda2)$.
+\begin{theorem}{Crank--Nicolson accuracy and stability}{cn}
+The Crank--Nicolson method has local truncation error $\Oh(k^2+h^2)$ and amplification factor
+$\xi=\dfrac{1-2\lambda\sin^2(\beta h/2)}{1+2\lambda\sin^2(\beta h/2)}$, so $|\xi|<1$ for all $\lambda>0$: it is \textbf{unconditionally stable} and second order in both $h$ and $k$.
+\end{theorem}
+\begin{proof}[Truncation error]
+Expanding about $(x_i,t_{j+1/2})$, the time difference is $u_t+\frac{k^2}{24}u_{ttt}+\cdots$ and the average of the two spatial differences is $u_{xx}+\frac{k^2}{8}u_{xxtt}+\frac{h^2}{12}u_{xxxx}+\cdots$; the leading terms cancel because $u_t=\alpha^2u_{xx}$, leaving $\Oh(k^2+h^2)$.
+\end{proof}
+
+\begin{algorithm}{Crank--Nicolson}{cn}
+\textbf{Input:} $l,T,\alpha,m,N$. Set $h=l/m$, $k=T/N$, $\lambda=\alpha^2k/h^2$; $w_i=f(ih)$.
+\begin{enumerate}[label=\textbf{Step \arabic*:},leftmargin=4.2em]
+\item Factor $A=LU$ once (Crout: $l_1=1+\lambda$, $u_1=-\frac{\lambda}{2l_1}$; $l_i=1+\lambda+\frac\lambda2u_{i-1}$, $u_i=-\frac{\lambda}{2l_i}$).
+\item For $j=1,\dots,N$: form $\mathbf{z}=B\mathbf{w}$; solve $L\mathbf{y}=\mathbf{z}$, $U\mathbf{w}=\mathbf{y}$; OUTPUT $t_j$, $\mathbf{w}$.
+\end{enumerate}
+\end{algorithm}
+
+\begin{example}{Backward difference and Crank--Nicolson --- intermediate}{bwcn}
+Repeat Example~\ref{ex:fwd} with $h=0.1$, $k=0.01$ ($\lambda=1$) using the backward-difference and Crank--Nicolson methods.
+\end{example}
+\begin{solution}
+Backward: $3w_{i,j}-w_{i+1,j}-w_{i-1,j}=w_{i,j-1}$. Crank--Nicolson: $2w_{i,j+1}-\frac12(w_{i+1,j+1}+w_{i-1,j+1})=\frac12(w_{i+1,j}+w_{i-1,j})$ (since $1-\lambda=0$). Both are solved by the Thomas algorithm at each of the 50 steps.
+\input{gen/ex6_bwcn}
+Both implicit methods are stable at $\lambda=1$, where the explicit method failed. Crank--Nicolson is about 8 times more accurate than the backward-difference method, reflecting $\Oh(k^2)$ versus $\Oh(k)$.
+\end{solution}
+
+\begin{example}{Crank--Nicolson by hand --- final-exam level}{cnhand}
+Solve $u_t=u_{xx}$, $u(0,t)=u(1,t)=0$, $u(x,0)=\sin\pi x$ by Crank--Nicolson with $h=0.25$, $k=\frac1{16}$, for two time steps.
+\end{example}
+\begin{solution}
+$\lambda=\frac{1/16}{1/16}=1$, so the scheme is $-\frac12w_{i-1,j+1}+2w_{i,j+1}-\frac12w_{i+1,j+1}=\frac12(w_{i-1,j}+w_{i+1,j})$.
+
+\textbf{Step $j=0\to1$.} Right sides: $\frac12(0+1)=0.5$, $\frac12(0.707107+0.707107)=0.707107$, $\frac12(1+0)=0.5$:
+\[
+\begin{bmatrix}2&-0.5&0\\-0.5&2&-0.5\\0&-0.5&2\end{bmatrix}\begin{bmatrix}w_1\\w_2\\w_3\end{bmatrix}=\begin{bmatrix}0.5\\0.707107\\0.5\end{bmatrix}.
+\]
+By symmetry $w_1=w_3=a$, $w_2=b$: $2a-0.5b=0.5$ and $-a+2b=0.707107$. From the first, $b=4a-1$; substituting, $7a=2.707107$, so $a=0.386730$, $b=0.546918$.
+
+\textbf{Step $j=1\to2$.} Right sides $\frac12(0+0.546918)=0.273459$, $\frac12(0.386730+0.386730)=0.386730$, $0.273459$; solving in the same way gives $a=0.211509$, $b=0.299119$.
+\input{gen/ex7_cn}
+Exact amplification per step for the mode $\sin\pi x$: $e^{-\pi^2/16}=0.5397$; Crank--Nicolson gives $\xi=\frac{1-2\sin^2(\pi/8)}{1+2\sin^2(\pi/8)}=\frac{0.707107}{1.292893}=0.546918$ (the ratio $b/1$ above).
+\end{solution}
+
+%=====================================================================
+\section{Hyperbolic Equations: The Wave Equation}
+%=====================================================================
+Model problem:
+\[
+\boxed{\;u_{tt}=\alpha^2u_{xx},\quad0<x<l,\ t>0;\quad u(0,t)=u(l,t)=0;\quad u(x,0)=f(x),\quad u_t(x,0)=g(x).\;}
+\]
+\subsection{The explicit scheme}
+Centred differences in both variables:
+\[
+\frac{w_{i,j+1}-2w_{i,j}+w_{i,j-1}}{k^2}-\alpha^2\frac{w_{i+1,j}-2w_{i,j}+w_{i-1,j}}{h^2}=0 .
+\]
+With $\lambda=\dfrac{\alpha k}{h}$ (the \textbf{Courant number}):
+\[
+\boxed{\;w_{i,j+1}=2(1-\lambda^2)w_{i,j}+\lambda^2(w_{i+1,j}+w_{i-1,j})-w_{i,j-1},\qquad j\ge1.\;}
+\]
+Truncation error $\Oh(h^2+k^2)$. The scheme is a \emph{two-level-back} (three-level) scheme, so we need both $\mathbf{w}^{(0)}$ and $\mathbf{w}^{(1)}$.
+
+\subsection{Starting values}
+$w_{i,0}=f(x_i)$. For $w_{i,1}$, expand in $t$:
+$u(x_i,k)=u(x_i,0)+ku_t(x_i,0)+\frac{k^2}{2}u_{tt}(x_i,0)+\Oh(k^3)$. Using $u_t(x,0)=g(x)$ and $u_{tt}(x,0)=\alpha^2u_{xx}(x,0)=\alpha^2f''(x)\approx\alpha^2\frac{f_{i+1}-2f_i+f_{i-1}}{h^2}$:
+\[
+\boxed{\;w_{i,1}=(1-\lambda^2)f(x_i)+\frac{\lambda^2}{2}\big[f(x_{i+1})+f(x_{i-1})\big]+k\,g(x_i).\;}
+\]
+(This is second-order accurate, matching the main scheme. The cruder choice $w_{i,1}=f(x_i)+kg(x_i)$ is only $\Oh(k)$.)
+
+\begin{theorem}{CFL condition}{cfl}
+The explicit scheme for the wave equation is stable if and only if $\lambda=\dfrac{\alpha k}{h}\le1$ (Courant--Friedrichs--Lewy condition).
+\end{theorem}
+\begin{proof}
+With $w_{i,j}=\xi^je^{\mathrm{i}\beta ih}$: $\xi^2-2\big(1-2\lambda^2\sin^2\frac{\beta h}{2}\big)\xi+1=0$. The product of the roots is $1$, so stability ($|\xi|\le1$ for both) requires complex-conjugate roots on the unit circle, i.e.\ $\big|1-2\lambda^2\sin^2\frac{\beta h}2\big|\le1$ for all $\beta$, which holds iff $\lambda\le1$.
+\emph{Physical meaning:} the numerical domain of dependence of $w_{i,j}$ (the grid points within $\pm jh$) must contain the true domain of dependence $[x_i-\alpha t_j,\ x_i+\alpha t_j]$.
+\end{proof}
+When $\lambda=1$ the scheme becomes $w_{i,j+1}=w_{i+1,j}+w_{i-1,j}-w_{i,j-1}$, which reproduces d'Alembert's solution \emph{exactly} at the grid points (when the starting values are exact).
+
+\begin{algorithm}{Wave Equation Finite Difference}{wave}
+\begin{enumerate}[label=\textbf{Step \arabic*:},leftmargin=4.2em]
+\item $h=l/m$, $k=T/N$, $\lambda=\alpha k/h$ (check $\lambda\le1$).
+\item $w_{0,j}=w_{m,j}=0$; $w_{i,0}=f(x_i)$; $w_{i,1}=(1-\lambda^2)f(x_i)+\frac{\lambda^2}2[f(x_{i+1})+f(x_{i-1})]+kg(x_i)$.
+\item For $j=1,\dots,N-1$, $i=1,\dots,m-1$: $w_{i,j+1}=2(1-\lambda^2)w_{i,j}+\lambda^2(w_{i+1,j}+w_{i-1,j})-w_{i,j-1}$.
+\end{enumerate}
+\end{algorithm}
+
+\begin{example}{Wave equation --- intermediate}{wave}
+Solve $u_{tt}=4u_{xx}$, $0<x<1$, $u(0,t)=u(1,t)=0$, $u(x,0)=\sin\pi x$, $u_t(x,0)=0$, with $h=0.1$, $k=0.05$, up to $t=1$. (Exact: $u=\sin\pi x\cos2\pi t$.)
+\end{example}
+\begin{solution}
+$\lambda=\frac{2(0.05)}{0.1}=1$ (CFL satisfied with equality). Starting values: $w_{i,1}=\frac12[f(x_{i+1})+f(x_{i-1})]$, e.g.\ $w_{1,1}=\frac12(\sin0.2\pi+0)=0.293893$, $w_{5,1}=\frac12(\sin0.4\pi+\sin0.6\pi)=0.951057$. Then $w_{i,j+1}=w_{i+1,j}+w_{i-1,j}-w_{i,j-1}$; e.g.\ $w_{1,2}=w_{2,1}+w_{0,1}-w_{1,0}=0.559017+0-0.309017=0.25$.
+\input{gen/ex8_steps}
+(At $t=0.25$ the string is momentarily flat: $\cos(2\pi\cdot0.25)=0$.) After 20 steps:
+\input{gen/ex8_wave}
+The numerical and exact values agree to ten decimals, illustrating the exactness of the $\lambda=1$ scheme.
+\end{solution}
+
+%=====================================================================
+\section{Common Pitfalls and Method Comparison}
+%=====================================================================
+\begin{pitfall}[Common pitfalls]
+\begin{itemize}
+\item \textbf{Violating stability limits:} forward-difference heat scheme needs $\lambda=\alpha^2k/h^2\le\frac12$ (note $h^2$!); the wave scheme needs $\alpha k/h\le1$. Halving $h$ forces $k$ to be quartered for the heat equation.
+\item \textbf{Mixing up $\lambda$:} for the heat equation $\lambda=\alpha^2k/h^2$; for the wave equation $\lambda=\alpha k/h$.
+\item \textbf{Boundary values:} in elliptic problems remember to move \emph{all} known boundary neighbours to the right side; corners are never used by the five-point star.
+\item \textbf{Starting values for the wave equation:} using $w_{i,1}=f_i+kg_i$ loses an order of accuracy.
+\item \textbf{Crank--Nicolson with large $\lambda$} is stable but may produce slowly decaying oscillations for non-smooth initial data ($\xi\to-1$ as $\lambda\to\infty$); a few initial backward-difference steps damp them.
+\item \textbf{Liebmann ordering:} the iterates depend on the sweep order, but the converged solution does not.
+\end{itemize}
+\end{pitfall}
+
+\begin{table}[H]\centering\small
+\caption{Comparison of finite-difference schemes.}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l l C C}
+\toprule
+\rowcolor{navy!10} Scheme & Type & Truncation error & Stability & Work per step\\
+\midrule
+Five-point (Poisson) & elliptic & $\Oh(h^2+k^2)$ & --- (max.\ principle) & one sparse SPD system (GS/SOR)\\
+Forward difference & parabolic, explicit & $\Oh(k+h^2)$ & $\lambda\le\frac12$ & $\Oh(m)$, no solve\\
+Bender--Schmidt & parabolic, explicit & $\Oh(k+h^2)$ & $\lambda=\frac12$ & averaging only\\
+Backward difference & parabolic, implicit & $\Oh(k+h^2)$ & unconditional & tridiagonal solve\\
+Crank--Nicolson & parabolic, implicit & $\Oh(k^2+h^2)$ & unconditional & tridiagonal solve\\
+Explicit wave & hyperbolic & $\Oh(k^2+h^2)$ & $\alpha k/h\le1$ (CFL) & $\Oh(m)$, no solve\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Practice Problem Set (Exam Style, 14 marks each)}
+%=====================================================================
+\begin{problem}{Problem 1 \hfill [14 marks]}
+(a) Derive the five-point formula for Laplace's equation and state its truncation error. \hfill[4]\\
+(b) Solve $u_{xx}+u_{yy}=0$ on $0\le x,y\le1$ with $u(x,1)=\sin\pi x$ and $u=0$ on the other three sides, using $h=\frac14$ and Liebmann's method. Compare with $u=\frac{\sin\pi x\,\sinh\pi y}{\sinh\pi}$. \hfill[10]\\
+\textbf{Answer:} $u(0.5,0.5)\approx0.213387$ (exact $0.199268$).
+\end{problem}
+\begin{problem}{Problem 2 \hfill [14 marks]}
+Solve the Poisson equation $\nabla^2u=-10(x^2+y^2+10)$ over the square $0\le x,y\le3$ with $u=0$ on the boundary, taking $h=1$. Solve (a) directly and (b) by Gauss--Seidel. \hfill[14]\\
+\textbf{Answer:} $u(1,2)=u(2,1)=75$, $u(2,2)=82.5$, $u(1,1)=67.5$.
+\end{problem}
+\begin{problem}{Problem 3 \hfill [14 marks]}
+(a) Derive the explicit scheme for $u_t=u_{xx}$ and prove that it is stable iff $\lambda\le\frac12$. \hfill[6]\\
+(b) Solve $u_t=u_{xx}$, $u(0,t)=u(1,t)=0$, $u(x,0)=2x$ for $0\le x\le\frac12$, $2(1-x)$ for $\frac12\le x\le1$, with $h=0.2$ and the Bender--Schmidt formula, up to $t=0.1$. \hfill[8]\\
+\textbf{Answer:} $w(0.2,0.1)=0.1625$, $w(0.4,0.1)=0.2625$.
+\end{problem}
+\begin{problem}{Problem 4 \hfill [14 marks]}
+(a) Derive the Crank--Nicolson scheme and show that it is unconditionally stable. \hfill[6]\\
+(b) Solve $u_t=u_{xx}$, $u(0,t)=u(1,t)=0$, $u(x,0)=\sin2\pi x$, with $h=0.25$, $k=\frac1{32}$, for two time steps. Compare the computed amplification factor with the exact one. \hfill[8]\\
+\textbf{Answer:} $w(0.25,\frac1{16})=\frac19=0.111111$ (exact $0.084805$).
+\end{problem}
+\begin{problem}{Problem 5 \hfill [14 marks]}
+(a) Derive the explicit scheme and the starting formula for the wave equation and state the CFL condition. \hfill[6]\\
+(b) Solve $u_{tt}=u_{xx}$, $0<x<1$, $u(0,t)=u(1,t)=0$, $u(x,0)=x(1-x)$, $u_t(x,0)=0$ with $h=0.2$, $k=0.1$ up to $t=0.5$. Compare with d'Alembert's solution. \hfill[8]\\
+\textbf{Answer:} $w(0.4,0.5)=0.0075$ (exact $0$).
+\end{problem}
+
+%=====================================================================
+\section{Complete Solutions to the Practice Problems}
+%=====================================================================
+\subsection*{Solution to Problem 1}
+(a) Section 3.1; truncation error $\frac{h^2}{12}(u_{xxxx}+u_{yyyy})=\Oh(h^2)$.
+
+(b) Nine unknowns, labelled $u_1,u_2,u_3$ ($y=0.75$), $u_4,u_5,u_6$ ($y=0.5$), $u_7,u_8,u_9$ ($y=0.25$). Top boundary values: $\sin\frac\pi4=0.707107$, $\sin\frac\pi2=1$, $\sin\frac{3\pi}4=0.707107$. Equations:
+\begin{align*}
+4u_1-u_2-u_4&=0.707107, & 4u_2-u_1-u_3-u_5&=1, & 4u_3-u_2-u_6&=0.707107,\\
+4u_4-u_1-u_5-u_7&=0, & 4u_5-u_2-u_4-u_6-u_8&=0, & 4u_6-u_3-u_5-u_9&=0,\\
+4u_7-u_4-u_8&=0, & 4u_8-u_5-u_7-u_9&=0, & 4u_9-u_6-u_8&=0.
+\end{align*}
+\textbf{Liebmann} (bottom row first, from zero): the first sweep leaves the bottom and middle rows at zero and gives $u_1=\frac{0.707107}{4}=0.176777$, $u_2=\frac{1+0.176777}{4}=0.294194$, $u_3=\frac{0.707107+0.294194}{4}=0.250325$.
+\input{gen/p1_gs}
+\input{gen/p1_sol}
+The symmetry $u_1=u_3$, $u_4=u_6$, $u_7=u_9$ is a useful check. The errors ($\approx10^{-2}$) are the $\Oh(h^2)$ discretisation errors of the coarse mesh.
+
+\subsection*{Solution to Problem 2}
+$h=1$, nodes $u_1=(1,2)$, $u_2=(2,2)$, $u_3=(1,1)$, $u_4=(2,1)$. $-h^2f=10(x^2+y^2+10)$: at $(1,2)$: $150$; $(2,2)$: $180$; $(1,1)$: $120$; $(2,1)$: $150$.
+\[
+4u_1-u_2-u_3=150,\quad4u_2-u_1-u_4=180,\quad4u_3-u_1-u_4=120,\quad4u_4-u_2-u_3=150.
+\]
+(a) By symmetry ($f$ depends on $x^2+y^2$) $u_1=u_4$. Then $4u_1-u_2-u_3=150$, $4u_2-2u_1=180$, $4u_3-2u_1=120$, so $u_2=45+\frac{u_1}{2}$, $u_3=30+\frac{u_1}{2}$, and $4u_1-75-u_1=150\Rightarrow u_1=75$, $u_2=82.5$, $u_3=67.5$, $u_4=75$.
+
+(b) Gauss--Seidel (order $u_3,u_4,u_1,u_2$): $k=1$: $u_3=\frac{120}{4}=30$, $u_4=\frac{150+30}{4}=45$, $u_1=\frac{150+30}{4}=45$, $u_2=\frac{180+45+45}{4}=67.5$.
+\input{gen/p2_gs}
+
+\subsection*{Solution to Problem 3}
+(a) Section 4.1 and Theorem~\ref{thm:fwd}.
+
+(b) $\lambda=\frac12$, $k=\frac{h^2}2=0.02$, so $t=0.1$ needs 5 steps. $w_{i,0}=(0.4,\ 0.8,\ 0.8,\ 0.4)$ at $x=0.2,0.4,0.6,0.8$.
+$j=1$: $w_{1,1}=\frac12(0+0.8)=0.4$, $w_{2,1}=\frac12(0.4+0.8)=0.6$, $w_{3,1}=0.6$, $w_{4,1}=0.4$.\\
+$j=2$: $w_{1,2}=\frac12(0+0.6)=0.3$, $w_{2,2}=\frac12(0.4+0.6)=0.5$, $w_{3,2}=0.5$, $w_{4,2}=0.3$.
+\input{gen/p3}
+Exact (Fourier series $u=\sum_{n\ \text{odd}}\frac{8}{n^2\pi^2}\sin\frac{n\pi}{2}\sin n\pi x\,e^{-n^2\pi^2t}$):
+\input{gen/p3_cmp}
+
+\subsection*{Solution to Problem 4}
+(a) Section 4.3 and Theorem~\ref{thm:cn}: $|\xi|=\Big|\frac{1-2\lambda s}{1+2\lambda s}\Big|<1$ for $s=\sin^2\frac{\beta h}2\in(0,1]$ and any $\lambda>0$.
+
+(b) $\lambda=\frac{1/32}{1/16}=0.5$: $-0.25w_{i-1,j+1}+1.5w_{i,j+1}-0.25w_{i+1,j+1}=0.25w_{i-1,j}+0.5w_{i,j}+0.25w_{i+1,j}$.
+$w_{i,0}=\sin2\pi x_i=(1,\ 0,\ -1)$.
+Right side: $(0.5(1)+0.25(0),\ 0.25(1)+0+0.25(-1),\ 0.25(0)+0.5(-1))=(0.5,\ 0,\ -0.5)$.
+By antisymmetry $w_2=0$, $w_3=-w_1$: $1.5w_1=0.5\Rightarrow w_1=\frac13$.
+Step 2: right side $(\frac16,0,-\frac16)$, so $w_1=\frac19$.
+\input{gen/p4}
+CN amplification for this mode: $\xi=\frac{1-2\lambda\sin^2(\pi/4)}{1+2\lambda\sin^2(\pi/4)}=\frac{1-0.5}{1+0.5}=\frac13$; exact $e^{-4\pi^2/32}=0.2912$. The discrepancy comes from the coarse spatial mesh ($h=0.25$ resolves $\sin2\pi x$ with only four intervals).
+
+\subsection*{Solution to Problem 5}
+(a) Section 5.
+
+(b) $\lambda=\frac{1(0.1)}{0.2}=0.5$, $\lambda^2=0.25$. $f=x(1-x)$: $f_i=(0.16,\ 0.24,\ 0.24,\ 0.16)$.
+Start: $w_{i,1}=0.75f_i+0.125(f_{i+1}+f_{i-1})$:
+$w_{1,1}=0.75(0.16)+0.125(0.24+0)=0.15$, $w_{2,1}=0.75(0.24)+0.125(0.24+0.16)=0.23$.\\
+Main scheme: $w_{i,j+1}=1.5w_{i,j}+0.25(w_{i+1,j}+w_{i-1,j})-w_{i,j-1}$:
+$w_{1,2}=1.5(0.15)+0.25(0.23+0)-0.16=0.1225$, $w_{2,2}=1.5(0.23)+0.25(0.23+0.15)-0.24=0.2$.
+\input{gen/p5}
+d'Alembert: $u=\frac12[F(x+t)+F(x-t)]$, $F$ the odd $2$-periodic extension of $x(1-x)$. At $t=0.5$, $F(x+0.5)=\frac14-x^2$ and $F(x-0.5)=-\big(\frac14-x^2\big)$, so $u(x,0.5)\equiv0$.
+\input{gen/p5_cmp}
+The CFL condition holds ($\lambda=0.5\le1$) and the errors are $\Oh(h^2+k^2)$.
+
+\begin{summarybox}[Formula Sheet --- Unit 5]
+\small
+\textbf{Classification:} $B^2-4AC<0$ elliptic, $=0$ parabolic, $>0$ hyperbolic.\\
+\textbf{Five-point:} $4w_{i,j}-w_{i\pm1,j}-w_{i,j\pm1}=-h^2f_{i,j}$; \ SOR $\omega_{\text{opt}}=2/(1+\sin(\pi/N))$.\\
+\textbf{Heat} ($\lambda=\alpha^2k/h^2$): explicit $w_{i,j+1}=(1-2\lambda)w_{i,j}+\lambda(w_{i+1,j}+w_{i-1,j})$, stable iff $\lambda\le\frac12$;\\
+implicit $(1+2\lambda)w_{i,j}-\lambda(w_{i+1,j}+w_{i-1,j})=w_{i,j-1}$;\ \
+CN $-\frac\lambda2w_{i-1}^{+}+(1+\lambda)w_i^{+}-\frac\lambda2w_{i+1}^{+}=\frac\lambda2w_{i-1}+(1-\lambda)w_i+\frac\lambda2w_{i+1}$.\\
+\textbf{Wave} ($\lambda=\alpha k/h\le1$): $w_{i,j+1}=2(1-\lambda^2)w_{i,j}+\lambda^2(w_{i+1,j}+w_{i-1,j})-w_{i,j-1}$;\\
+$w_{i,1}=(1-\lambda^2)f_i+\frac{\lambda^2}2(f_{i+1}+f_{i-1})+kg_i$.
+\end{summarybox}
+\end{document}
