@@ -138,6 +138,12 @@ function doPost(e) {
         sh.getRange(i + 1, 7, 1, 4).setValues([[m(d.m11), m(d.m12), clean_('best', d.comment || '').slice(0, 1000), 'instructor ' + new Date().toISOString()]]);
         return out_({ ok: true });
       }
+      if (d.action === 'purgetest') {             // delete instructor test attempts (name starts with "TEST (admin)")
+        const qa = sheet_('QuizAttempts'), v = qa.getDataRange().getValues(), ids = [];
+        for (let i = v.length - 1; i >= 1; i--) if (String(v[i][6]).indexOf('TEST (admin)') === 0) { ids.push(v[i][1]); qa.deleteRow(i + 1); }
+        ['PartB', 'Uploads'].forEach(n => { const sh = sheet_(n), w = sh.getDataRange().getValues(); for (let i = w.length - 1; i >= 1; i--) if (ids.indexOf(w[i][0]) >= 0) sh.deleteRow(i + 1); });
+        return out_({ ok: true, deleted: ids.length });
+      }
       if (d.action === 'quizcfg') { PropertiesService.getScriptProperties().setProperty('QUIZ', JSON.stringify(d.cfg)); return out_({ ok: true }); }
       if (d.action === 'putfile') {               // solution PDF stored as base64 chunks in a hidden sheet
         const sh = sheet_('Files'), u = String(d.unit), v = sh.getDataRange().getValues();

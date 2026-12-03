@@ -28,7 +28,7 @@ for u in range(1,6):
         f'<a class="ab o" href="assignments/MAT3121-Assignment{u}-Worked-Answers.pdf">Detailed worked answers ({APAGES[u]} pages, PDF)</a></div>'
         f'<p class="ah2">Work every question yourself first. Then watch the step-by-step video solution and compare your working line by line with the detailed answers.</p></div>'
         f'<div class="qz" data-u="{u}"><div class="qh"><span class="qi" aria-hidden="true">&#127919;</span><div><span class="qk">Official unit quiz</span><b>Quiz {u} · {UT[u]}</b></div></div>'
-        f'<p class="qp">Ready to test yourself? A short, honest attempt is the best way to find out what you have really learned — and every attempt, whatever the score, unlocks the full solutions to learn from.</p>'
+        f'<p class="qp">&#127793; <b>Quiz to learn, not to be judged.</b> A short, honest attempt shows you what you already know and what to learn next — and every attempt, whatever the score, unlocks the full solutions and video to learn from.</p>'
         f'<div class="qc"><span>20 marks</span><span>40 minutes</span><span>10 MCQ + 2 problems</span><span>Instant marking</span></div>'
         f'<ol class="qs"><li><b>Take the pledge</b><span>Your own work, closed book, calculator allowed</span></li><li><b>Attempt the quiz</b><span>Answer online while the timer runs</span></li><li><b>Learn from it</b><span>Solutions PDF and video unlock after you submit</span></li></ol>'
         f'<div class="qa"><a class="qb" href="quiz.html?u={u}">Start Quiz {u} &#8594;</a><a class="ql" href="quiz-unit{u}.html">Warm up with the practice quiz</a><span class="qd" data-u="{u}"></span></div>'
