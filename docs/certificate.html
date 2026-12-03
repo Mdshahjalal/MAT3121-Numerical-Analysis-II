@@ -62,6 +62,7 @@ form.f{background:#fff;border:1px solid var(--b);border-radius:10px;padding:18px
   <p>To save it as a PDF, press <b>Download PDF</b> and choose <b>Save as PDF</b> as the printer, with layout <b>Landscape</b> and margins <b>None</b>.</p>
   <button class="btn" id="pdf" type="button">Download PDF / Print</button>
   <a class="btn s" id="vlink" href="#">Verification link</a>
+  <a class="btn s" id="fbl" href="feedback.html">★ Rate this unit (2 min)</a>
   <a class="btn s" href="certificate.html">All units</a>
   <div id="stage"></div>
 </section>
@@ -76,6 +77,7 @@ function fit() {
   c.style.transform = 'scale(' + s + ')'; st.style.width = 1123 * s + 'px'; st.style.height = 794 * s + 'px';
 }
 window.addEventListener('resize', fit);
+(()=>{const u=new URLSearchParams(location.search).get('u');const f=document.getElementById('fbl');if(f&&/^[1-5]$/.test(u||''))f.href='feedback.html#unit'+u;})();
 window.addEventListener('beforeprint', () => { const c = $('stage').querySelector('.cert'); if (c) c.style.transform = 'none'; });
 window.addEventListener('afterprint', fit);
 

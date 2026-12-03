@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course Feedback · MAT 3121 Numerical Analysis II · MathEdges</title>
+<meta name="description" content="Give feedback on each unit and on the whole MAT 3121 Numerical Analysis II open course, and see the anonymous results.">
+<style>
+:root{--g:#1e3a2c;--g2:#2c5440;--y:#e9c46a;--t:#1f2328;--m:#59636e;--b:#d8dee4;--bg:#f6f7f4;--ok:#2a9d8f;--bad:#e76f51}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
+a{color:#1d5fa8}header{background:var(--g);color:#f2f0e6;padding:34px 20px 26px}header .w{max-width:880px;margin:auto}
+header a{color:var(--y)}h1{margin:.2em 0 .1em;font-size:1.9em}.sub{opacity:.85}
+main{max-width:880px;margin:-14px auto 40px;padding:0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:12px;border:0;border-radius:10px 10px 0 0;background:#e4e8e1;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;color:var(--g)}
+.tabs button.on{background:#fff;box-shadow:0 -2px 0 var(--y) inset}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 1px 3px #0000000d}
+.prog{height:8px;background:#e7ebe5;border-radius:9px;overflow:hidden;margin:4px 0 16px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--y));transition:width .3s}
+.stepname{font-size:.85em;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+h2{margin:.2em 0 .6em;color:var(--g);font-size:1.35em}
+.q{padding:14px 0;border-top:1px solid #eef1ec}.q:first-of-type{border-top:0}.q>label,.q>.lab{display:block;font-weight:600;margin-bottom:8px}
+.q small{display:block;color:var(--m);font-weight:400}
+.lk{display:grid;grid-template-columns:repeat(5,1fr) .7fr;gap:6px}
+.lk label,.pill label{position:relative;cursor:pointer}.lk input,.pill input{position:absolute;opacity:0}
+.lk span,.pill span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px;border:1.5px solid var(--b);border-radius:9px;font-size:.78em;line-height:1.2;color:var(--m);transition:.15s;background:#fff}
+.lk input:checked+span,.pill input:checked+span{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.lk input:focus-visible+span,.pill input:focus-visible+span{outline:3px solid var(--y)}
+.lk label:hover span,.pill label:hover span{border-color:var(--g2)}
+.pill{display:flex;flex-wrap:wrap;gap:6px}.pill span{padding:8px 14px;font-size:.9em}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.nps span{min-height:40px;font-size:.95em}
+.npsl{display:flex;justify-content:space-between;font-size:.78em;color:var(--m);margin-top:4px}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.row{grid-template-columns:1fr}.lk{grid-template-columns:repeat(3,1fr)}.nps{grid-template-columns:repeat(6,1fr)}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{padding:12px 22px;border-radius:10px;border:0;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;display:inline-block}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}.btn.y{background:var(--y);color:var(--g)}.btn:disabled{opacity:.5;cursor:default}
+.err{color:var(--bad);font-size:.9em;min-height:1.2em}.hide{display:none}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:620px){.choose{grid-template-columns:1fr 1fr}}
+.choose button{padding:16px 10px;border:1.5px solid var(--b);border-radius:12px;background:#fff;cursor:pointer;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--g)}
+.choose button small{display:block;font-weight:400;color:var(--m);font-size:.8em}.choose button:hover{border-color:var(--g)}
+.choose .all{grid-column:1/-1;background:var(--g);color:#fff}.choose .all small{color:#dfe6dc}
+.done{text-align:center}.done h2{font-size:1.6em}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:620px){.kpi{grid-template-columns:1fr 1fr}}
+.kpi div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}.kpi b{display:block;font-size:1.6em;color:var(--g)}.kpi span{font-size:.8em;color:var(--m)}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 46px;gap:8px;align-items:center;margin:6px 0;font-size:.9em}
+.bar .tr{height:14px;background:#eef1ec;border-radius:7px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--g2);border-radius:7px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.npsbar{display:flex;height:22px;border-radius:8px;overflow:hidden;font-size:.75em;color:#fff}.npsbar i{display:flex;align-items:center;justify-content:center;font-style:normal}
+.note{font-size:.85em;color:var(--m)}footer{text-align:center;font-size:.85em;color:var(--m);padding:10px 14px 30px}
+</style></head><body>
+<header><div class="w"><a href="index.html">← Course home</a>
+<h1>Course feedback</h1><div class="sub">MAT 3121 Numerical Analysis II · open course by MathEdges. Your answers are anonymous and take about 5 minutes (end-of-course survey: about 8 minutes).</div></div></header>
+<main>
+<div class="tabs" role="tablist"><button class="on" id="tb1" onclick="tab(1)">Give feedback</button><button id="tb2" onclick="tab(2)">Results so far</button></div>
+
+<section id="p1">
+<div class="card" id="pick"><h2>What would you like to rate?</h2>
+<p class="note">Rate each unit when you finish it. When you have finished the whole course, please complete the end-of-course survey.</p>
+<div class="choose">
+<button onclick="start('unit',1)">Unit 1<small>Iterative methods &amp; eigenvalues</small></button>
+<button onclick="start('unit',2)">Unit 2<small>Nonlinear systems</small></button>
+<button onclick="start('unit',3)">Unit 3<small>Initial-value problems</small></button>
+<button onclick="start('unit',4)">Unit 4<small>Boundary-value problems</small></button>
+<button onclick="start('unit',5)">Unit 5<small>Partial differential equations</small></button>
+<button onclick="start('course',0)">Whole course<small>End-of-course survey</small></button>
+</div>
+<p style="margin:18px 0 0"><a class="btn y" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a> <span class="note">&nbsp;Subscribers get new videos and the next feedback rounds first.</span></p>
+</div>
+
+<form id="f" class="card hide" novalidate onsubmit="return false">
+<div class="stepname" id="sn"></div><div class="prog"><i id="pb"></i></div>
+<div id="steps"></div>
+<div class="err" id="er" role="alert"></div>
+<div class="nav"><button type="button" class="btn o" id="bk" onclick="go(-1)">Back</button><button type="button" class="btn" id="nx" onclick="go(1)">Next</button></div>
+</form>
+
+<div class="card done hide" id="thanks"><h2>Thank you!</h2><p>Your feedback has been recorded and will be used to improve the course.</p>
+<p><a class="btn" href="https://www.youtube.com/@MathEdges?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe to MathEdges</a> <a class="btn o" href="index.html">Back to the course</a> <button class="btn o" onclick="location.reload()">Rate another unit</button></p></div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card"><div class="row"><div><label class="lab" for="rs"><b>Show results for</b></label>
+<select id="rs" onchange="show()"><option value="unit1">Unit 1</option><option value="unit2">Unit 2</option><option value="unit3">Unit 3</option><option value="unit4">Unit 4</option><option value="unit5">Unit 5</option><option value="course">Whole course (end-of-course)</option></select></div>
+<div class="note" id="upd" style="align-self:end"></div></div></div>
+<div id="res"></div>
+</section>
+<p class="note" style="text-align:center">Questionnaire design: 5-point Likert items grouped into dimensions in the style of SEEQ (Students' Evaluation of Educational Quality) and the Course Experience Questionnaire, with Net Promoter Score, workload and open comments. Only anonymous totals are published; comments are read by the instructor and never shown publicly.</p>
+</main>
+<footer>© MathEdges · <a href="index.html">Course home</a> · <a href="help.html">Help</a> · <a href="about.html">About &amp; privacy</a></footer>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwa1qpLbHwT0X7n7Xbseg1QhRRnUEKNbToLQ6XxhiiDNeFCs4X89yriQYFrx67OsC2rog/exec";
+const LK=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+const DIM={LV:"Learning value",OC:"Organisation & clarity",VQ:"Video quality",MT:"Course materials",OV:"Overall quality",CO:"Course outcomes achieved",CL:"Whole-course experience"};
+const ITEMS={
+LV:["I understood the main ideas of this unit.","I can now apply the methods of this unit to new problems.","This unit increased my interest in numerical analysis."],
+OC:["The aims of this unit were clear.","The lectures were well organised and easy to follow.","The mathematics was explained clearly."],
+VQ:["The narration was clear and well paced.","The boards and visuals were easy to read.","The length of the videos was appropriate."],
+MT:["The notes and handouts supported the videos well.","The Python/MATLAB lab and its code walkthrough helped me understand.","The assignment and its worked answers helped me learn.","The self-check quiz tested my understanding fairly."],
+OV:["Overall, this unit was of high quality."],
+CO:["Unit 1: I can solve linear systems iteratively and compute eigenvalues.","Unit 2: I can solve nonlinear systems with Newton-type methods.","Unit 3: I can solve initial-value problems and judge stability.","Unit 4: I can solve boundary-value problems by shooting and finite differences.","Unit 5: I can solve the Laplace, heat and wave equations numerically."],
+CL:["The units fitted together into a coherent course.","The course prepared me well for the final examination.","The online format (videos, notes, labs) worked well for me.","Overall, I am satisfied with the quality of this course.","I would take another MathEdges course."]};
+let form,unit,steps,cur=0;
+const likert=(c,t)=>`<div class="q"><div class="lab">${t}</div><div class="lk" role="radiogroup" aria-label="${t.replace(/"/g,'')}">${LK.map((l,i)=>`<label><input type="radio" name="${c}" value="${i+1}"><span>${l}</span></label>`).join("")}<label><input type="radio" name="${c}" value=""><span>N/A</span></label></div></div>`;
+const block=d=>ITEMS[d].map((t,i)=>likert(d+(i+1),t)).join("");
+const pills=(n,o)=>`<div class="pill">${o.map(x=>`<label><input type="radio" name="${n}" value="${x}"><span>${x}</span></label>`).join("")}</div>`;
+function build(){
+ const about=["About you",`<h2>About you</h2>
+ <div class="q"><div class="lab">I am a…</div>${pills("role",["JSTU student","Student (other university)","Teacher / lecturer","Self-learner / professional","Other"])}</div>
+ <div class="row"><div class="q"><label for="country">Country</label><input type="text" id="country" name="country" list="cl" placeholder="e.g. Bangladesh" maxlength="40"><datalist id="cl"><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>Nepal</option><option>Nigeria</option><option>United States</option><option>United Kingdom</option></datalist></div>
+ <div class="q"><label for="level">Level of study</label><select id="level" name="level"><option value="">Choose…</option><option>Undergraduate</option><option>Master's</option><option>PhD</option><option>Not a student</option></select></div></div>
+ <div class="q"><div class="lab">How did you find this course?</div>${pills("src",["My teacher / university","YouTube","Search engine","GitHub","Friend","Other"])}</div>`];
+ const fb=["Comments",`<h2>Your comments</h2>
+ <div class="q"><label for="best">What helped you learn the most?</label><textarea id="best" name="best" maxlength="2000"></textarea></div>
+ <div class="q"><label for="improve">What should be improved, added or removed?</label><textarea id="improve" name="improve" maxlength="2000"></textarea></div>
+ <div class="q"><label for="unclear">Which topic, video or example was hardest to follow? <small>Name the lecture or minute if you can.</small></label><textarea id="unclear" name="unclear" maxlength="2000"></textarea></div>
+ <div class="q"><label><input type="checkbox" name="consent" id="consent"> I agree that my anonymous answers may be stored and analysed to improve this course and for research on teaching. <small>No name, e-mail or IP address is collected.</small></label></div>`];
+ const nps=`<div class="q"><div class="lab">How likely are you to recommend this ${form=="course"?"course":"unit"} to a friend or classmate?</div><div class="pill nps">${[...Array(11).keys()].map(i=>`<label><input type="radio" name="nps" value="${i}"><span>${i}</span></label>`).join("")}</div><div class="npsl"><span>0 · Not at all likely</span><span>10 · Extremely likely</span></div></div>`;
+ const load=`<div class="q"><div class="lab">The difficulty of this ${form=="course"?"course":"unit"} was…</div>${pills("diff",["1 Too easy","2 Easy","3 About right","4 Hard","5 Too hard"])}</div>
+ <div class="q"><div class="lab">Hours I spent per week</div>${pills("hours",["< 2","2–4","4–6","6–8","> 8"])}</div>`;
+ steps=form=="unit"?[about,["Learning",`<h2>Learning in Unit ${unit}</h2>`+block("LV")+block("OC")],["Videos & materials","<h2>Videos and materials</h2>"+block("VQ")+block("MT")],["Workload & overall","<h2>Workload and overall rating</h2>"+load+block("OV")+nps],fb]
+  :[about,["Learning outcomes","<h2>Course learning outcomes</h2><p class=note>How far do you agree with each statement now that you have finished the course?</p>"+block("CO")],["Course experience","<h2>Your experience of the whole course</h2>"+block("CL")+`<div class="q"><label for="bestunit">Most valuable unit</label><select id="bestunit" name="bestunit"><option value="">Choose…</option>${[1,2,3,4,5].map(u=>`<option>Unit ${u}</option>`).join("")}</select></div>`],["Workload & recommendation","<h2>Workload and recommendation</h2>"+load+nps+`<div class="q"><div class="lab">Did you earn a unit certificate?</div>${pills("cert",["Yes, all 5","Some units","No"])}</div>`],fb];
+ document.getElementById("steps").innerHTML=steps.map((s,i)=>`<div class="st${i?" hide":""}">${s[1]}</div>`).join("");}
+function start(f,u){form=f;unit=u;build();cur=0;pick.classList.add("hide");document.getElementById("f").classList.remove("hide");upd();scrollTo(0,0);}
+function upd(){document.querySelectorAll(".st").forEach((s,i)=>s.classList.toggle("hide",i!=cur));
+ sn.textContent=`${form=="unit"?"Unit "+unit:"End-of-course survey"} · Step ${cur+1} of ${steps.length} · ${steps[cur][0]}`;pb.style.width=((cur+1)/steps.length*100)+"%";
+ bk.textContent=cur?"Back":"Change unit";nx.textContent=cur==steps.length-1?"Submit feedback":"Next";er.textContent="";}
+function missing(){const st=document.querySelectorAll(".st")[cur];const g=new Set([...st.querySelectorAll(".lk input,.nps input")].map(x=>x.name));return [...g].filter(n=>!st.querySelector(`input[name="${n}"]:checked`)).length;}
+async function go(d){if(d<0){if(!cur)return location.reload();cur--;return upd();}
+ const m=missing();if(m){er.textContent=`Please answer the ${m} remaining rating question${m>1?"s":""} (choose N/A if it does not apply).`;return;}
+ if(cur<steps.length-1){cur++;upd();scrollTo(0,0);return;}
+ if(!consent.checked){er.textContent="Please tick the consent box to submit.";return;}
+ const fd=new FormData(document.getElementById("f")),o={form,unit};for(const[k,v]of fd)o[k]=v;o.consent=true;o.diff=(o.diff||"").slice(0,1);o.lang=navigator.language;
+ nx.disabled=true;nx.textContent="Sending…";
+ try{await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)});
+  try{localStorage.setItem("mat3121fb_"+form+unit,new Date().toISOString())}catch(e){}
+  document.getElementById("f").classList.add("hide");thanks.classList.remove("hide");scrollTo(0,0);}
+ catch(e){nx.disabled=false;nx.textContent="Submit feedback";er.textContent="Could not send. Please check your connection and try again.";}}
+let DATA;function tab(i){p1.classList.toggle("hide",i!=1);p2.classList.toggle("hide",i!=2);tb1.classList.toggle("on",i==1);tb2.classList.toggle("on",i==2);if(i==2&&!DATA)load();}
+async function load(){res.innerHTML='<div class="card note">Loading results…</div>';try{DATA=await fetch(API).then(r=>r.json());show();}catch(e){res.innerHTML='<div class="card note">Results are not available right now.</div>';}}
+function bars(o,tot){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);return e.map(([k,v])=>`<div class="bar"><span>${k.replace(/</g,"&lt;")}</span><div class="tr"><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join("");}
+function show(){const g=DATA.groups[rs.value];document.getElementById("upd").textContent="Updated "+new Date(DATA.updated).toLocaleString();
+ if(!g){res.innerHTML='<div class="card note">No responses yet for this selection. Be the first to give feedback!</div>';return;}
+ const mean=c=>g.m[c]?g.m[c][0]/g.m[c][1]:null;const dims=Object.keys(DIM).filter(d=>ITEMS[d].some((_,i)=>mean(d+(i+1))!=null));
+ const dm=d=>{const v=ITEMS[d].map((_,i)=>mean(d+(i+1))).filter(x=>x!=null);return v.reduce((a,b)=>a+b,0)/v.length;};
+ const [p,pa,de]=g.nps,nt=p+pa+de,NPS=nt?Math.round((p-de)/nt*100):"–",all=dims.map(dm),avg=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(2):"–";
+ const dsum=Object.values(g.diff).reduce((a,b)=>a+b,0)||1,dd=Object.entries(g.diff).reduce((a,[k,v])=>a+k*v,0)/dsum;
+ res.innerHTML=`<div class="card"><div class="kpi"><div><b>${g.n}</b><span>responses</span></div><div><b>${avg}</b><span>mean rating (1–5)</span></div><div><b>${NPS}</b><span>Net Promoter Score</span></div><div><b>${dd?dd.toFixed(1):"–"}</b><span>difficulty (3 = about right)</span></div></div></div>
+ <div class="card"><h2>Rating by dimension</h2>${dims.map(d=>`<div class="bar"><span>${DIM[d]}</span><div class="tr"><i style="width:${(dm(d)-1)/4*100}%"></i></div><b>${dm(d).toFixed(2)}</b></div>`).join("")}
+ <details style="margin-top:10px"><summary>Every item</summary>${dims.map(d=>ITEMS[d].map((t,i)=>mean(d+(i+1))==null?"":`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${(mean(d+(i+1))-1)/4*100}%"></i></div><b>${mean(d+(i+1)).toFixed(2)}</b></div>`).join("")).join("")}</details><p class="note">Scale: 1 strongly disagree … 5 strongly agree; N/A answers excluded.</p></div>
+ <div class="card"><h2>Recommendation (NPS)</h2>${nt?`<div class="npsbar"><i style="width:${p/nt*100}%;background:var(--ok)">${p?"Promoters "+Math.round(p/nt*100)+"%":""}</i><i style="width:${pa/nt*100}%;background:#b9a35a">${pa?"Passives":""}</i><i style="width:${de/nt*100}%;background:var(--bad)">${de?"Detractors":""}</i></div>`:"–"}<p class="note">NPS = % promoters (9–10) − % detractors (0–6), from −100 to +100.</p></div>
+ <div class="card row"><div><h2>Hours per week</h2>${bars(g.hours,g.n)}</div><div><h2>Respondents</h2>${bars(g.role,g.n)}<h2 style="margin-top:14px">Countries</h2>${bars(g.country,g.n)}</div></div>`;}
+if(location.hash.match(/^#unit[1-5]$/))start("unit",+location.hash[5]);else if(location.hash=="#course")start("course",0);else if(location.hash=="#results")tab(2);
+</script></body></html>
