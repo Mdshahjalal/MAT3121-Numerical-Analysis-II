@@ -30,13 +30,15 @@ function doPost(e) {
 function doGet() {
   const sh = book_().getSheets()[0], v = sh.getDataRange().getValues();
   const head = v.shift() || [], A = {};
+  const has = x => x !== '' && x !== undefined && x !== null;
   v.forEach(r => {
     const o = {}; head.forEach((h, i) => o[h] = r[i]);
+    if (o.form !== 'unit' && o.form !== 'course') return;
     const key = o.form === 'course' ? 'course' : 'unit' + o.unit, g = A[key] = A[key] || { n: 0, m: {}, diff: {}, hours: {}, role: {}, country: {}, nps: [0, 0, 0] };
     g.n++;
-    head.forEach(h => { if (NUM.test(h) && o[h] !== '' && !isNaN(o[h])) { const s = g.m[h] = g.m[h] || [0, 0]; s[0] += +o[h]; s[1]++; } });
-    if (o.nps !== '') g.nps[+o.nps >= 9 ? 0 : +o.nps >= 7 ? 1 : 2]++;
-    ['diff', 'hours', 'role', 'country'].forEach(f => { if (o[f] !== '') { const x = String(o[f]).trim().slice(0, 40); g[f][x] = (g[f][x] || 0) + 1; } });
+    head.forEach(h => { if (NUM.test(h) && has(o[h]) && !isNaN(o[h])) { const s = g.m[h] = g.m[h] || [0, 0]; s[0] += +o[h]; s[1]++; } });
+    if (has(o.nps)) g.nps[+o.nps >= 9 ? 0 : +o.nps >= 7 ? 1 : 2]++;
+    ['diff', 'hours', 'role', 'country'].forEach(f => { if (has(o[f])) { const x = String(o[f]).trim().slice(0, 40); g[f][x] = (g[f][x] || 0) + 1; } });
   });
   return out_({ updated: new Date().toISOString(), groups: A });
 }
