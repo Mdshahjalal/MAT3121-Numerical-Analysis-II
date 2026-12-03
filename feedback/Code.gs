@@ -38,10 +38,17 @@ function pdf_(u) {
   const v = sheet_('Files').getDataRange().getValues().filter(r => String(r[0]) === String(u));
   return v.length ? v.map(r => r.slice(2).join('')).join('') : '';
 }
+const PB_HEAD = ['id', 'time', 'unit', 'files', 'txt11', 'txt12', 'm11', 'm12', 'comment', 'marked'];
+function partB_(id) {
+  const r = sheet_('PartB', PB_HEAD).getDataRange().getValues().find(x => x[0] === id);
+  if (!r) return { status: 'none' };
+  return r[6] === '' ? { status: 'pending', files: +r[3], txt11: r[4], txt12: r[5] }
+    : { status: 'marked', files: +r[3], txt11: r[4], txt12: r[5], m11: +r[6], m12: +r[7], comment: r[8] };
+}
 function result_(row, cfg) {
   const u = String(row[2]), key = cfg.keys[u] || '', a = String(row[3]);
   return { ok: true, id: row[1], unit: +u, score: +row[4], of: key.length, answers: a, key: key,
-    correct: key.split('').map((k, i) => a[i] === k ? 1 : 0), video: cfg.video[u] || '', pdf: pdf_(u) };
+    correct: key.split('').map((k, i) => a[i] === k ? 1 : 0), video: cfg.video[u] || '', pdf: pdf_(u), partB: partB_(row[1]) };
 }
 function quiz_(d) {
   const cfg = quizcfg_();
@@ -58,6 +65,15 @@ function quiz_(d) {
     const secs = Math.max(0, Math.min(86400, +d.secs || 0)), name = clean_('country', d.name || '').slice(0, 60);
     const row = [new Date().toISOString(), id, u, a, score, secs, name, d.pledge ? 'yes' : ''];
     sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).appendRow(row);
+    // Part B: typed final answers and photos/PDF of handwritten working, stored for instructor marking
+    const files = (Array.isArray(d.files) ? d.files : []).slice(0, 6).filter(f => /^(image\/(jpeg|png)|application\/pdf)$/.test(f.type) && typeof f.data === 'string' && /^[A-Za-z0-9+/=]+$/.test(f.data));
+    let total = 0; const keep = files.filter(f => (total += f.data.length) <= 6000000);
+    const t11 = clean_('best', d.txt11 || '').slice(0, 1500), t12 = clean_('best', d.txt12 || '').slice(0, 1500);
+    if (keep.length || t11 || t12) {
+      const up = sheet_('Uploads', ['id', 'n', 'type', 'data']);
+      keep.forEach((f, n) => { const ch = []; for (let i = 0; i < f.data.length; i += 45000) ch.push(f.data.slice(i, i + 45000)); up.appendRow([id, n, f.type].concat(ch)); });
+      sheet_('PartB', PB_HEAD).appendRow([id, row[0], u, keep.length, t11, t12, '', '', '', '']);
+    }
     return out_(result_(row, cfg));
   }
   if (d.quiz === 'reveal') {
@@ -96,6 +112,18 @@ function doPost(e) {
     if (d.quiz) return quiz_(d);
     if (d.action) {                                   // admin actions
       if (!isAdmin_(d.key)) return out_({ ok: false, error: 'not authorised' });
+      if (d.action === 'getfiles') {
+        const id = String(d.id || '');
+        const f = sheet_('Uploads', ['id', 'n', 'type', 'data']).getDataRange().getValues().filter(r => r[0] === id).map(r => ({ n: r[1], type: r[2], data: r.slice(3).join('') }));
+        return out_({ ok: true, files: f });
+      }
+      if (d.action === 'markb') {
+        const sh = sheet_('PartB', PB_HEAD), v = sh.getDataRange().getValues(), i = v.findIndex(r => r[0] === String(d.id));
+        if (i < 1) return out_({ ok: false, error: 'not found' });
+        const m = x => Math.max(0, Math.min(5, Math.round((+x || 0) * 2) / 2));
+        sh.getRange(i + 1, 7, 1, 4).setValues([[m(d.m11), m(d.m12), clean_('best', d.comment || '').slice(0, 1000), new Date().toISOString()]]);
+        return out_({ ok: true });
+      }
       if (d.action === 'quizcfg') { PropertiesService.getScriptProperties().setProperty('QUIZ', JSON.stringify(d.cfg)); return out_({ ok: true }); }
       if (d.action === 'putfile') {               // solution PDF stored as base64 chunks in a hidden sheet
         const sh = sheet_('Files'), u = String(d.unit), v = sh.getDataRange().getValues();
@@ -103,7 +131,7 @@ function doPost(e) {
         const s = String(d.data), ch = []; for (let i = 0; i < s.length; i += 45000) ch.push(s.slice(i, i + 45000));
         sh.appendRow([u, d.part].concat(ch)); return out_({ ok: true, cells: ch.length });
       }
-      if (d.action === 'read') { const R = rows_(), Q = sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).getDataRange().getValues(); return out_({ ok: true, settings: settings_(), sheet: book_().getUrl(), head: R.head, rows: R.rows, quiz: Q.slice(1), keys: quizcfg_().keys, updated: new Date().toISOString() }); }
+      if (d.action === 'read') { const R = rows_(), Q = sheet_('QuizAttempts', ['time', 'id', 'unit', 'answers', 'score', 'seconds', 'name', 'pledge']).getDataRange().getValues(); return out_({ ok: true, settings: settings_(), sheet: book_().getUrl(), head: R.head, rows: R.rows, quiz: Q.slice(1), keys: quizcfg_().keys, partB: sheet_('PartB', PB_HEAD).getDataRange().getValues().slice(1), updated: new Date().toISOString() }); }
       if (d.action === 'settings') { PropertiesService.getScriptProperties().setProperty('SET', JSON.stringify(d.settings)); return out_({ ok: true, settings: settings_() }); }
       if (d.action === 'hide' || d.action === 'restore') {
         const sh = book_().getSheets()[0], head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
